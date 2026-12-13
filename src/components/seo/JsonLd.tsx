@@ -24,7 +24,6 @@ export function JsonLd() {
       latitude: contact.maps.lat,
       longitude: contact.maps.lng,
     },
-    maximumAttendeeCapacity: 500,
     isAccessibleForFree: false,
     sameAs: [
       "https://radosckosciol.org",

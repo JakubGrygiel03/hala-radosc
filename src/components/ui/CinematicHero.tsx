@@ -64,7 +64,7 @@ export function CinematicHero({
         </div>
 
         {meta ? (
-          <p className="hero-meta mt-8 border-t border-white/20 pt-4 text-sm tracking-[0.06em] text-white/70 md:mt-9">
+          <p className="hero-meta mt-8 border-t border-white/25 pt-4 text-sm tracking-[0.06em] text-white/90 md:mt-9 [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]">
             {meta}
           </p>
         ) : null}

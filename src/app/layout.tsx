@@ -28,8 +28,14 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const metadataBase = new URL(
+  process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "https://hala-radosc.vercel.app",
+);
+
 export const metadata: Metadata = {
-  metadataBase: new URL(contact.siteUrl),
+  metadataBase,
   title: {
     default: siteMeta.defaultTitle,
     template: `%s | ${siteMeta.siteName}`,
@@ -44,11 +50,20 @@ export const metadata: Metadata = {
     siteName: siteMeta.siteName,
     title: siteMeta.defaultTitle,
     description: siteMeta.defaultDescription,
+    images: [
+      {
+        url: "/images/hero-sala.webp",
+        width: 1600,
+        height: 900,
+        alt: "Hala Radość — sala główna",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: siteMeta.defaultTitle,
     description: siteMeta.defaultDescription,
+    images: ["/images/hero-sala.webp"],
   },
   robots: {
     index: true,

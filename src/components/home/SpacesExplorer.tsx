@@ -30,7 +30,7 @@ export function SpacesExplorer() {
         <div
           role="tablist"
           aria-label="Strefy obiektu"
-          className="mt-12 flex gap-6 overflow-x-auto border-b border-border-light pb-px"
+          className="mt-12 flex flex-wrap gap-x-3 gap-y-1 border-b border-border-light pb-px sm:gap-x-6"
         >
           {spaces.map((space) => {
             const selected = space.id === activeId;
@@ -43,7 +43,7 @@ export function SpacesExplorer() {
                 id={`tab-${space.id}`}
                 aria-controls={`panel-${space.id}`}
                 className={cn(
-                  "shrink-0 border-b-2 pb-3 text-sm font-medium transition-colors",
+                  "border-b-2 pb-3 text-sm font-medium transition-colors",
                   selected
                     ? "border-amarant text-ink"
                     : "border-transparent text-muted hover:text-ink",

@@ -95,7 +95,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Button
             href="/#konfigurator"
-            className="hidden sm:inline-flex"
+            className="inline-flex shrink-0 whitespace-nowrap px-3 text-xs sm:px-5 sm:text-sm"
             variant="primary"
           >
             Zapytaj o termin
