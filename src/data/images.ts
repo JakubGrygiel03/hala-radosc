@@ -18,73 +18,75 @@ export const images = {
   },
   hero: {
     src: "/images/hero-sala.webp",
-    alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa gotowa na wydarzenie",
+    alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa ze sceną i widownią",
   },
   heroExterior: {
     src: "/images/hero-stocznia.webp",
-    alt: "Hala Radość (Hala 40A) na terenie Stoczni Cesarskiej w Gdańsku",
+    alt: "Hala Radość (Hala 40A) na terenie Stoczni Cesarskiej w Gdańsku — ujęcie z drona o złotej godzinie",
   },
   pageHeroes: {
     spaces: {
-      src: "/images/space-sala.webp",
-      alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa",
+      src: "/images/hero-sala.webp",
+      alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa ze sceną i widownią",
     },
     contact: {
-      src: "/images/space-foyer.webp",
-      alt: "Foyer Hali Radość — strefa powitalna gotowa na gości wydarzenia",
+      src: "/images/hero-stocznia.webp",
+      alt: "Stocznia Cesarska w Gdańsku — lokalizacja Hali Radość widziana z powietrza",
     },
     realizations: {
       src: "/images/konferencja-ukraine.webp",
-      alt: "Konferencja w Hali Radość — pełna sala i profesjonalne zaplecze",
+      alt: "Wejście do Hali Radość z gośćmi konferencji — ceglana fasada Hali 40A",
     },
   },
   spaces: {
     salaGlowna: {
-      src: "/images/space-sala.webp",
+      src: "/images/hero-sala.webp",
       alt: "Sala główna Hali Radość — układ teatralny ze sceną i widownią",
     },
     saleKonferencyjne: {
-      src: "/images/space-konferencje.webp",
-      alt: "Sala konferencyjna Hali Radość — rzędy krzeseł gotowe na szkolenie lub panel",
+      src: "/images/sala-warsztaty.webp",
+      alt: "Sala warsztatowa Hali Radość — spotkanie zespołu przy stole w bocznej sali",
     },
     foyer: {
-      src: "/images/space-foyer.webp",
-      alt: "Foyer Hali Radość — strefa stołów, networking i powitanie gości",
+      src: "/images/konferencja-ukraine.webp",
+      alt: "Strefa wejściowa Hali Radość — ceglane wejście i powitanie gości wydarzenia",
     },
     kawiarnia: {
-      src: "/images/space-kawiarnia.webp",
-      alt: "Kawiarnia Hali Radość — bar kawowy i zespół na miejscu",
+      src: "/images/kawiarnia-barisci.webp",
+      alt: "Kawiarnia Hali Radość — bariści za barem z menu kaw speciality",
+      objectClassName: "object-[center_20%]",
     },
   },
   tech: {
-    src: "/images/space-sala.webp",
-    alt: "Sala i scena Hali Radość — industrialna przestrzeń eventowa",
+    src: "/images/hero-sala.webp",
+    alt: "Sala i scena Hali Radość — industrialna przestrzeń eventowa z zapleczem scenicznym",
   },
   realizations: {
     ukraineRecovery: {
       src: "/images/konferencja-ukraine.webp",
-      alt: "Konferencja UkraineRecovery w Hali Radość",
+      alt: "Konferencja UkraineRecovery w Hali Radość — goście przed wejściem do hali",
     },
     concert: {
-      src: "/images/space-sala.webp",
-      alt: "Sala koncertowa Hali Radość gotowa na wydarzenie",
+      src: "/images/hero-sala.webp",
+      alt: "Sala koncertowa Hali Radość gotowa na wydarzenie — scena i widownia",
     },
     openDay: {
-      src: "/images/dzien-otwarty.webp",
-      alt: "Dzień Otwarty Hali 40A w Stoczni Cesarskiej",
+      src: "/images/konferencja-ukraine.webp",
+      alt: "Dzień Otwarty przy Hali 40A — goście przed ceglanym wejściem Stoczni Cesarskiej",
     },
     workshop: {
-      src: "/images/warsztaty.webp",
-      alt: "Spotkanie kameralne i networking w przestrzeni Hali Radość",
+      src: "/images/sala-warsztaty.webp",
+      alt: "Warsztat firmowy w Hali Radość — spotkanie przy stole w sali bocznej",
     },
   },
   host: {
-    src: "/images/space-sala.webp",
-    alt: "Wnętrze Hali Radość — industrialna hala eventowa",
+    src: "/images/hero-stocznia.webp",
+    alt: "Stocznia Cesarska o złotej godzinie — kontekst historyczny Hali Radość",
   },
 } as const;
 
 export type ImageAsset = {
   src: string;
   alt: string;
+  objectClassName?: string;
 };

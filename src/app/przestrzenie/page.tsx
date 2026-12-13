@@ -59,7 +59,7 @@ export default function PrzestrzeniePage() {
                   alt={space.image.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className={`object-cover${space.image.objectClassName ? ` ${space.image.objectClassName}` : ""}`}
                 />
               </div>
               <div>

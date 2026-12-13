@@ -21,8 +21,8 @@ export function HostSection() {
       <div className="container-site grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] sm:aspect-[4/3]">
           <Image
-            src={images.heroExterior.src}
-            alt={images.heroExterior.alt}
+            src={images.host.src}
+            alt={images.host.alt}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"

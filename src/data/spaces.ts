@@ -20,7 +20,7 @@ export type Space = {
   uses: string[];
   layouts: SpaceLayout[];
   equipment: string[];
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; objectClassName?: string };
 };
 
 export const spaces: Space[] = [
@@ -44,7 +44,7 @@ export const spaces: Space[] = [
       },
       {
         label: "Układ bankietowy / okrągłe stoły",
-        capacity: "Aranżacja dopasowana do scenariusza gale i spotkań firmowych",
+          capacity: "Aranżacja dopasowana do scenariusza gal i spotkań firmowych",
       },
     ],
     equipment: [

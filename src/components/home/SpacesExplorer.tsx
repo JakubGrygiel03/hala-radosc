@@ -77,7 +77,7 @@ export function SpacesExplorer() {
                   alt={active.image.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className={cn("object-cover", active.image.objectClassName)}
                 />
               </motion.div>
             </AnimatePresence>
