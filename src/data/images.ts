@@ -19,8 +19,8 @@ export const images = {
     },
   },
   hero: {
-    src: "/images/hero-stocznia.webp",
-    alt: "Hala Radość (Hala 40A) na terenie Stoczni Cesarskiej w Gdańsku — ujęcie z drona o złotej godzinie",
+    src: "/images/hero-event.webp",
+    alt: "Hala Radość wypełniona gośćmi podczas wydarzenia — industrialna przestrzeń eventowa w Stoczni Cesarskiej",
   },
   heroExterior: {
     src: "/images/hero-stocznia.webp",
@@ -61,7 +61,6 @@ export const images = {
   tech: {
     src: "/images/hero-sala.webp",
     alt: "Sala i scena Hali Radość — industrialna przestrzeń eventowa z zapleczem scenicznym",
-    // Inny kadr niż w SpacesExplorer — bliżej sceny / AV
     objectClassName: "object-[center_28%]",
   },
   realizations: {
@@ -74,8 +73,8 @@ export const images = {
       alt: "Sala koncertowa Hali Radość gotowa na wydarzenie — scena i widownia",
     },
     openDay: {
-      src: "/images/hero-stocznia.webp",
-      alt: "Stocznia Cesarska — kontekst miejskich wydarzeń przy Hali 40A",
+      src: "/images/hero-event.webp",
+      alt: "Wydarzenie w Hali Radość — goście w industrialnej przestrzeni Hali 40A",
     },
     workshop: {
       src: "/images/sala-warsztaty.webp",

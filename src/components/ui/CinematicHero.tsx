@@ -35,7 +35,7 @@ export function CinematicHero({
           alt={image.alt}
           fill
           priority
-          quality={90}
+          quality={95}
           sizes="100vw"
           className="hero-media object-cover"
           style={{ objectPosition: imagePosition }}

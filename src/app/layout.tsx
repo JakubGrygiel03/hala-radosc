@@ -52,10 +52,10 @@ export const metadata: Metadata = {
     description: siteMeta.defaultDescription,
     images: [
       {
-        url: "/images/hero-sala.webp",
-        width: 1600,
-        height: 900,
-        alt: "Hala Radość — sala główna",
+        url: "/images/hero-event.webp",
+        width: 2560,
+        height: 1707,
+        alt: "Hala Radość — przestrzeń eventowa wypełniona gośćmi",
       },
     ],
   },
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteMeta.defaultTitle,
     description: siteMeta.defaultDescription,
-    images: ["/images/hero-sala.webp"],
+    images: ["/images/hero-event.webp"],
   },
   robots: {
     index: true,

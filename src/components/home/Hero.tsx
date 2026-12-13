@@ -10,7 +10,7 @@ export function Hero() {
       title={heroContent.title}
       subtitle={heroContent.subtitle}
       image={images.hero}
-      imagePosition="center 45%"
+      imagePosition="center 40%"
       meta={heroContent.badge}
       actions={
         <>
