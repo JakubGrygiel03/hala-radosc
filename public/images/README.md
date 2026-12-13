@@ -6,8 +6,8 @@ Lokalne, zoptymalizowane assety WebP/PNG. Po spotkaniu z biurem podmień pliki 1
 | :--- | :--- |
 | `logo-hala-radosc-black.png` | Header (jasne tło) |
 | `logo-hala-radosc-white.png` | Wariant na ciemne tło |
-| `hero-sala.webp` | Sala Główna ze sceną — hero, tech, koncert, page hero przestrzeni |
-| `hero-stocznia.webp` | Dron Stoczni Cesarskiej — gospodarz, hero kontaktu |
-| `konferencja-ukraine.webp` | Ceglane wejście z gośćmi — foyer, realizacje, page hero realizacji |
-| `kawiarnia-barisci.webp` | Barści w kawiarni Hali Radość (`object-[center_20%]`) |
+| `hero-stocznia.webp` | Dron Stoczni Cesarskiej — hero homepage, page hero przestrzeni, dzień otwarty |
+| `hero-sala.webp` | Sala Główna ze sceną — SpacesExplorer, tech (inny kadr), koncert |
+| `konferencja-ukraine.webp` | Ceglane wejście z gośćmi — foyer, hero kontaktu/realizacji, UkraineRecovery |
+| `kawiarnia-bar.webp` | Bar kawowy — zakładka / karta kawiarni |
 | `sala-warsztaty.webp` | Warsztat przez bulaj — sale konferencyjne / warsztaty |

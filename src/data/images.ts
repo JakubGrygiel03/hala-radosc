@@ -3,6 +3,8 @@
  * =====================================================
  * Wszystkie pliki w `/public/images/`.
  * Po spotkaniu z biurem: podmień pliki 1:1 zachowując nazwy albo zaktualizuj `src` poniżej.
+ *
+ * Zasada: kolejne duże kadry na homepage nie powtarzają tego samego pliku.
  */
 
 export const images = {
@@ -17,8 +19,8 @@ export const images = {
     },
   },
   hero: {
-    src: "/images/hero-sala.webp",
-    alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa ze sceną i widownią",
+    src: "/images/hero-stocznia.webp",
+    alt: "Hala Radość (Hala 40A) na terenie Stoczni Cesarskiej w Gdańsku — ujęcie z drona o złotej godzinie",
   },
   heroExterior: {
     src: "/images/hero-stocznia.webp",
@@ -26,12 +28,12 @@ export const images = {
   },
   pageHeroes: {
     spaces: {
-      src: "/images/hero-sala.webp",
-      alt: "Sala główna Hali Radość — industrialna przestrzeń eventowa ze sceną i widownią",
-    },
-    contact: {
       src: "/images/hero-stocznia.webp",
       alt: "Stocznia Cesarska w Gdańsku — lokalizacja Hali Radość widziana z powietrza",
+    },
+    contact: {
+      src: "/images/konferencja-ukraine.webp",
+      alt: "Wejście do Hali Radość z gośćmi — ceglana fasada Hali 40A",
     },
     realizations: {
       src: "/images/konferencja-ukraine.webp",
@@ -52,14 +54,15 @@ export const images = {
       alt: "Strefa wejściowa Hali Radość — ceglane wejście i powitanie gości wydarzenia",
     },
     kawiarnia: {
-      src: "/images/kawiarnia-barisci.webp",
-      alt: "Kawiarnia Hali Radość — bariści za barem z menu kaw speciality",
-      objectClassName: "object-[center_20%]",
+      src: "/images/kawiarnia-bar.webp",
+      alt: "Strefa kawiarniana w klimacie industrialnym — bar kawowy z kawą speciality",
     },
   },
   tech: {
     src: "/images/hero-sala.webp",
     alt: "Sala i scena Hali Radość — industrialna przestrzeń eventowa z zapleczem scenicznym",
+    // Inny kadr niż w SpacesExplorer — bliżej sceny / AV
+    objectClassName: "object-[center_28%]",
   },
   realizations: {
     ukraineRecovery: {
@@ -71,8 +74,8 @@ export const images = {
       alt: "Sala koncertowa Hali Radość gotowa na wydarzenie — scena i widownia",
     },
     openDay: {
-      src: "/images/konferencja-ukraine.webp",
-      alt: "Dzień Otwarty przy Hali 40A — goście przed ceglanym wejściem Stoczni Cesarskiej",
+      src: "/images/hero-stocznia.webp",
+      alt: "Stocznia Cesarska — kontekst miejskich wydarzeń przy Hali 40A",
     },
     workshop: {
       src: "/images/sala-warsztaty.webp",

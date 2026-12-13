@@ -26,7 +26,7 @@ export default function PrzestrzeniePage() {
         meta="Sala · Foyer · Konferencje · Kawiarnia"
         actions={
           <>
-            <PrintButton label="Pobierz Kartę Obiektu" />
+            <PrintButton />
             <Button href="/#konfigurator" variant="outline-light">
               Zapytaj o termin
             </Button>

@@ -1,17 +1,22 @@
-"use client";
-
-import { Printer } from "lucide-react";
+import { FileDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
-export function PrintButton({ label = "Drukuj / Zapisz Kartę Obiektu jako PDF" }: { label?: string }) {
+const PDF_HREF = "/karta-obiektu-hala-radosc.pdf";
+
+export function PrintButton({
+  label = "Pobierz Kartę Obiektu (PDF)",
+}: {
+  label?: string;
+}) {
   return (
     <Button
-      type="button"
+      href={PDF_HREF}
+      target="_blank"
+      rel="noopener noreferrer"
       variant="primary"
       className="no-print"
-      onClick={() => window.print()}
     >
-      <Printer className="size-4" aria-hidden />
+      <FileDown className="size-4" aria-hidden />
       {label}
     </Button>
   );

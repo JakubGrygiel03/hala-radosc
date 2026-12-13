@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { images } from "@/data/images";
 import { techItems } from "@/data/tech";
-import { Button } from "@/components/ui/Button";
+import { PrintButton } from "@/components/ui/PrintButton";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 export function TechSection() {
@@ -37,9 +37,7 @@ export function TechSection() {
           </ul>
 
           <div className="mt-10" data-print-hide="true">
-            <Button href="/przestrzenie#specyfikacja" variant="primary">
-              Pobierz Kartę Obiektu (PDF / Wydruk)
-            </Button>
+            <PrintButton />
           </div>
         </div>
 
@@ -49,7 +47,7 @@ export function TechSection() {
             alt={images.tech.alt}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
-            className="object-cover"
+            className={`object-cover${images.tech.objectClassName ? ` ${images.tech.objectClassName}` : ""}`}
           />
           <div className="scrim-bottom absolute inset-0" aria-hidden />
           <p className="absolute bottom-4 left-4 text-xs tracking-[0.08em] text-paper/90 uppercase">
