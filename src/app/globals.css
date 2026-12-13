@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+:root {
+  --color-paper: #f7f5f0;
+  --color-warm-white: #ffffff;
+  --color-border-light: #e5e0d8;
+  --color-anthracite: #121417;
+  --color-iron: #1c2026;
+  --color-ink: #16181d;
+  --color-muted: #5a606b;
+  --color-muted-dark: #a0a7b4;
+  --color-amarant: #e72c57;
+  --color-amarant-hover: #c92248;
+  --color-brick: #c86d3b;
+  --color-paper-on-dark: #f7f5f0;
+
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --radius-arch: 2px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-paper: var(--color-paper);
+  --color-warm-white: var(--color-warm-white);
+  --color-border-light: var(--color-border-light);
+  --color-anthracite: var(--color-anthracite);
+  --color-iron: var(--color-iron);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --color-muted-dark: var(--color-muted-dark);
+  --color-amarant: var(--color-amarant);
+  --color-amarant-hover: var(--color-amarant-hover);
+  --color-brick: var(--color-brick);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+  --radius-arch: 2px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-amarant) 28%, transparent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amarant);
+  outline-offset: 3px;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, "Times New Roman", serif;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+}
+
+.font-mono-label {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.04em;
+}
+
+.section-pad {
+  padding-block: clamp(3.25rem, 5.5vw, 5rem);
+}
+
+.container-site {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+/* Sticky header ~4.5rem — keep target just under it, not mid-void */
+.scroll-mt-header {
+  scroll-margin-top: 5rem;
+}
+
+/* Anchored blocks: less empty air above the title after jump */
+.section-anchor {
+  padding-top: clamp(1.25rem, 2.5vw, 2rem);
+  padding-bottom: clamp(3.25rem, 5.5vw, 5rem);
+  scroll-margin-top: 5rem;
+}
+
+.scrim-hero {
+  /* Stronger left/bottom veil so white copy stays readable without muddy whole photo */
+  background:
+    linear-gradient(
+      to top,
+      rgba(18, 20, 23, 0.88) 0%,
+      rgba(18, 20, 23, 0.35) 42%,
+      rgba(18, 20, 23, 0.2) 100%
+    ),
+    linear-gradient(
+      95deg,
+      rgba(18, 20, 23, 0.78) 0%,
+      rgba(18, 20, 23, 0.45) 38%,
+      rgba(18, 20, 23, 0.12) 72%,
+      rgba(18, 20, 23, 0.05) 100%
+    );
+}
+
+@keyframes hero-media-in {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.35rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-media {
+  animation: hero-media-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform;
+}
+
+.hero-copy {
+  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.hero-meta {
+  animation: hero-copy-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-media,
+  .hero-copy,
+  .hero-meta {
+    animation: none;
+  }
+}
+
+.scrim-bottom {
+  background: linear-gradient(
+    to top,
+    rgba(18, 20, 23, 0.7) 0%,
+    rgba(18, 20, 23, 0.15) 55%,
+    transparent 100%
+  );
+}
+
+.hairline {
+  border-color: var(--color-border-light);
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav,
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: none !important;
+  }
+
+  .container-site {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+}
+
+.print-only {
+  display: none;
+}
