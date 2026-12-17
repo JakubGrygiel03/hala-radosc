@@ -39,17 +39,17 @@ export type CmsSpace = {
 
 export type CmsRealization = {
   id: string;
-  category: RealizationCategory;
+  categories: RealizationCategory[];
   inquiryEventType: InquiryEventType;
   title: LocalizedString;
   summary: LocalizedString;
   fullDescription: LocalizedString;
   categoryLabel: LocalizedString;
   format: LocalizedString;
-  scale: LocalizedString;
   zones: string[];
   coverSrc: string;
   gallery: CmsGalleryImage[];
+  published: boolean;
 };
 
 export type CmsFaqItem = {

@@ -29,7 +29,6 @@ export type RealizationItemMessage = {
   categoryLabel: string;
   zones: string[];
   format: string;
-  scale: string;
 };
 
 export type FaqItemMessage = {
@@ -823,17 +822,18 @@ const plMessages: Messages = {
   realizationsPage: {
     heroTitle: "Realizacje w Hali Radość",
     heroSubtitle:
-      "Od konferencji międzynarodowych po koncerty na żywo i wydarzenia miejskie w Stoczni Cesarskiej — dowód, że obiekt żyje.",
-    heroMeta: "Konferencje · Koncerty · Kultura · Warsztaty",
+      "Od konferencji międzynarodowych po koncerty na żywo i wydarzenia okolicznościowe w Stoczni Cesarskiej — dowód, że obiekt żyje.",
+    heroMeta: "Koncerty · Konferencje · Bankiety · Kultura",
   },
   realizations: {
     categories: {
       wszystkie: "Wszystkie",
-      konferencje: "Konferencje",
       koncerty: "Koncerty",
-      kultura: "Kultura i Miasto",
+      konferencje: "Konferencje",
+      bankiety: "Bankiety",
       warsztaty: "Warsztaty",
-      spotkania: "Spotkania kameralne",
+      okolicznosciowe: "Okolicznościowe",
+      kultura: "Kultura",
     },
     categoryFilterAria: "Filtr kategorii realizacji",
     viewPhotos: "Zobacz zdjęcia",
@@ -841,76 +841,85 @@ const plMessages: Messages = {
     inquireSimilar: "Zapytaj o podobne wydarzenie",
     emptyCategory: "Brak realizacji w tej kategorii.",
     items: {
-      "koncert-michala-krola": {
-        title: "Koncert Michała Króla",
-        categoryLabel: "Koncerty",
+      "swiateczny-koncert-michala-krola": {
+        title: "Świąteczny koncert Michała Króla",
+        categoryLabel: "Koncerty · Kultura",
         summary:
-          "Wieczór muzyczny na scenie Sali Koncertowej — pełna widownia i klimat industrialnego wnętrza.",
+          "Wyjątkowy wieczór muzyczny w świątecznej atmosferze. Industrialne wnętrze, nastrojowe oświetlenie sceniczne i muzyka na żywo stworzyły przestrzeń do wspólnego przeżywania koncertu.",
         fullDescription:
-          "Koncert Michała Króla w Sali Koncertowej Hali Radość. Scena, oświetlenie i nagłośnienie obiektu stworzyły ciepłą, kameralną atmosferę wieczoru muzycznego. Goście korzystali także ze strefy foyer i kawiarnianej w przerwie.",
-        format: "Koncert / widowisko",
-        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-        scale: "średnia–duża",
+          "Wyjątkowy wieczór muzyczny w świątecznej atmosferze. Industrialne wnętrze, nastrojowe oświetlenie sceniczne i muzyka na żywo stworzyły przestrzeń do wspólnego przeżywania koncertu.",
+        format: "Koncert świąteczny",
+        zones: ["Sala koncertowa", "Foyer"],
+      },
+      "dzien-otwarty-hali-radosc": {
+        title: "Dzień Otwarty Hali Radość",
+        categoryLabel: "Kultura · Okolicznościowe",
+        summary:
+          "Wydarzenie otwierające przestrzeń Hali Radość dla mieszkańców Gdańska. Okazja do poznania historii budynku, efektów jego rewitalizacji oraz nowych możliwości wykorzystania industrialnych wnętrz Stoczni Cesarskiej.",
+        fullDescription:
+          "Wydarzenie otwierające przestrzeń Hali Radość dla mieszkańców Gdańska. Okazja do poznania historii budynku, efektów jego rewitalizacji oraz nowych możliwości wykorzystania industrialnych wnętrz Stoczni Cesarskiej.",
+        format: "Wydarzenie otwarte",
+        zones: ["Sala koncertowa", "Foyer", "Sale konferencyjne", "Kawiarnia"],
       },
       "ukraine-recovery": {
-        title: "Event Ukraina / UkraineRecovery",
+        title: "Ukraine Recovery",
         categoryLabel: "Konferencje",
         summary:
-          "Duża konferencja z obsługą multimedialną, rejestracją w foyer i strefą networkingową.",
+          "Międzynarodowe wydarzenie konferencyjne poświęcone tematyce odbudowy Ukrainy. Przestrzeń do wymiany doświadczeń, merytorycznych dyskusji, nawiązywania kontaktów i budowania współpracy.",
         fullDescription:
-          "Wydarzenie UkraineRecovery zgromadziło gości w Sali Koncertowej z pełnym zapleczem scenicznym i multimedialnym. Foyer służyło rejestracji i networkingowi, a przestrzeń kawiarniana — przerwom kawowym między sesjami.",
-        format: "Konferencja / kongres",
-        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-        scale: "duża / międzynarodowa",
+          "Międzynarodowe wydarzenie konferencyjne poświęcone tematyce odbudowy Ukrainy. Przestrzeń do wymiany doświadczeń, merytorycznych dyskusji, nawiązywania kontaktów i budowania współpracy.",
+        format: "Konferencja międzynarodowa",
+        zones: ["Sala koncertowa", "Foyer", "Sale konferencyjne", "Kawiarnia"],
+      },
+      "baby-shower": {
+        title: "Baby shower",
+        categoryLabel: "Okolicznościowe",
+        summary:
+          "Kameralne przyjęcie okolicznościowe w przytulnej aranżacji. Naturalne światło, indywidualnie przygotowana dekoracja i swobodna atmosfera stworzyły wyjątkowe miejsce do wspólnego świętowania.",
+        fullDescription:
+          "Kameralne przyjęcie okolicznościowe w przytulnej aranżacji. Naturalne światło, indywidualnie przygotowana dekoracja i swobodna atmosfera stworzyły wyjątkowe miejsce do wspólnego świętowania.",
+        format: "Przyjęcie okolicznościowe",
+        zones: ["Foyer", "Kawiarnia"],
+      },
+      "brunch-w-foyer": {
+        title: "Brunch w foyer",
+        categoryLabel: "Bankiety · Okolicznościowe",
+        summary:
+          "Spotkanie przy wspólnym stole w przestronnym, pełnym naturalnego światła wnętrzu. Swobodna aranżacja przestrzeni sprzyjała rozmowom, integracji i wspólnemu spędzaniu czasu.",
+        fullDescription:
+          "Spotkanie przy wspólnym stole w przestronnym, pełnym naturalnego światła wnętrzu. Swobodna aranżacja przestrzeni sprzyjała rozmowom, integracji i wspólnemu spędzaniu czasu.",
+        format: "Spotkanie brunchowe",
+        zones: ["Foyer", "Kawiarnia"],
       },
       "konferencja-psychologiczna": {
-        title: "Konferencja Psychologiczna",
+        title: "Konferencja psychologiczna o zdrowiu psychicznym dzieci",
         categoryLabel: "Konferencje",
         summary:
-          "Format konferencyjny z panelem w sali głównej i ścieżkami warsztatowymi w salach bocznych.",
+          "Wydarzenie edukacyjne poświęcone zdrowiu psychicznemu dzieci. Przestrzeń do poszerzania wiedzy, wymiany doświadczeń i podejmowania ważnych tematów związanych z dobrostanem najmłodszych.",
         fullDescription:
-          "Konferencja psychologiczna połączyła wykłady w Sali Koncertowej z kameralnymi sesjami w salach konferencyjnych. Uczestnicy korzystali z foyer przy rejestracji oraz z przestrzeni kawiarnianej podczas przerw.",
-        format: "Konferencja / warsztaty",
-        zones: [
-          "Sala Koncertowa",
-          "Sale Konferencyjne",
-          "Foyer",
-          "Kawiarnia",
-        ],
-        scale: "średnia–duża",
+          "Wydarzenie edukacyjne poświęcone zdrowiu psychicznemu dzieci. Przestrzeń do poszerzania wiedzy, wymiany doświadczeń i podejmowania ważnych tematów związanych z dobrostanem najmłodszych.",
+        format: "Konferencja edukacyjna",
+        zones: ["Sala koncertowa", "Foyer", "Kawiarnia"],
       },
-      "koncert-tomasza-zoltko": {
-        title: "Koncert Tomasza Żółtko",
-        categoryLabel: "Koncerty",
+      "kameralne-koncerty": {
+        title: "Kameralne koncerty",
+        categoryLabel: "Koncerty · Kultura",
         summary:
-          "Koncert na żywo z pełnym zapleczem scenicznym Hali Radość i gościnną atmosferą foyer.",
+          "Spotkania z muzyką na żywo w intymnej atmosferze. Elastyczna aranżacja sali, odpowiednio dobrane oświetlenie i profesjonalne nagłośnienie pozwalają stworzyć przestrzeń sprzyjającą bliskiej relacji artystów z publicznością.",
         fullDescription:
-          "Koncert Tomasza Żółtko wypełnił Salę Koncertową energią występu na żywo. Obiekt zapewnił scenę, nagłośnienie i oświetlenie, a foyer i przestrzeń kawiarniana dopełniły wieczór przed i po występie.",
-        format: "Koncert / widowisko",
-        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-        scale: "średnia–duża",
+          "Spotkania z muzyką na żywo w intymnej atmosferze. Elastyczna aranżacja sali, odpowiednio dobrane oświetlenie i profesjonalne nagłośnienie pozwalają stworzyć przestrzeń sprzyjającą bliskiej relacji artystów z publicznością.",
+        format: "Koncert kameralny",
+        zones: ["Sala koncertowa"],
       },
-      "festyn-dzien-dziecka": {
-        title: "Festyn na Dzień Dziecka",
-        categoryLabel: "Kultura i Miasto",
+      "koncerty-chorale": {
+        title: "Koncerty chóralne",
+        categoryLabel: "Koncerty · Kultura",
         summary:
-          "Otwarte wydarzenie rodzinne wpisane w życie Stoczni Cesarskiej i lokalnej społeczności.",
+          "Wyjątkowe wydarzenia muzyczne, podczas których na scenie Hali Radość wystąpił 20-osobowy chór wraz z zespołem muzycznym. Profesjonalne nagłośnienie, oświetlenie sceniczne oraz przestronna scena umożliwiły realizację rozbudowanego projektu wokalno-instrumentalnego w industrialnym wnętrzu.",
         fullDescription:
-          "Festyn na Dzień Dziecka otworzył przestrzenie Hali Radość na rodziny i mieszkańców. Sala Koncertowa, foyer i sale boczne pracowały jako strefy atrakcji, spotkań i wspólnej zabawy w industrialnym klimacie obiektu.",
-        format: "Wydarzenie miejskie / rodzinne",
-        zones: ["Sala Koncertowa", "Foyer", "Sale Konferencyjne"],
-        scale: "otwarte / miejskie",
-      },
-      "kameralne-przyjecie-babyshower": {
-        title: "Kameralne przyjęcie / Babyshower",
-        categoryLabel: "Spotkania kameralne",
-        summary:
-          "Ciepłe, kameralne przyjęcie w salach bocznych i przestrzeni kawiarnianej — bez hotelowego chłodu.",
-        fullDescription:
-          "Babyshower w kameralnej aranżacji sal konferencyjnych i przestrzeni kawiarnianej. Elastyczny układ mebli, możliwość cateringu zewnętrznego lub własnego oraz przyjazna atmosfera wyróżniają Halę Radość na tle typowych sal hotelowych.",
-        format: "Spotkanie kameralne",
-        zones: ["Sale Konferencyjne", "Kawiarnia"],
-        scale: "kameralna",
+          "Wyjątkowe wydarzenia muzyczne, podczas których na scenie Hali Radość wystąpił 20-osobowy chór wraz z zespołem muzycznym. Profesjonalne nagłośnienie, oświetlenie sceniczne oraz przestronna scena umożliwiły realizację rozbudowanego projektu wokalno-instrumentalnego w industrialnym wnętrzu.",
+        format: "Koncert chóralny",
+        zones: ["Sala koncertowa", "Foyer"],
       },
     },
   },
@@ -1307,17 +1316,18 @@ const enMessages: Messages = {
   realizationsPage: {
     heroTitle: "Events at Hala Radość",
     heroSubtitle:
-      "From international conferences to live concerts and city events at the Imperial Shipyard — proof the venue is alive.",
-    heroMeta: "Conferences · Concerts · Culture · Workshops",
+      "From international conferences to live concerts and special occasions at the Imperial Shipyard — proof the venue is alive.",
+    heroMeta: "Concerts · Conferences · Banquets · Culture",
   },
   realizations: {
     categories: {
       wszystkie: "All",
-      konferencje: "Conferences",
       koncerty: "Concerts",
-      kultura: "Culture & City",
+      konferencje: "Conferences",
+      bankiety: "Banquets",
       warsztaty: "Workshops",
-      spotkania: "Intimate Gatherings",
+      okolicznosciowe: "Special occasions",
+      kultura: "Culture",
     },
     categoryFilterAria: "Event category filter",
     viewPhotos: "View photos",
@@ -1325,71 +1335,85 @@ const enMessages: Messages = {
     inquireSimilar: "Inquire about a similar event",
     emptyCategory: "No events in this category.",
     items: {
-      "koncert-michala-krola": {
-        title: "Michał Król Concert",
-        categoryLabel: "Concerts",
+      "swiateczny-koncert-michala-krola": {
+        title: "Michał Król Christmas Concert",
+        categoryLabel: "Concerts · Culture",
         summary:
-          "A musical evening on the Concert Hall stage — a full audience and the atmosphere of industrial interiors.",
+          "An exceptional musical evening in a festive atmosphere. The industrial interior, atmospheric stage lighting, and live music created a space for sharing the concert together.",
         fullDescription:
-          "Michał Król's concert in the Concert Hall at Hala Radość. The venue's stage, lighting, and sound created a warm, intimate musical atmosphere. Guests also used the foyer and café zones during the break.",
-        format: "Concert / live show",
-        zones: ["Concert Hall", "Foyer", "Café"],
-        scale: "medium–large",
+          "An exceptional musical evening in a festive atmosphere. The industrial interior, atmospheric stage lighting, and live music created a space for sharing the concert together.",
+        format: "Christmas concert",
+        zones: ["Concert Hall", "Foyer"],
+      },
+      "dzien-otwarty-hali-radosc": {
+        title: "Hala Radość Open Day",
+        categoryLabel: "Culture · Special occasions",
+        summary:
+          "An event opening Hala Radość to the residents of Gdańsk. A chance to discover the building's history, the results of its revitalisation, and new ways to use the industrial interiors of the Imperial Shipyard.",
+        fullDescription:
+          "An event opening Hala Radość to the residents of Gdańsk. A chance to discover the building's history, the results of its revitalisation, and new ways to use the industrial interiors of the Imperial Shipyard.",
+        format: "Open event",
+        zones: ["Concert Hall", "Foyer", "Conference Rooms", "Café"],
       },
       "ukraine-recovery": {
-        title: "UkraineRecovery Event",
+        title: "Ukraine Recovery",
         categoryLabel: "Conferences",
         summary:
-          "A large conference with multimedia support, foyer registration, and a networking area.",
+          "An international conference focused on Ukraine's recovery. A space for exchanging experience, substantive discussion, making contacts, and building cooperation.",
         fullDescription:
-          "The UkraineRecovery event brought guests to the Concert Hall with full stage and multimedia infrastructure. The foyer hosted registration and networking; the café space served coffee breaks between sessions.",
-        format: "Conference / congress",
-        zones: ["Concert Hall", "Foyer", "Café"],
-        scale: "large / international",
+          "An international conference focused on Ukraine's recovery. A space for exchanging experience, substantive discussion, making contacts, and building cooperation.",
+        format: "International conference",
+        zones: ["Concert Hall", "Foyer", "Conference Rooms", "Café"],
+      },
+      "baby-shower": {
+        title: "Baby shower",
+        categoryLabel: "Special occasions",
+        summary:
+          "An intimate celebration in a cosy arrangement. Natural light, individually prepared décor, and a relaxed atmosphere created a special place for celebrating together.",
+        fullDescription:
+          "An intimate celebration in a cosy arrangement. Natural light, individually prepared décor, and a relaxed atmosphere created a special place for celebrating together.",
+        format: "Special occasion gathering",
+        zones: ["Foyer", "Café"],
+      },
+      "brunch-w-foyer": {
+        title: "Brunch in the foyer",
+        categoryLabel: "Banquets · Special occasions",
+        summary:
+          "A gathering around a shared table in a spacious interior full of natural light. The open layout encouraged conversation, connection, and time spent together.",
+        fullDescription:
+          "A gathering around a shared table in a spacious interior full of natural light. The open layout encouraged conversation, connection, and time spent together.",
+        format: "Brunch gathering",
+        zones: ["Foyer", "Café"],
       },
       "konferencja-psychologiczna": {
-        title: "Psychology Conference",
+        title: "Psychology conference on children's mental health",
         categoryLabel: "Conferences",
         summary:
-          "Conference format with a main-hall panel and workshop tracks in side rooms.",
+          "An educational event dedicated to children's mental health. A space for expanding knowledge, exchanging experience, and addressing important topics related to the wellbeing of the youngest.",
         fullDescription:
-          "The psychology conference combined lectures in the Concert Hall with intimate sessions in the conference rooms. Participants used the foyer for registration and the café space during breaks.",
-        format: "Conference / workshops",
-        zones: ["Concert Hall", "Conference Rooms", "Foyer", "Café"],
-        scale: "medium–large",
-      },
-      "koncert-tomasza-zoltko": {
-        title: "Tomasz Żółtko Concert",
-        categoryLabel: "Concerts",
-        summary:
-          "A live concert with full stage infrastructure at Hala Radość and a welcoming foyer atmosphere.",
-        fullDescription:
-          "Tomasz Żółtko's concert filled the Concert Hall with live performance energy. The venue provided stage, sound, and lighting; foyer and café spaces rounded off the evening before and after the show.",
-        format: "Concert / live show",
+          "An educational event dedicated to children's mental health. A space for expanding knowledge, exchanging experience, and addressing important topics related to the wellbeing of the youngest.",
+        format: "Educational conference",
         zones: ["Concert Hall", "Foyer", "Café"],
-        scale: "medium–large",
       },
-      "festyn-dzien-dziecka": {
-        title: "Children's Day Festival",
-        categoryLabel: "Culture & City",
+      "kameralne-koncerty": {
+        title: "Chamber concerts",
+        categoryLabel: "Concerts · Culture",
         summary:
-          "An open family event rooted in Imperial Shipyard life and the local community.",
+          "Live music gatherings in an intimate atmosphere. Flexible hall layout, carefully chosen lighting, and professional sound create a space that brings artists and audience closer together.",
         fullDescription:
-          "The Children's Day festival opened Hala Radość to families and residents. The Concert Hall, foyer, and side rooms worked as zones for attractions, meetings, and shared fun in the venue's industrial setting.",
-        format: "City / family event",
-        zones: ["Concert Hall", "Foyer", "Conference Rooms"],
-        scale: "open / city-wide",
+          "Live music gatherings in an intimate atmosphere. Flexible hall layout, carefully chosen lighting, and professional sound create a space that brings artists and audience closer together.",
+        format: "Chamber concert",
+        zones: ["Concert Hall"],
       },
-      "kameralne-przyjecie-babyshower": {
-        title: "Intimate Gathering / Baby Shower",
-        categoryLabel: "Intimate Gatherings",
+      "koncerty-chorale": {
+        title: "Choral concerts",
+        categoryLabel: "Concerts · Culture",
         summary:
-          "A warm, intimate celebration in side rooms and the café space — without hotel formality.",
+          "Exceptional musical events featuring a 20-person choir with a band on the Hala Radość stage. Professional sound, stage lighting, and a spacious stage made a complex vocal-instrumental project possible in an industrial interior.",
         fullDescription:
-          "A baby shower in an intimate setup of conference rooms and the café space. Flexible furniture layout, external or own catering, and a friendly atmosphere set Hala Radość apart from typical hotel function rooms.",
-        format: "Intimate gathering",
-        zones: ["Conference Rooms", "Café"],
-        scale: "intimate",
+          "Exceptional musical events featuring a 20-person choir with a band on the Hala Radość stage. Professional sound, stage lighting, and a spacious stage made a complex vocal-instrumental project possible in an industrial interior.",
+        format: "Choral concert",
+        zones: ["Concert Hall", "Foyer"],
       },
     },
   },

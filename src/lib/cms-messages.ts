@@ -199,7 +199,6 @@ export function buildMessagesFromCms(
       categoryLabel: localize(item.categoryLabel, locale),
       zones: item.zones,
       format: localize(item.format, locale),
-      scale: localize(item.scale, locale),
     };
   }
   base.realizations = {

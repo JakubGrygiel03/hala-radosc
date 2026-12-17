@@ -17,11 +17,12 @@ type CategoryId = "wszystkie" | RealizationCategory;
 
 const categoryOrder: CategoryId[] = [
   "wszystkie",
-  "konferencje",
   "koncerty",
-  "kultura",
+  "konferencje",
+  "bankiety",
   "warsztaty",
-  "spotkania",
+  "okolicznosciowe",
+  "kultura",
 ];
 
 export function RealizationsGrid() {
@@ -29,16 +30,16 @@ export function RealizationsGrid() {
   const { content } = useCmsContent();
   const realizations = useMemo(
     () =>
-      content.realizations.map((item) =>
-        cmsRealizationToRealization(item, locale),
-      ),
+      content.realizations
+        .filter((item) => item.published)
+        .map((item) => cmsRealizationToRealization(item, locale)),
     [content.realizations, locale],
   );
   const [filter, setFilter] = useState<CategoryId>("wszystkie");
   const [activeItem, setActiveItem] = useState<Realization | null>(null);
 
   const visibleCategories = useMemo(() => {
-    const used = new Set(realizations.map((item) => item.category));
+    const used = new Set(realizations.flatMap((item) => item.categories));
     return categoryOrder.filter(
       (category) => category === "wszystkie" || used.has(category),
     );
@@ -46,7 +47,7 @@ export function RealizationsGrid() {
 
   const items = useMemo(() => {
     if (filter === "wszystkie") return realizations;
-    return realizations.filter((item) => item.category === filter);
+    return realizations.filter((item) => item.categories.includes(filter));
   }, [filter, realizations]);
 
   return (

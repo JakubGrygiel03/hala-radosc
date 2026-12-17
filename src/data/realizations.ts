@@ -1,33 +1,31 @@
-import { images } from "./images";
 import type { InquiryEventType } from "./inquiry";
 
 export type RealizationCategory =
-  | "konferencje"
   | "koncerty"
-  | "kultura"
+  | "konferencje"
+  | "bankiety"
   | "warsztaty"
-  | "spotkania";
+  | "okolicznosciowe"
+  | "kultura";
 
 export type RealizationGalleryImage = {
   src: string;
   alt: string;
-  altEn?: string;
   caption?: string;
 };
 
 export type Realization = {
   id: string;
   title: string;
-  category: RealizationCategory;
+  categories: RealizationCategory[];
   categoryLabel: string;
   summary: string;
   fullDescription: string;
   format: string;
   zones: string[];
-  scale: string;
-  image: { src: string; alt: string; altEn?: string };
+  image: { src: string; alt: string };
   gallery: RealizationGalleryImage[];
-  /** Prefill typu wydarzenia w konfiguratorze */
+  published: boolean;
   inquiryEventType: InquiryEventType;
 };
 
@@ -36,224 +34,225 @@ export const realizationCategories: Array<{
   label: string;
 }> = [
   { id: "wszystkie", label: "Wszystkie" },
-  { id: "konferencje", label: "Konferencje" },
   { id: "koncerty", label: "Koncerty" },
-  { id: "kultura", label: "Kultura i Miasto" },
+  { id: "konferencje", label: "Konferencje" },
+  { id: "bankiety", label: "Bankiety" },
   { id: "warsztaty", label: "Warsztaty" },
-  { id: "spotkania", label: "Spotkania kameralne" },
+  { id: "okolicznosciowe", label: "Okolicznościowe" },
+  { id: "kultura", label: "Kultura" },
 ];
 
-/** Placeholdery do czasu dedykowanych galerii wydarzeń od Ani. */
-const coverConcert = {
-  src: "/images/home/koncert-swiateczny.webp",
-  alt: "Publiczność podczas koncertu w Hali Radość",
-  altEn: "Audience during a concert at Hala Radość",
-} as const;
-
-const coverConference = {
-  src: images.hero.src,
-  alt: images.hero.alt,
-  altEn: images.hero.altEn,
-} as const;
-
-const coverWelcome = {
-  src: images.contactPhoto.src,
-  alt: images.contactPhoto.alt,
-  altEn: images.contactPhoto.altEn,
-} as const;
-
-const coverWorkshop = {
-  src: images.spaces.saleKonferencyjne.src,
-  alt: images.spaces.saleKonferencyjne.alt,
-  altEn: images.spaces.saleKonferencyjne.altEn,
-} as const;
-
-const coverCafe = {
-  src: images.spaces.kawiarnia.src,
-  alt: images.spaces.kawiarnia.alt,
-  altEn: images.spaces.kawiarnia.altEn,
-} as const;
+function categoryLabel(categories: RealizationCategory[]): string {
+  const labels: Record<RealizationCategory, string> = {
+    koncerty: "Koncerty",
+    konferencje: "Konferencje",
+    bankiety: "Bankiety",
+    warsztaty: "Warsztaty",
+    okolicznosciowe: "Okolicznościowe",
+    kultura: "Kultura",
+  };
+  return categories.map((c) => labels[c]).join(" · ");
+}
 
 export const realizations: Realization[] = [
-  // TODO: Ania — dedykowana galeria z ludźmi (koncert Michała Króla)
   {
-    id: "koncert-michala-krola",
-    title: "Koncert Michała Króla",
-    category: "koncerty",
-    categoryLabel: "Koncerty",
+    id: "swiateczny-koncert-michala-krola",
+    title: "Świąteczny koncert Michała Króla",
+    categories: ["koncerty", "kultura"],
+    categoryLabel: categoryLabel(["koncerty", "kultura"]),
     summary:
-      "Wieczór muzyczny na scenie Sali Koncertowej — pełna widownia i klimat industrialnego wnętrza.",
+      "Wyjątkowy wieczór muzyczny w świątecznej atmosferze. Industrialne wnętrze, nastrojowe oświetlenie sceniczne i muzyka na żywo stworzyły przestrzeń do wspólnego przeżywania koncertu.",
     fullDescription:
-      "Koncert Michała Króla w Sali Koncertowej Hali Radość. Scena, oświetlenie i nagłośnienie obiektu stworzyły ciepłą, kameralną atmosferę wieczoru muzycznego. Goście korzystali także ze strefy foyer i kawiarnianej w przerwie.",
-    format: "Koncert / widowisko",
-    zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-    scale: "średnia–duża",
-    image: coverConcert,
-    gallery: [
-      {
-        src: coverConcert.src,
-        alt: "Koncert Michała Króla — Sala Koncertowa Hali Radość",
-        altEn: "Michał Król concert — Concert Hall at Hala Radość",
-      },
-      {
-        src: coverConference.src,
-        alt: "Publiczność podczas wydarzenia w Hali Radość",
-        altEn: "Audience during an event at Hala Radość",
-      },
-    ],
-    inquiryEventType: "koncert",
-  },
-  // TODO: Ania — dedykowana galeria z ludźmi (UkraineRecovery)
-  {
-    id: "ukraine-recovery",
-    title: "Event Ukraina / UkraineRecovery",
-    category: "konferencje",
-    categoryLabel: "Konferencje",
-    summary:
-      "Duża konferencja z obsługą multimedialną, rejestracją w foyer i strefą networkingową.",
-    fullDescription:
-      "Wydarzenie UkraineRecovery zgromadziło gości w Sali Koncertowej z pełnym zapleczem scenicznym i multimedialnym. Foyer służyło rejestracji i networkingowi, a przestrzeń kawiarniana — przerwom kawowym między sesjami.",
-    format: "Konferencja / kongres",
-    zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-    scale: "duża / międzynarodowa",
-    image: coverWelcome,
-    gallery: [
-      {
-        src: coverWelcome.src,
-        alt: "UkraineRecovery — powitanie gości w Hali Radość",
-        altEn: "UkraineRecovery — welcoming guests at Hala Radość",
-      },
-      {
-        src: coverConference.src,
-        alt: "Goście wydarzenia w industrialnej przestrzeni Hali Radość",
-        altEn: "Event guests in the industrial space of Hala Radość",
-      },
-    ],
-    inquiryEventType: "konferencja",
-  },
-  // TODO: Ania — dedykowana galeria z ludźmi (konferencja psychologiczna)
-  {
-    id: "konferencja-psychologiczna",
-    title: "Konferencja Psychologiczna",
-    category: "konferencje",
-    categoryLabel: "Konferencje",
-    summary:
-      "Format konferencyjny z panelem w sali głównej i ścieżkami warsztatowymi w salach bocznych.",
-    fullDescription:
-      "Konferencja psychologiczna połączyła wykłady w Sali Koncertowej z kameralnymi sesjami w salach konferencyjnych. Uczestnicy korzystali z foyer przy rejestracji oraz z przestrzeni kawiarnianej podczas przerw.",
-    format: "Konferencja / warsztaty",
-    zones: ["Sala Koncertowa", "Sale Konferencyjne", "Foyer", "Kawiarnia"],
-    scale: "średnia–duża",
-    image: coverConference,
-    gallery: [
-      {
-        src: coverConference.src,
-        alt: "Sala Koncertowa podczas konferencji psychologicznej",
-        altEn: "Concert Hall during the psychology conference",
-      },
-      {
-        src: coverWorkshop.src,
-        alt: "Sala warsztatowa — sesja równoległa",
-        altEn: "Workshop room — parallel session",
-      },
-      {
-        src: coverCafe.src,
-        alt: "Przestrzeń kawiarniana w przerwie konferencji",
-        altEn: "Café space during a conference break",
-      },
-    ],
-    inquiryEventType: "konferencja",
-  },
-  // TODO: Ania — dedykowana galeria z ludźmi (koncert Tomasza Żółtko)
-  {
-    id: "koncert-tomasza-zoltko",
-    title: "Koncert Tomasza Żółtko",
-    category: "koncerty",
-    categoryLabel: "Koncerty",
-    summary:
-      "Koncert na żywo z pełnym zapleczem scenicznym Hali Radość i gościnną atmosferą foyer.",
-    fullDescription:
-      "Koncert Tomasza Żółtko wypełnił Salę Koncertową energią występu na żywo. Obiekt zapewnił scenę, nagłośnienie i oświetlenie, a foyer i przestrzeń kawiarniana dopełniły wieczór przed i po występie.",
-    format: "Koncert / widowisko",
-    zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
-    scale: "średnia–duża",
+      "Wyjątkowy wieczór muzyczny w świątecznej atmosferze. Industrialne wnętrze, nastrojowe oświetlenie sceniczne i muzyka na żywo stworzyły przestrzeń do wspólnego przeżywania koncertu.",
+    format: "Koncert świąteczny",
+    zones: ["Sala koncertowa", "Foyer"],
     image: {
-      src: images.spaces.salaGlowna.src,
-      alt: "Scena Hali Radość podczas koncertu Tomasza Żółtko",
-      altEn: "Hala Radość stage during Tomasz Żółtko's concert",
+      src: "/images/home/koncert-swiateczny.webp",
+      alt: "Publiczność podczas świątecznego koncertu w Hali Radość",
     },
     gallery: [
       {
-        src: images.spaces.salaGlowna.src,
-        alt: "Scena Hali Radość podczas koncertu Tomasza Żółtko",
-        altEn: "Hala Radość stage during Tomasz Żółtko's concert",
-      },
-      {
-        src: coverConcert.src,
-        alt: "Goście podczas wydarzenia muzycznego",
-        altEn: "Guests during a music event",
+        src: "/images/home/koncert-swiateczny.webp",
+        alt: "Publiczność podczas świątecznego koncertu w Hali Radość",
       },
     ],
+    published: true,
     inquiryEventType: "koncert",
   },
-  // TODO: Ania — dedykowana galeria z ludźmi (festyn Dzień Dziecka)
   {
-    id: "festyn-dzien-dziecka",
-    title: "Festyn na Dzień Dziecka",
-    category: "kultura",
-    categoryLabel: "Kultura i Miasto",
+    id: "dzien-otwarty-hali-radosc",
+    title: "Dzień Otwarty Hali Radość",
+    categories: ["kultura", "okolicznosciowe"],
+    categoryLabel: categoryLabel(["kultura", "okolicznosciowe"]),
     summary:
-      "Otwarte wydarzenie rodzinne wpisane w życie Stoczni Cesarskiej i lokalnej społeczności.",
+      "Wydarzenie otwierające przestrzeń Hali Radość dla mieszkańców Gdańska. Okazja do poznania historii budynku, efektów jego rewitalizacji oraz nowych możliwości wykorzystania industrialnych wnętrz Stoczni Cesarskiej.",
     fullDescription:
-      "Festyn na Dzień Dziecka otworzył przestrzenie Hali Radość na rodziny i mieszkańców. Sala Koncertowa, foyer i sale boczne pracowały jako strefy atrakcji, spotkań i wspólnej zabawy w industrialnym klimacie obiektu.",
-    format: "Wydarzenie miejskie / rodzinne",
-    zones: ["Sala Koncertowa", "Foyer", "Sale Konferencyjne"],
-    scale: "otwarte / miejskie",
-    image: coverWelcome,
+      "Wydarzenie otwierające przestrzeń Hali Radość dla mieszkańców Gdańska. Okazja do poznania historii budynku, efektów jego rewitalizacji oraz nowych możliwości wykorzystania industrialnych wnętrz Stoczni Cesarskiej.",
+    format: "Wydarzenie otwarte",
+    zones: ["Sala koncertowa", "Foyer", "Sale konferencyjne", "Kawiarnia"],
+    image: {
+      src: "/images/przestrzenie/sala-glowna/sala-koncertowa-4.webp",
+      alt: "Sala koncertowa Hali Radość podczas Dnia Otwartego",
+    },
     gallery: [
       {
-        src: coverWelcome.src,
-        alt: "Festyn na Dzień Dziecka w Hali Radość",
-        altEn: "Children's Day festival at Hala Radość",
-      },
-      {
-        src: images.spaces.foyer.src,
-        alt: "Wejście i Foyer wypełnione gośćmi festynu",
-        altEn: "Entrance and foyer filled with festival guests",
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-4.webp",
+        alt: "Sala koncertowa Hali Radość podczas Dnia Otwartego",
       },
     ],
+    published: true,
     inquiryEventType: "wystawa",
   },
-  // TODO: Ania — dedykowana galeria z ludźmi (babyshower)
   {
-    id: "kameralne-przyjecie-babyshower",
-    title: "Kameralne przyjęcie / Babyshower",
-    category: "spotkania",
-    categoryLabel: "Spotkania kameralne",
+    id: "ukraine-recovery",
+    title: "Ukraine Recovery",
+    categories: ["konferencje"],
+    categoryLabel: categoryLabel(["konferencje"]),
     summary:
-      "Ciepłe, kameralne przyjęcie w salach bocznych i przestrzeni kawiarnianej — bez hotelowego chłodu.",
+      "Międzynarodowe wydarzenie konferencyjne poświęcone tematyce odbudowy Ukrainy. Przestrzeń do wymiany doświadczeń, merytorycznych dyskusji, nawiązywania kontaktów i budowania współpracy.",
     fullDescription:
-      "Babyshower w kameralnej aranżacji sal konferencyjnych i przestrzeni kawiarnianej. Elastyczny układ mebli, możliwość cateringu zewnętrznego lub własnego oraz przyjazna atmosfera wyróżniają Halę Radość na tle typowych sal hotelowych.",
-    format: "Spotkanie kameralne",
-    zones: ["Sale Konferencyjne", "Kawiarnia"],
-    scale: "kameralna",
+      "Międzynarodowe wydarzenie konferencyjne poświęcone tematyce odbudowy Ukrainy. Przestrzeń do wymiany doświadczeń, merytorycznych dyskusji, nawiązywania kontaktów i budowania współpracy.",
+    format: "Konferencja międzynarodowa",
+    zones: ["Sala koncertowa", "Foyer", "Sale konferencyjne", "Kawiarnia"],
     image: {
-      src: "/images/home/nakryty-stol.webp",
-      alt: "Kameralne przyjęcie — elegancko nakryty stół w Hali Radość",
-      altEn: "Intimate gathering — elegantly set table at Hala Radość",
+      src: "/images/przestrzenie/sala-glowna/sala-koncertowa-6.webp",
+      alt: "Sala koncertowa podczas konferencji Ukraine Recovery",
     },
     gallery: [
       {
-        src: "/images/home/nakryty-stol.webp",
-        alt: "Kameralne przyjęcie w Hali Radość",
-        altEn: "Intimate gathering at Hala Radość",
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-6.webp",
+        alt: "Sala koncertowa podczas konferencji Ukraine Recovery",
       },
       {
-        src: coverCafe.src,
-        alt: "Przestrzeń kawiarniana podczas spotkania",
-        altEn: "Café space during a gathering",
+        src: "/images/konferencja-ukraine.webp",
+        alt: "Goście przed wejściem do Hali Radość podczas Ukraine Recovery",
+      },
+      {
+        src: "/images/przestrzenie/foyer/foyer-4.webp",
+        alt: "Foyer Hali Radość podczas konferencji Ukraine Recovery",
       },
     ],
-    inquiryEventType: "szkolenie",
+    published: true,
+    inquiryEventType: "konferencja",
+  },
+  {
+    id: "baby-shower",
+    title: "Baby shower",
+    categories: ["okolicznosciowe"],
+    categoryLabel: categoryLabel(["okolicznosciowe"]),
+    summary:
+      "Kameralne przyjęcie okolicznościowe w przytulnej aranżacji. Naturalne światło, indywidualnie przygotowana dekoracja i swobodna atmosfera stworzyły wyjątkowe miejsce do wspólnego świętowania.",
+    fullDescription:
+      "Kameralne przyjęcie okolicznościowe w przytulnej aranżacji. Naturalne światło, indywidualnie przygotowana dekoracja i swobodna atmosfera stworzyły wyjątkowe miejsce do wspólnego świętowania.",
+    format: "Przyjęcie okolicznościowe",
+    zones: ["Foyer", "Kawiarnia"],
+    image: {
+      src: "/images/przestrzenie/foyer/foyer-1.webp",
+      alt: "Foyer Hali Radość — miejsce na kameralne przyjęcie",
+    },
+    gallery: [
+      {
+        src: "/images/przestrzenie/foyer/foyer-1.webp",
+        alt: "Foyer Hali Radość — miejsce na kameralne przyjęcie",
+      },
+    ],
+    published: false,
+    inquiryEventType: "gala",
+  },
+  {
+    id: "brunch-w-foyer",
+    title: "Brunch w foyer",
+    categories: ["bankiety", "okolicznosciowe"],
+    categoryLabel: categoryLabel(["bankiety", "okolicznosciowe"]),
+    summary:
+      "Spotkanie przy wspólnym stole w przestronnym, pełnym naturalnego światła wnętrzu. Swobodna aranżacja przestrzeni sprzyjała rozmowom, integracji i wspólnemu spędzaniu czasu.",
+    fullDescription:
+      "Spotkanie przy wspólnym stole w przestronnym, pełnym naturalnego światła wnętrzu. Swobodna aranżacja przestrzeni sprzyjała rozmowom, integracji i wspólnemu spędzaniu czasu.",
+    format: "Spotkanie brunchowe",
+    zones: ["Foyer", "Kawiarnia"],
+    image: {
+      src: "/images/przestrzenie/foyer/foyer-3.webp",
+      alt: "Foyer Hali Radość przygotowane na brunch",
+    },
+    gallery: [
+      {
+        src: "/images/przestrzenie/foyer/foyer-3.webp",
+        alt: "Foyer Hali Radość przygotowane na brunch",
+      },
+    ],
+    published: false,
+    inquiryEventType: "gala",
+  },
+  {
+    id: "konferencja-psychologiczna",
+    title: "Konferencja psychologiczna o zdrowiu psychicznym dzieci",
+    categories: ["konferencje"],
+    categoryLabel: categoryLabel(["konferencje"]),
+    summary:
+      "Wydarzenie edukacyjne poświęcone zdrowiu psychicznemu dzieci. Przestrzeń do poszerzania wiedzy, wymiany doświadczeń i podejmowania ważnych tematów związanych z dobrostanem najmłodszych.",
+    fullDescription:
+      "Wydarzenie edukacyjne poświęcone zdrowiu psychicznemu dzieci. Przestrzeń do poszerzania wiedzy, wymiany doświadczeń i podejmowania ważnych tematów związanych z dobrostanem najmłodszych.",
+    format: "Konferencja edukacyjna",
+    zones: ["Sala koncertowa", "Foyer", "Kawiarnia"],
+    image: {
+      src: "/images/hero/konferencja-widownia.webp",
+      alt: "Widownia podczas konferencji w Hali Radość",
+    },
+    gallery: [
+      {
+        src: "/images/hero/konferencja-widownia.webp",
+        alt: "Widownia podczas konferencji w Hali Radość",
+      },
+    ],
+    published: true,
+    inquiryEventType: "konferencja",
+  },
+  {
+    id: "kameralne-koncerty",
+    title: "Kameralne koncerty",
+    categories: ["koncerty", "kultura"],
+    categoryLabel: categoryLabel(["koncerty", "kultura"]),
+    summary:
+      "Spotkania z muzyką na żywo w intymnej atmosferze. Elastyczna aranżacja sali, odpowiednio dobrane oświetlenie i profesjonalne nagłośnienie pozwalają stworzyć przestrzeń sprzyjającą bliskiej relacji artystów z publicznością.",
+    fullDescription:
+      "Spotkania z muzyką na żywo w intymnej atmosferze. Elastyczna aranżacja sali, odpowiednio dobrane oświetlenie i profesjonalne nagłośnienie pozwalają stworzyć przestrzeń sprzyjającą bliskiej relacji artystów z publicznością.",
+    format: "Koncert kameralny",
+    zones: ["Sala koncertowa"],
+    image: {
+      src: "/images/przestrzenie/sala-glowna/sala-koncertowa-5.webp",
+      alt: "Sala koncertowa Hali Radość gotowa na kameralny koncert",
+    },
+    gallery: [
+      {
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-5.webp",
+        alt: "Sala koncertowa Hali Radość gotowa na kameralny koncert",
+      },
+    ],
+    published: false,
+    inquiryEventType: "koncert",
+  },
+  {
+    id: "koncerty-chorale",
+    title: "Koncerty chóralne",
+    categories: ["koncerty", "kultura"],
+    categoryLabel: categoryLabel(["koncerty", "kultura"]),
+    summary:
+      "Wyjątkowe wydarzenia muzyczne, podczas których na scenie Hali Radość wystąpił 20-osobowy chór wraz z zespołem muzycznym. Profesjonalne nagłośnienie, oświetlenie sceniczne oraz przestronna scena umożliwiły realizację rozbudowanego projektu wokalno-instrumentalnego w industrialnym wnętrzu.",
+    fullDescription:
+      "Wyjątkowe wydarzenia muzyczne, podczas których na scenie Hali Radość wystąpił 20-osobowy chór wraz z zespołem muzycznym. Profesjonalne nagłośnienie, oświetlenie sceniczne oraz przestronna scena umożliwiły realizację rozbudowanego projektu wokalno-instrumentalnego w industrialnym wnętrzu.",
+    format: "Koncert chóralny",
+    zones: ["Sala koncertowa", "Foyer"],
+    image: {
+      src: "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp",
+      alt: "Sala koncertowa Hali Radość — przestrzeń na koncert chóralny",
+    },
+    gallery: [
+      {
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp",
+        alt: "Sala koncertowa Hali Radość — przestrzeń na koncert chóralny",
+      },
+    ],
+    published: false,
+    inquiryEventType: "koncert",
   },
 ];

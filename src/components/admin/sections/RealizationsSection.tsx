@@ -21,11 +21,12 @@ const categoryMeta: Record<
   RealizationCategory,
   { pl: string; en: string }
 > = {
-  konferencje: { pl: "Konferencje", en: "Conferences" },
   koncerty: { pl: "Koncerty", en: "Concerts" },
-  kultura: { pl: "Kultura i Miasto", en: "Culture & City" },
+  konferencje: { pl: "Konferencje", en: "Conferences" },
+  bankiety: { pl: "Bankiety", en: "Banquets" },
   warsztaty: { pl: "Warsztaty", en: "Workshops" },
-  spotkania: { pl: "Spotkania kameralne", en: "Intimate Gatherings" },
+  okolicznosciowe: { pl: "Okolicznościowe", en: "Special occasions" },
+  kultura: { pl: "Kultura", en: "Culture" },
 };
 
 const categories: Array<{
@@ -33,12 +34,22 @@ const categories: Array<{
   label: string;
 }> = [
   { id: "wszystkie", label: "Wszystkie" },
-  { id: "konferencje", label: "Konferencje" },
   { id: "koncerty", label: "Koncerty" },
-  { id: "kultura", label: "Kultura i Miasto" },
+  { id: "konferencje", label: "Konferencje" },
+  { id: "bankiety", label: "Bankiety" },
   { id: "warsztaty", label: "Warsztaty" },
-  { id: "spotkania", label: "Spotkania kameralne" },
+  { id: "okolicznosciowe", label: "Okolicznościowe" },
+  { id: "kultura", label: "Kultura" },
 ];
+
+function labelsForCategories(
+  values: RealizationCategory[],
+): { pl: string; en: string } {
+  return {
+    pl: values.map((id) => categoryMeta[id].pl).join(" · "),
+    en: values.map((id) => categoryMeta[id].en).join(" · "),
+  };
+}
 
 function readFileAsDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -61,14 +72,13 @@ function emptyRealization(): CmsRealization {
   const id = `realization-${Date.now()}`;
   return {
     id,
-    category: "konferencje",
+    categories: ["konferencje"],
     inquiryEventType: "konferencja",
     title: { pl: "Nowa realizacja", en: "New event" },
     summary: { pl: "", en: "" },
     fullDescription: { pl: "", en: "" },
-    categoryLabel: { pl: "Konferencje", en: "Conferences" },
+    categoryLabel: labelsForCategories(["konferencje"]),
     format: { pl: "", en: "" },
-    scale: { pl: "", en: "" },
     zones: [],
     coverSrc: "/images/home/koncert-swiateczny.webp",
     gallery: [
@@ -77,6 +87,7 @@ function emptyRealization(): CmsRealization {
         alt: { pl: "Nowa realizacja", en: "New event" },
       },
     ],
+    published: false,
   };
 }
 
@@ -91,7 +102,9 @@ export function RealizationsSection() {
 
   const items = useMemo(() => {
     if (filter === "wszystkie") return draft.realizations;
-    return draft.realizations.filter((item) => item.category === filter);
+    return draft.realizations.filter((item) =>
+      item.categories.includes(filter),
+    );
   }, [draft.realizations, filter]);
 
   const editing =
@@ -178,9 +191,14 @@ export function RealizationsSection() {
               </div>
             </div>
             <div className="flex flex-1 flex-col gap-3 p-4">
-              <p className="text-xs tracking-wide text-[#B55336] uppercase">
-                {item.categoryLabel[locale]}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-xs tracking-wide text-[#B55336] uppercase">
+                  {item.categoryLabel[locale]}
+                </p>
+                <StatusBadge tone={item.published ? "green" : "muted"}>
+                  {item.published ? "Opublikowane" : "Szkic"}
+                </StatusBadge>
+              </div>
               <h3 className="font-display text-lg font-semibold">
                 {item.title[locale]}
               </h3>
@@ -238,32 +256,53 @@ export function RealizationsSection() {
                   }))
                 }
               />
+              <div className="space-y-1.5">
+                <span className="text-xs font-medium tracking-wide text-[#5A606B] uppercase">
+                  Kategorie
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {(
+                    Object.keys(categoryMeta) as RealizationCategory[]
+                  ).map((categoryId) => {
+                      const checked = editing.categories.includes(categoryId);
+                      return (
+                        <label
+                          key={categoryId}
+                          className={cn(
+                            "inline-flex cursor-pointer items-center gap-2 rounded-[2px] px-3 py-1.5 text-xs font-semibold ring-1 transition-colors",
+                            checked
+                              ? "bg-[#121417] text-white ring-[#121417]"
+                              : "bg-white text-[#5A606B] ring-[#E5DFD5] hover:bg-[#F3EFE7]",
+                          )}
+                        >
+                          <input
+                            type="checkbox"
+                            className="sr-only"
+                            checked={checked}
+                            onChange={() => {
+                              patchItem(editing.id, (current) => {
+                                const next = checked
+                                  ? current.categories.filter(
+                                      (id) => id !== categoryId,
+                                    )
+                                  : [...current.categories, categoryId];
+                                const safe =
+                                  next.length > 0 ? next : current.categories;
+                                return {
+                                  ...current,
+                                  categories: safe,
+                                  categoryLabel: labelsForCategories(safe),
+                                };
+                              });
+                            }}
+                          />
+                          {categoryMeta[categoryId].pl}
+                        </label>
+                      );
+                    })}
+                </div>
+              </div>
               <div className="grid gap-3 sm:grid-cols-2">
-                <label className="block space-y-1.5 text-sm">
-                  <span className="text-xs font-medium tracking-wide text-[#5A606B] uppercase">
-                    Kategoria
-                  </span>
-                  <select
-                    className="w-full rounded-[2px] border border-[#E5DFD5] bg-white px-3 py-2 text-sm text-[#16181D]"
-                    value={editing.category}
-                    onChange={(event) => {
-                      const nextCat = event.target.value as RealizationCategory;
-                      patchItem(editing.id, (current) => ({
-                        ...current,
-                        category: nextCat,
-                        categoryLabel: categoryMeta[nextCat],
-                      }));
-                    }}
-                  >
-                    {categories
-                      .filter((item) => item.id !== "wszystkie")
-                      .map((category) => (
-                        <option key={category.id} value={category.id}>
-                          {category.label}
-                        </option>
-                      ))}
-                  </select>
-                </label>
                 <label className="block space-y-1.5 text-sm">
                   <span className="text-xs font-medium tracking-wide text-[#5A606B] uppercase">
                     Typ zapytania CTA
@@ -285,6 +324,20 @@ export function RealizationsSection() {
                       </option>
                     ))}
                   </select>
+                </label>
+                <label className="flex items-end gap-2 pb-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className="size-4 rounded-[2px] border-[#E5DFD5]"
+                    checked={editing.published}
+                    onChange={(event) =>
+                      patchItem(editing.id, (current) => ({
+                        ...current,
+                        published: event.target.checked,
+                      }))
+                    }
+                  />
+                  <span>Opublikowane na stronie</span>
                 </label>
               </div>
               <AdminInput

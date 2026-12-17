@@ -75,13 +75,12 @@ export function cmsRealizationToRealization(
   return {
     id: item.id,
     title: localize(item.title, locale),
-    category: item.category,
+    categories: [...item.categories],
     categoryLabel: localize(item.categoryLabel, locale),
     summary: localize(item.summary, locale),
     fullDescription: localize(item.fullDescription, locale),
     format: localize(item.format, locale),
     zones: [...item.zones],
-    scale: localize(item.scale, locale),
     image: {
       src: item.coverSrc,
       alt: localize(item.title, locale),
@@ -93,6 +92,7 @@ export function cmsRealizationToRealization(
         caption: img.caption ? localize(img.caption, locale) : undefined,
       }),
     ),
+    published: item.published,
     inquiryEventType: item.inquiryEventType,
   };
 }

@@ -12,6 +12,7 @@ export function RealizationsPreview() {
   const { t, locale } = useLanguage();
   const { content } = useCmsContent();
   const items = content.realizations
+    .filter((item) => item.published)
     .slice(0, 3)
     .map((item) => cmsRealizationToRealization(item, locale));
 

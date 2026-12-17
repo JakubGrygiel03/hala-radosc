@@ -80,7 +80,7 @@ function buildRealizations(): CmsRealization[] {
     const en = messages.en.realizations.items[item.id];
     return {
       id: item.id,
-      category: item.category,
+      categories: [...item.categories],
       inquiryEventType: item.inquiryEventType,
       title: L(pl?.title ?? item.title, en?.title ?? item.title),
       summary: L(pl?.summary ?? item.summary, en?.summary ?? item.summary),
@@ -93,7 +93,6 @@ function buildRealizations(): CmsRealization[] {
         en?.categoryLabel ?? item.categoryLabel,
       ),
       format: L(pl?.format ?? item.format, en?.format ?? item.format),
-      scale: L(pl?.scale ?? item.scale, en?.scale ?? item.scale),
       zones: [...item.zones],
       coverSrc: item.image.src,
       gallery: item.gallery.map((img) => ({
@@ -101,6 +100,7 @@ function buildRealizations(): CmsRealization[] {
         alt: L(img.alt, img.alt),
         caption: img.caption ? L(img.caption, img.caption) : undefined,
       })),
+      published: item.published,
     };
   });
 }
