@@ -123,7 +123,9 @@ export function SpaceDetailView({ spaceId }: Props) {
         spaceId={space.id}
         gallery={space.gallery}
         sanitaryGallery={space.sanitaryGallery}
+        sanitaryIntro={copy.sanitaryIntro}
         floorPlans={space.floorPlans}
+        floorPlansLead={copy.floorPlansLead}
         spaceName={copy.name}
       />
 
@@ -132,17 +134,15 @@ export function SpaceDetailView({ spaceId }: Props) {
         aria-labelledby="ideal-for-title"
       >
         <div className="container-site">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <h2
-              id="ideal-for-title"
-              className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
-            >
-              {ui.idealFor}
-            </h2>
-            <Button href="/realizacje" variant="secondary" className="shrink-0">
-              {ui.viewPastEvents}
-            </Button>
-          </div>
+          <h2
+            id="ideal-for-title"
+            className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
+          >
+            {copy.idealForTitle}
+          </h2>
+          <p className="mt-3 max-w-3xl text-base leading-relaxed text-muted md:text-[1.05rem]">
+            {copy.idealForLead}
+          </p>
 
           <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {copy.idealFor.map((item, index) => {
@@ -191,23 +191,29 @@ export function SpaceDetailView({ spaceId }: Props) {
         </div>
       </section>
 
-      <section className="border-t border-border-light bg-anthracite text-paper">
+      <section className="border-b border-white/15 bg-anthracite text-paper">
         <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
           <div className="max-w-xl">
             <h2 className="font-display text-2xl font-semibold md:text-3xl">
-              {ui.bookDatePrefix} {copy.name}
+              {copy.ctaTitle}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted-dark md:text-base">
-              {ui.bookDateBody}
+              {copy.ctaBody}
             </p>
           </div>
-          <Button
-            href={`/wynajem?space=${space.id}`}
-            variant="primary"
-            className="shrink-0"
-          >
-            {ui.inquireAboutSpace}
-          </Button>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Button
+              href={`/wynajem?space=${space.id}`}
+              variant="primary"
+            >
+              {ui.inquireAboutSpace}
+            </Button>
+            {copy.ctaShowRealizations ? (
+              <Button href="/realizacje" variant="outline-light">
+                {ui.viewPastEvents}
+              </Button>
+            ) : null}
+          </div>
         </div>
       </section>
     </>

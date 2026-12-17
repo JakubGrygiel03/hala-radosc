@@ -156,7 +156,10 @@ export function buildMessagesFromCms(
 
   const spaceContent = { ...base.spaceContent };
   for (const space of doc.spaces) {
-    spaceContent[space.id as SpaceId] = {
+    const id = space.id as SpaceId;
+    const fallback = base.spaceContent[id];
+    spaceContent[id] = {
+      ...fallback,
       name: localize(space.name, locale),
       shortName: localize(space.shortName, locale),
       subtitle: localize(space.subtitle, locale),

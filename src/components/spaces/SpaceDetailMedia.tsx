@@ -12,7 +12,9 @@ type Props = {
   spaceId: SpaceId;
   gallery: SpaceGalleryImage[];
   sanitaryGallery?: SpaceGalleryImage[];
+  sanitaryIntro?: string[];
   floorPlans: SpaceFloorPlan[];
+  floorPlansLead?: string;
   spaceName: string;
 };
 
@@ -20,7 +22,9 @@ export function SpaceDetailMedia({
   spaceId,
   gallery,
   sanitaryGallery = [],
+  sanitaryIntro,
   floorPlans,
+  floorPlansLead,
   spaceName,
 }: Props) {
   const { t } = useLanguage();
@@ -138,6 +142,13 @@ export function SpaceDetailMedia({
             >
               {ui.sanitaryGallery}
             </h2>
+            {sanitaryIntro && sanitaryIntro.length > 0 ? (
+              <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted md:text-base">
+                {sanitaryIntro.map((paragraph, index) => (
+                  <p key={`sanitary-intro-${index}`}>{paragraph}</p>
+                ))}
+              </div>
+            ) : null}
             <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
               {sanitaryGallery.map((image, index) => (
                 <button
@@ -180,11 +191,20 @@ export function SpaceDetailMedia({
             >
               {ui.floorPlans}
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
-              {ui.floorPlansLead}
-            </p>
+            {floorPlansLead ? (
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
+                {floorPlansLead}
+              </p>
+            ) : null}
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className={cn(
+                "mt-8 grid gap-4",
+                plansWithImages.length === 4
+                  ? "sm:grid-cols-2"
+                  : "sm:grid-cols-2 lg:grid-cols-3",
+              )}
+            >
               {plansWithImages.map((plan) => {
                 const localized = planById[plan.id];
                 const title = localized?.title ?? plan.title;
@@ -204,7 +224,11 @@ export function SpaceDetailMedia({
                         src={plan.imageSrc as string}
                         alt={plan.imageAlt ?? title}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes={
+                          plansWithImages.length === 4
+                            ? "(max-width: 640px) 100vw, 50vw"
+                            : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        }
                         unoptimized={(plan.imageSrc as string).startsWith(
                           "data:",
                         )}

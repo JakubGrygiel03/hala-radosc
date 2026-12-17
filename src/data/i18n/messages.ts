@@ -22,9 +22,16 @@ export type SpaceContentEntry = {
   subtitle: string;
   description: string;
   overview: string[];
+  idealForTitle: string;
+  idealForLead: string;
   idealFor: string[];
   technicalSpecs: string[];
+  floorPlansLead?: string;
+  sanitaryIntro?: string[];
   floorPlans: SpaceFloorPlanMessage[];
+  ctaTitle: string;
+  ctaBody: string;
+  ctaShowRealizations?: boolean;
 };
 
 export type RealizationItemMessage = {
@@ -150,13 +157,9 @@ export type Messages = {
     photoGallery: string;
     sanitaryGallery: string;
     floorPlans: string;
-    floorPlansLead: string;
     layoutLabel: string;
-    idealFor: string;
     viewPastEvents: string;
     technicalSpecs: string;
-    bookDatePrefix: string;
-    bookDateBody: string;
     inquireAboutSpace: string;
     zoom: string;
     floorPlanAltSuffix: string;
@@ -323,6 +326,9 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Przestronna sala, mieszcząca do 250 osób, wyposażona w ekran LED, nagłośnienie oraz oświetlenie sceniczne, stwarza doskonałe warunki do realizacji wydarzeń muzycznych, biznesowych, kulturalnych i edukacyjnych.",
       "Elastyczne możliwości aranżacji pozwalają dostosować przestrzeń do indywidualnych potrzeb organizatorów i charakteru wydarzenia.",
     ],
+    idealForTitle: "Idealna przestrzeń na Twoje wydarzenie",
+    idealForLead:
+      "Wielofunkcyjny charakter sali oraz jej wyposażenie techniczne umożliwiają realizację różnorodnych wydarzeń – od koncertów i projektów artystycznych po konferencje biznesowe i inicjatywy społeczne.",
     idealFor: [
       "Koncerty i występy artystyczne",
       "Konferencje i kongresy",
@@ -341,13 +347,15 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Scena na podwyższeniu",
       "Mikrofony przewodowe i bezprzewodowe",
       "Możliwość indywidualnej aranżacji widowni",
-      "Zaplecze dla artystów i prelegentów (garderoba / green room)",
-      "Dostęp do Wi-Fi i łącza kablowego",
-      "Klimatyzacja, ogrzewanie i wentylacja",
-      "Możliwość zapewnienia obsługi technicznej (lub praca własnej ekipy z opiekunem Hali)",
-      "Dostępność dla osób z niepełnosprawnościami (parter bez barier + przystosowana toaleta)",
-      "Dostęp do miejsc parkingowych i bezpośredni podjazd pod boczne wejście do załadunku",
+      "Zaplecze dla artystów i prelegentów",
+      "Dostęp do Wi-Fi",
+      "Klimatyzacja i wentylacja",
+      "Możliwość zapewnienia obsługi technicznej wydarzenia",
+      "Dostępność dla osób z niepełnosprawnościami",
+      "Dostęp do miejsc parkingowych",
     ],
+    floorPlansLead:
+      "W zależności od formatu spotkania i liczby uczestników sala koncertowa może zostać przygotowana w różnych układach pasujących do charakteru wydarzenia.",
     floorPlans: [
       {
         id: "teatralny",
@@ -365,6 +373,10 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
         capacityLabel: "146 miejsc (7 stołów po 8 + 90 krzeseł)",
       },
     ],
+    ctaTitle: "Zorganizuj swoje kolejne wydarzenie w Hali Radość",
+    ctaBody:
+      "Szukasz wyjątkowej przestrzeni na koncert, konferencję, galę lub wydarzenie firmowe w Gdańsku? Skontaktuj się z nami – wspólnie omówimy możliwości aranżacyjne i techniczne oraz przygotujemy indywidualną ofertę dopasowaną do charakteru Twojego wydarzenia.",
+    ctaShowRealizations: true,
   },
   "sale-konferencyjne": {
     name: "Sale Konferencyjne",
@@ -376,7 +388,11 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Sale konferencyjne Hali Radość to kameralne, funkcjonalne przestrzenie, łączące industrialny charakter wnętrz z nowoczesnym wyposażeniem i komfortowymi warunkami do pracy, nauki oraz spotkań biznesowych.",
       "Dysponujemy czterema salami o powierzchni ok. 40 m² każda, mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 70 m².",
       "Elastyczne możliwości ustawienia stołów i krzeseł oraz dostępne wyposażenie multimedialne pozwalają dostosować wnętrza do charakteru wydarzenia i indywidualnych potrzeb organizatora.",
+      "Przestrzenie doskonale sprawdzają się podczas szkoleń, warsztatów, prezentacji, spotkań biznesowych i kameralnych konferencji, a także jako dodatkowe sale podczas większych wydarzeń organizowanych w Hali Radość.",
     ],
+    idealForTitle: "Idealna przestrzeń na Twoje wydarzenie",
+    idealForLead:
+      "Kameralna atmosfera oraz funkcjonalność sal konferencyjnych tworzą komfortowe warunki do wymiany doświadczeń, zdobywania wiedzy, kreatywnej pracy i budowania relacji biznesowych.",
     idealFor: [
       "Szkolenia i warsztaty",
       "Spotkania biznesowe",
@@ -396,11 +412,14 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "System nagłośnienia – głośniki i mikrofony",
       "Możliwość indywidualnej aranżacji stołów i krzeseł",
       "Dostęp do Wi-Fi",
+      "Dostęp do projektora i rzutnika",
       "Klimatyzacja i wentylacja",
       "Możliwość zapewnienia obsługi technicznej wydarzenia",
       "Dostępność dla osób z niepełnosprawnościami",
       "Dostęp do miejsc parkingowych",
     ],
+    floorPlansLead:
+      "W zależności od formatu spotkania i liczby uczestników sale konferencyjne mogą zostać przygotowane w różnych układach, zapewniających komfort pracy indywidualnej, zespołowej oraz prowadzenia prezentacji.",
     floorPlans: [
       {
         id: "sala-1-rzedy",
@@ -421,9 +440,11 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
         id: "sale-3-4-stol",
         title: "Sale 3 i 4 połączone",
         capacityLabel: "22 miejsca",
-        note: "TODO: Gosia poprawi wymiar 5.2 na rysunku.",
       },
     ],
+    ctaTitle: "Zaplanuj swoje kolejne spotkanie w Hali Radość",
+    ctaBody:
+      "Szukasz przestrzeni na szkolenie, warsztaty lub spotkanie biznesowe w Gdańsku? Skontaktuj się z nami – pomożemy Ci wybrać odpowiednią salę i przygotujemy indywidualną ofertę.",
   },
   foyer: {
     name: "Foyer",
@@ -434,8 +455,11 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     overview: [
       "Foyer Hali Radość to otwarta, wielofunkcyjna przestrzeń o powierzchni ok. 120 m², łącząca industrialny charakter wnętrza z komfortową atmosferą sprzyjającą spotkaniom i integracji. Duże, industrialne okna zapewniają dostęp do naturalnego światła, podkreślając wyjątkowy charakter historycznej architektury.",
       "Przestrzeń wyposażona jest w system nagłośnienia, telewizor oraz wygodne kanapy. Możliwość indywidualnego ustawienia stołów prostokątnych i okrągłych pozwala dostosować wnętrze do różnorodnych formatów wydarzeń.",
-      "Foyer doskonale sprawdza się zarówno jako samodzielna przestrzeń eventowa, jak i uzupełnienie większych wydarzeń organizowanych w Hali Radość.",
+      "Foyer doskonale sprawdza się zarówno jako samodzielna przestrzeń eventowa, jak i uzupełnienie większych wydarzeń organizowanych w Hali Radość. Może pełnić funkcję strefy rejestracji, szatni, przestrzeni wypoczynkowej, networkingowej czy cateringowej.",
     ],
+    idealForTitle: "Idealna przestrzeń na Twoje wydarzenie",
+    idealForLead:
+      "Otwarty charakter wnętrza, naturalne światło oraz różnorodne możliwości aranżacyjne sprawiają, że foyer jest doskonałym miejscem zarówno do organizacji swobodnych spotkań, jak i oficjalnych wydarzeń biznesowych czy kulturalnych.",
     idealFor: [
       "Spotkania networkingowe",
       "Bankiety i przyjęcia",
@@ -455,12 +479,22 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Możliwość ustawienia stołów prostokątnych i okrągłych",
       "Możliwość indywidualnej aranżacji przestrzeni",
       "Możliwość organizacji szatni i rejestracji uczestników",
+      "Możliwość wydzielenia stref cateringowych, wypoczynkowych i networkingowych",
       "Dostęp do Wi-Fi",
       "Klimatyzacja i wentylacja",
+      "Możliwość zapewnienia obsługi technicznej wydarzenia",
       "Dostępność dla osób z niepełnosprawnościami",
       "Dostęp do miejsc parkingowych",
     ],
+    sanitaryIntro: [
+      "Bezpośrednio do przestrzeni foyer przylega korytarz prowadzący do nowoczesnego zaplecza sanitarnego, zapewniającego komfort uczestnikom wydarzeń organizowanych w Hali Radość.",
+      "Do dyspozycji gości dostępne są toalety damska i męska oraz toaleta w pełni przystosowana do potrzeb osób z niepełnosprawnościami.",
+    ],
     floorPlans: [],
+    ctaTitle: "Zaplanuj swoje kolejne spotkanie w Hali Radość",
+    ctaBody:
+      "Szukasz przestrzeni na spotkanie biznesowe, bankiet, wystawę lub wydarzenie integracyjne w Gdańsku? Skontaktuj się z nami – pomożemy Ci wykorzystać możliwości naszego foyer i przygotujemy indywidualną ofertę dopasowaną do Twojego wydarzenia.",
+    ctaShowRealizations: true,
   },
   kawiarnia: {
     name: "Kawiarnia",
@@ -469,26 +503,42 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     description:
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
-      "Kawiarnia Hali Radość to przestrzeń kawiarniana z zapleczem sanitarnym — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
-      "Na miejscu jest zestaw baristyczny oraz 2 lodówki i zamrażarka. Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie organizują firmy zewnętrzne albo sami organizatorzy — chętnie omówimy możliwości przy kontakcie.",
+      "Kawiarnia Hali Radość to przestrzeń kawiarniana stanowiąca integralną część obiektu eventowego. W połączeniu z foyer tworzy komfortowe warunki do organizacji przerw kawowych, poczęstunków i spotkań towarzyszących wydarzeniom.",
+      "Sercem kawiarni jest profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio, dzięki któremu uczestnicy wydarzeń mogą delektować się świeżo przygotowaną kawą. Zapewniamy również obsługę baristyczną, dostosowaną do charakteru i skali wydarzenia.",
+      "W zależności od charakteru wydarzenia oraz liczby uczestników możemy zapewnić obsługę strefy kawiarnianej, przygotować przerwy kawowe lub udostępnić zaplecze na potrzeby cateringu zewnętrznego albo wniesionego przez organizatora.",
     ],
+    idealForTitle: "Dopełnienie Twojego wydarzenia",
+    idealForLead:
+      "Dobrze zorganizowana strefa kawiarniana to ważny element każdego wydarzenia. Nasza kawiarnia w połączeniu z przestrzenią foyer pozwala zapewnić uczestnikom komfortowe warunki do odpoczynku, rozmów i integracji.",
     idealFor: [
-      "Przerwy kawowe przy konferencjach i szkoleniach",
-      "Obsługa baristyczna podczas eventów",
-      "Strefa relaksu dla gości",
-      "Współpraca z cateringiem zewnętrznym lub własnym",
+      "Przerwy kawowe podczas konferencji i szkoleń",
+      "Profesjonalna obsługa baristyczna",
+      "Śniadania biznesowe",
+      "Strefy cateringowe i bufety",
+      "Poczęstunki podczas wydarzeń firmowych",
+      "Bankiety i spotkania integracyjne",
+      "Warsztaty kawowe i degustacje",
+      "Wsparcie dla firm cateringowych",
     ],
     technicalSpecs: [
-      "Przestrzeń kawiarniana z zapleczem sanitarnym",
-      "Zestaw baristyczny",
-      "2 lodówki i zamrażarka",
-      "Możliwość obsługi baristycznej",
-      "Organizacja przerw kawowych przy wydarzeniach",
-      "Współpraca z cateringiem zewnętrznym lub wniesienie własnego cateringu przez organizatora",
-      "Strefa siedząca / relaksu",
-      "Możliwość łączenia z wynajmem innych stref obiektu",
+      "Profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio",
+      "Automatyczny młynek do kawy",
+      "Ekspresy przelewowe",
+      "Elektryczne warniki do wody",
+      "Ceramiczna zastawa stołowa",
+      "Ok. 10 metrów bieżących blatów roboczych",
+      "Dwie lodówki",
+      "Zamrażarka",
+      "Zmywarka",
+      "System nagłośnienia",
+      "Telewizor do wyświetlania menu oraz materiałów informacyjnych",
+      "Możliwość zapewnienia profesjonalnej obsługi baristycznej",
+      "Przestrzeń konsumpcyjna w przylegającym foyer",
     ],
     floorPlans: [],
+    ctaTitle: "Zadbaj o każdy szczegół swojego wydarzenia",
+    ctaBody:
+      "Dobra kawa, chwila odpoczynku i przestrzeń do swobodnych rozmów to ważne elementy udanego wydarzenia. Skontaktuj się z nami – wspólnie dopasujemy zakres obsługi kawiarnianej do potrzeb Twoich gości.",
   },
 };
 
@@ -504,6 +554,9 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "The spacious hall seats up to 250 guests and is equipped with an LED screen, sound system, and stage lighting — ideal for musical, business, cultural, and educational events.",
       "Flexible layout options let us tailor the space to your programme and the character of your event.",
     ],
+    idealForTitle: "The ideal space for your event",
+    idealForLead:
+      "The hall’s multifunctional character and technical equipment support a wide range of events — from concerts and artistic projects to business conferences and community initiatives.",
     idealFor: [
       "Concerts and live performances",
       "Conferences and congresses",
@@ -522,13 +575,15 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Raised stage",
       "Wired and wireless microphones",
       "Custom audience layout options",
-      "Backstage for artists and speakers (dressing room / green room)",
-      "Wi-Fi and wired connectivity",
-      "Air conditioning, heating, and ventilation",
-      "Optional in-house technical support (or your crew with a Hala technician on site)",
-      "Accessibility (step-free ground floor + adapted restroom)",
-      "Parking access and direct drive-up to the side entrance for load-in",
+      "Backstage for artists and speakers",
+      "Wi-Fi access",
+      "Air conditioning and ventilation",
+      "Optional technical support for the event",
+      "Accessibility for people with disabilities",
+      "Parking access",
     ],
+    floorPlansLead:
+      "Depending on the format and guest count, the concert hall can be set up in layouts that match the character of your event.",
     floorPlans: [
       {
         id: "teatralny",
@@ -546,6 +601,10 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
         capacityLabel: "146 seats (7 tables of 8 + 90 chairs)",
       },
     ],
+    ctaTitle: "Plan your next event at Hala Radość",
+    ctaBody:
+      "Looking for a distinctive space for a concert, conference, gala, or corporate event in Gdańsk? Get in touch — together we will discuss layout and technical options and prepare an offer tailored to your event.",
+    ctaShowRealizations: true,
   },
   "sale-konferencyjne": {
     name: "Conference Rooms",
@@ -557,7 +616,11 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "The conference rooms at Hala Radość are intimate, functional spaces combining an industrial interior with modern equipment and comfortable conditions for work, learning, and business meetings.",
       "We have four rooms of about 40 m² each, seating up to 40 guests depending on configuration. Two rooms can be combined into a larger space of about 70 m².",
       "Flexible table and chair layouts plus multimedia equipment make it easy to adapt the rooms to the event and organiser needs.",
+      "The rooms work especially well for training, workshops, presentations, business meetings and intimate conferences, and as breakout rooms during larger events at Hala Radość.",
     ],
+    idealForTitle: "The ideal space for your event",
+    idealForLead:
+      "The intimate atmosphere and functionality of the conference rooms create comfortable conditions for sharing experience, learning, creative work, and building business relationships.",
     idealFor: [
       "Training sessions and workshops",
       "Business meetings",
@@ -577,11 +640,14 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Sound system — speakers and microphones",
       "Flexible table and chair layouts",
       "Wi-Fi access",
+      "Projector and projection screen access",
       "Air conditioning and ventilation",
       "Optional technical support for the event",
       "Accessibility for people with disabilities",
       "Parking access",
     ],
+    floorPlansLead:
+      "Depending on the format and guest count, the conference rooms can be set up in layouts that support individual work, teamwork, and presentations.",
     floorPlans: [
       {
         id: "sala-1-rzedy",
@@ -602,9 +668,11 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
         id: "sale-3-4-stol",
         title: "Rooms 3 and 4 combined",
         capacityLabel: "22 seats",
-        note: "TODO: Gosia will correct the 5.2 dimension on the drawing.",
       },
     ],
+    ctaTitle: "Plan your next meeting at Hala Radość",
+    ctaBody:
+      "Looking for a space for training, a workshop, or a business meeting in Gdańsk? Get in touch — we will help you choose the right room and prepare a tailored offer.",
   },
   foyer: {
     name: "Foyer",
@@ -615,8 +683,11 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     overview: [
       "The foyer at Hala Radość is an open, multifunctional space of about 120 m², combining an industrial interior with a comfortable atmosphere for meetings and networking. Large industrial windows bring in daylight and highlight the historic architecture.",
       "The space has a sound system, a TV, and comfortable sofas. Rectangular and round tables can be arranged to suit different event formats.",
-      "The foyer works well both as a standalone event space and as a complement to larger events at Hala Radość.",
+      "The foyer works well both as a standalone event space and as a complement to larger events at Hala Radość. It can serve as a registration area, cloakroom, lounge, networking, or catering zone.",
     ],
+    idealForTitle: "The ideal space for your event",
+    idealForLead:
+      "The open character of the interior, natural light, and flexible layouts make the foyer an excellent place for informal gatherings as well as formal business or cultural events.",
     idealFor: [
       "Networking meetings",
       "Banquets and receptions",
@@ -636,12 +707,22 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Rectangular and round table options",
       "Flexible space layout",
       "Cloakroom and guest registration options",
+      "Option to create catering, lounge, and networking zones",
       "Wi-Fi access",
       "Air conditioning and ventilation",
+      "Optional technical support for the event",
       "Accessibility for people with disabilities",
       "Parking access",
     ],
+    sanitaryIntro: [
+      "Directly adjoining the foyer is a corridor leading to a modern sanitary facility that keeps guests comfortable during events at Hala Radość.",
+      "Guests have access to women’s and men’s restrooms as well as a fully accessible restroom.",
+    ],
     floorPlans: [],
+    ctaTitle: "Plan your next meeting at Hala Radość",
+    ctaBody:
+      "Looking for a space for a business meeting, banquet, exhibition, or networking event in Gdańsk? Get in touch — we will help you make the most of our foyer and prepare an offer tailored to your event.",
+    ctaShowRealizations: true,
   },
   kawiarnia: {
     name: "Café",
@@ -650,26 +731,42 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     description:
       "A café space with optional barista service, coffee breaks, and external or client-provided catering.",
     overview: [
-      "The café at Hala Radość is a café space — a warm, welcoming zone alongside events in the venue.",
-      "On site: a barista setup plus 2 refrigerators and a freezer. Optional barista service and coffee breaks are available. Event catering is arranged by external companies or by organisers themselves — we are happy to discuss options when you get in touch.",
+      "The café at Hala Radość is a café space that forms an integral part of the event venue. Combined with the foyer, it creates comfortable conditions for coffee breaks, light refreshments, and gatherings that accompany events.",
+      "At its heart is a professional dual-group Rancilio espresso machine, so guests can enjoy freshly prepared coffee. We also offer barista service tailored to the character and scale of your event.",
+      "Depending on the event and guest count, we can staff the café zone, prepare coffee breaks, or make the back-of-house available for external catering or catering brought by the organiser.",
     ],
+    idealForTitle: "The finishing touch for your event",
+    idealForLead:
+      "A well-organised café zone is an important part of every event. Combined with the foyer, our café gives guests a comfortable place to rest, talk, and connect.",
     idealFor: [
       "Coffee breaks during conferences and training",
-      "Barista service during events",
-      "Relaxation zone for guests",
-      "External or client-provided catering",
+      "Professional barista service",
+      "Business breakfasts",
+      "Catering zones and buffets",
+      "Refreshments at corporate events",
+      "Banquets and networking gatherings",
+      "Coffee workshops and tastings",
+      "Support for catering companies",
     ],
     technicalSpecs: [
-      "Café space",
-      "Barista setup",
-      "2 refrigerators and a freezer",
-      "Optional barista service",
-      "Coffee breaks during events",
-      "External catering or catering provided by the organiser",
-      "Seating / relaxation zone",
-      "Can be combined with hire of other zones",
+      "Professional dual-group Rancilio espresso machine",
+      "Automatic coffee grinder",
+      "Batch brew coffee makers",
+      "Electric water boilers",
+      "Ceramic tableware",
+      "Approx. 10 linear metres of worktops",
+      "Two refrigerators",
+      "Freezer",
+      "Dishwasher",
+      "Sound system",
+      "TV for menus and information materials",
+      "Optional professional barista service",
+      "Seating / consumption area in the adjoining foyer",
     ],
     floorPlans: [],
+    ctaTitle: "Take care of every detail of your event",
+    ctaBody:
+      "Good coffee, a moment to rest, and space for easy conversation are key to a successful event. Get in touch — together we will tailor the café service to your guests’ needs.",
   },
 };
 
@@ -808,17 +905,11 @@ const plMessages: Messages = {
     spaceSwitcherAria: "Szybkie przełączanie stref",
     photoGallery: "Zdjęcia przestrzeni",
     sanitaryGallery: "Zaplecze sanitarne",
-    floorPlans: "Rzuty i układy sali",
-    floorPlansLead:
-      "Wybrane scenariusze aranżacji — ustawienie sali dopasujemy do charakteru Twojego wydarzenia.",
+    floorPlans: "Możliwości aranżacji przestrzeni",
     layoutLabel: "Układ",
-    idealFor: "Idealne na wynajem",
-    viewPastEvents: "Zobacz nasze realizacje",
+    viewPastEvents: "Zobacz jakie wydarzenia już się tu odbywały!",
     technicalSpecs: "Informacje techniczne",
-    bookDatePrefix: "Zarezerwuj termin —",
-    bookDateBody:
-      "Możesz wynająć samą tę strefę albo połączyć ją z innymi przestrzeniami obiektu. Przed rezerwacją chętnie umówimy bezpłatną wizję lokalną.",
-    inquireAboutSpace: "Zapytaj o tę przestrzeń",
+    inquireAboutSpace: "Zapytaj o event",
     zoom: "Powiększ",
     floorPlanAltSuffix: "rzut",
   },
@@ -1297,17 +1388,11 @@ const enMessages: Messages = {
     spaceSwitcherAria: "Quick zone switcher",
     photoGallery: "Space photos",
     sanitaryGallery: "Sanitary facilities",
-    floorPlans: "Floor plans & layouts",
-    floorPlansLead:
-      "Selected layout scenarios — we will tailor the room setup to your event.",
+    floorPlans: "Space layout options",
     layoutLabel: "Layout",
-    idealFor: "Ideal for hire",
-    viewPastEvents: "See our events",
+    viewPastEvents: "See what events have already taken place here!",
     technicalSpecs: "Technical information",
-    bookDatePrefix: "Book a date —",
-    bookDateBody:
-      "You can hire this zone alone or combine it with other spaces. We are happy to arrange a complimentary site visit before booking.",
-    inquireAboutSpace: "Inquire about this space",
+    inquireAboutSpace: "Ask about an event",
     zoom: "Zoom",
     floorPlanAltSuffix: "floor plan",
   },

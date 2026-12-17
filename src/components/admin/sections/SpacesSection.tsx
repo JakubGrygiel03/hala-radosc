@@ -511,7 +511,7 @@ export function SpacesSection() {
           </AdminCard>
 
           <AdminCard
-            title="Idealne na wynajem"
+            title="Idealna przestrzeń / dopełnienie"
             action={
               <AdminButton
                 variant="ghost"
