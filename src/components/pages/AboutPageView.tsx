@@ -58,19 +58,26 @@ export function AboutPageView() {
         className="bg-warm-white py-10 md:py-12"
         aria-labelledby="about-history-title"
       >
-        <div className="container-site max-w-3xl">
-          <div className="border-l-2 border-brick/70 pl-5 md:pl-7">
-            <h2
-              id="about-history-title"
-              className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink"
-            >
-              {copy.historyTitle}
-            </h2>
-            <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-[1.05rem]">
-              {copy.historyParagraphs.map((paragraph, index) => (
-                <p key={`history-${index}`}>{paragraph}</p>
-              ))}
-            </div>
+        <div className="container-site grid gap-6 lg:grid-cols-12 lg:gap-8">
+          <h2
+            id="about-history-title"
+            className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink lg:col-span-4"
+          >
+            {copy.historyTitle}
+          </h2>
+          <div className="space-y-5 lg:col-span-8">
+            {copy.historyParagraphs.map((paragraph, index) => (
+              <p
+                key={`history-${index}`}
+                className={
+                  index === 0
+                    ? "text-[1.05rem] leading-relaxed text-ink md:text-lg"
+                    : "text-base leading-relaxed text-muted md:text-[1.05rem]"
+                }
+              >
+                {paragraph}
+              </p>
+            ))}
           </div>
         </div>
       </section>
@@ -79,21 +86,36 @@ export function AboutPageView() {
         className="bg-paper py-10 md:py-12"
         aria-labelledby="about-vision-title"
       >
-        <div className="container-site max-w-3xl">
+        <div className="container-site grid gap-6 lg:grid-cols-12 lg:gap-8">
           <h2
             id="about-vision-title"
-            className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink"
+            className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink lg:col-span-4"
           >
             {copy.visionTitle}
           </h2>
-          <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-[1.05rem]">
-            {copy.visionBody
-              .split(/\n\n+/)
-              .map((paragraph) => paragraph.trim())
-              .filter(Boolean)
-              .map((paragraph, index) => (
-                <p key={`vision-${index}`}>{paragraph}</p>
-              ))}
+          <div className="lg:col-span-8">
+            {(() => {
+              const paragraphs = copy.visionBody
+                .split(/\n\n+/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean);
+              const closing = paragraphs[paragraphs.length - 1];
+              const columns = paragraphs.slice(0, -1);
+              return (
+                <>
+                  <div className="space-y-5 text-base leading-relaxed text-muted md:text-[1.05rem] lg:columns-2 lg:gap-10 [&>p]:break-inside-avoid">
+                    {columns.map((paragraph, index) => (
+                      <p key={`vision-${index}`}>{paragraph}</p>
+                    ))}
+                  </div>
+                  {closing ? (
+                    <p className="font-display mt-8 text-[clamp(1.35rem,2.2vw,1.6rem)] leading-snug text-ink">
+                      {closing}
+                    </p>
+                  ) : null}
+                </>
+              );
+            })()}
           </div>
         </div>
       </section>
