@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
@@ -96,9 +96,11 @@ export function InquiryConfigurator({
   const [demoMode, setDemoMode] = useState(false);
   const [copied, setCopied] = useState(false);
   const [website, setWebsite] = useState("");
+  const [hoursMode, setHoursMode] = useState<"custom" | "allDay" | "flexible">(
+    "custom",
+  );
   const formStartedAt = useRef(0);
 
-  const brief = useMemo(() => buildBriefText(data, locale), [data, locale]);
   const errorMessage = (key: InquiryErrorKey | undefined) =>
     key ? i.errors[key] : undefined;
   const formErrorMessage =
@@ -127,9 +129,19 @@ export function InquiryConfigurator({
     formStartedAt.current = Date.now();
   }, []);
 
-  useEffect(() => {
-    setServerFormMessage(null);
-  }, [locale]);
+  const [messageLocale, setMessageLocale] = useState(locale);
+  if (locale !== messageLocale) {
+    setMessageLocale(locale);
+    if (serverFormMessage !== null) setServerFormMessage(null);
+  }
+
+  const submitData: InquiryFormData = {
+    ...data,
+    preferredHours:
+      hoursMode === "allDay" ? i.hoursAllDayValue : data.preferredHours,
+    flexibleHours: hoursMode === "flexible",
+  };
+  const brief = buildBriefText(submitData, locale);
 
   function update<K extends keyof InquiryFormData>(
     key: K,
@@ -196,7 +208,11 @@ export function InquiryConfigurator({
       if (!data.flexibleDate && !data.preferredDate) {
         nextErrors.preferredDate = "preferredDate";
       }
-      if (!data.flexibleHours && !data.preferredHours.trim()) {
+      if (
+        hoursMode === "custom" &&
+        !data.flexibleHours &&
+        !data.preferredHours.trim()
+      ) {
         nextErrors.preferredHours = "preferredHours";
       }
     }
@@ -235,7 +251,7 @@ export function InquiryConfigurator({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...data,
+          ...submitData,
           locale,
           website,
           formStartedAt: formStartedAt.current,
@@ -252,7 +268,7 @@ export function InquiryConfigurator({
         return;
       }
       try {
-        addInquiryFromForm(data, locale);
+        addInquiryFromForm(submitData, locale);
       } catch {
         /* CMS storage is best-effort alongside the API submit */
       }
@@ -557,43 +573,77 @@ export function InquiryConfigurator({
                   </label>
                 </div>
 
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="preferredHours"
-                      className="text-sm font-semibold text-ink"
-                    >
-                      {i.preferredHours}
-                    </label>
+                <fieldset>
+                  <legend className="text-sm font-semibold text-ink">
+                    {i.preferredHours}
+                  </legend>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {(
+                      [
+                        ["custom", i.hoursModes.custom],
+                        ["allDay", i.hoursModes.allDay],
+                        ["flexible", i.hoursModes.flexible],
+                      ] as const
+                    ).map(([mode, label]) => {
+                      const active = hoursMode === mode;
+                      return (
+                        <button
+                          key={mode}
+                          type="button"
+                          onClick={() => {
+                            setHoursMode(mode);
+                            setErrors((prev) => {
+                              if (!prev.preferredHours) return prev;
+                              const next = { ...prev };
+                              delete next.preferredHours;
+                              return next;
+                            });
+                            if (mode === "flexible") {
+                              update("flexibleHours", true);
+                              update("preferredHours", "");
+                            } else if (mode === "allDay") {
+                              update("flexibleHours", false);
+                              update("preferredHours", i.hoursAllDayValue);
+                            } else {
+                              update("flexibleHours", false);
+                              if (
+                                data.preferredHours === i.hoursAllDayValue ||
+                                data.flexibleHours
+                              ) {
+                                update("preferredHours", "");
+                              }
+                            }
+                          }}
+                          className={cn(
+                            "rounded-[2px] border px-3 py-2 text-sm font-medium transition-colors",
+                            active
+                              ? "border-amarant bg-amarant/10 text-ink ring-1 ring-amarant"
+                              : "border-border-light bg-warm-white text-ink hover:border-amarant/50 hover:bg-amarant/[0.06]",
+                          )}
+                          aria-pressed={active}
+                        >
+                          {label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {hoursMode === "custom" ? (
                     <input
                       id="preferredHours"
                       type="text"
-                      disabled={data.flexibleHours}
                       value={data.preferredHours}
                       maxLength={60}
                       onChange={(e) => update("preferredHours", e.target.value)}
                       placeholder={i.hoursPlaceholder}
-                      className="mt-2 w-full rounded-[2px] border border-border-light bg-warm-white px-3 py-2.5 text-sm disabled:opacity-50"
+                      className="mt-3 w-full rounded-[2px] border border-border-light bg-warm-white px-3 py-2.5 text-sm"
                     />
-                    {errors.preferredHours ? (
-                      <p className="mt-2 text-sm text-amarant" role="alert">
-                        {errorMessage(errors.preferredHours)}
-                      </p>
-                    ) : null}
-                  </div>
-                  <label className="mt-7 flex cursor-pointer items-center gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-3 text-sm font-medium transition-colors duration-200 hover:border-amarant/50 hover:bg-amarant/[0.06]">
-                    <input
-                      type="checkbox"
-                      className="size-4 accent-[var(--color-amarant)]"
-                      checked={data.flexibleHours}
-                      onChange={(e) => {
-                        update("flexibleHours", e.target.checked);
-                        if (e.target.checked) update("preferredHours", "");
-                      }}
-                    />
-                    {i.flexibleHours}
-                  </label>
-                </div>
+                  ) : null}
+                  {errors.preferredHours ? (
+                    <p className="mt-2 text-sm text-amarant" role="alert">
+                      {errorMessage(errors.preferredHours)}
+                    </p>
+                  ) : null}
+                </fieldset>
 
                 <label className="flex cursor-pointer items-start gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-4 transition-colors duration-200 hover:border-amarant/50 hover:bg-amarant/[0.06]">
                   <input
@@ -691,16 +741,7 @@ export function InquiryConfigurator({
                     checked={data.consent}
                     onChange={(e) => update("consent", e.target.checked)}
                   />
-                  <span>
-                    {i.consentBefore}
-                    <Link
-                      href="/polityka-prywatnosci"
-                      className="font-medium text-amarant hover:text-amarant-hover"
-                    >
-                      {i.consentLink}
-                    </Link>
-                    {i.consentAfter}
-                  </span>
+                  <span>{i.consentBefore}</span>
                 </label>
                 {errors.consent ? (
                   <p className="text-sm text-amarant" role="alert">
@@ -712,6 +753,16 @@ export function InquiryConfigurator({
                     {formErrorMessage}
                   </p>
                 ) : null}
+                <p className="text-sm leading-relaxed text-muted">
+                  {i.privacyClauseBefore}
+                  <Link
+                    href="/polityka-prywatnosci"
+                    className="font-medium text-amarant hover:text-amarant-hover"
+                  >
+                    {i.privacyClauseLink}
+                  </Link>
+                  {i.privacyClauseAfter}
+                </p>
               </div>
             ) : null}
 
@@ -739,8 +790,8 @@ export function InquiryConfigurator({
             </div>
           </form>
 
-          <aside className="h-fit rounded-[2px] border border-border-light bg-anthracite p-6 text-paper lg:sticky lg:top-24">
-            <p className="font-mono-label text-xs tracking-wide text-brick">
+          <aside className="h-fit rounded-[2px] bg-olive-dark p-6 text-white lg:sticky lg:top-24">
+            <p className="font-mono-label text-xs tracking-wide text-white/80">
               {i.briefTitle}
             </p>
             <dl className="mt-5 space-y-4 text-sm">
@@ -781,9 +832,9 @@ export function InquiryConfigurator({
               <BriefRow
                 label={i.briefLabels.hours}
                 value={
-                  data.flexibleHours
+                  submitData.flexibleHours
                     ? t.common.flexible
-                    : data.preferredHours || "—"
+                    : submitData.preferredHours || "—"
                 }
               />
               <BriefRow
@@ -801,7 +852,7 @@ export function InquiryConfigurator({
                 value={data.email || "—"}
               />
             </dl>
-            <p className="mt-6 text-xs text-muted-dark">{i.responseTime}</p>
+            <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
           </aside>
         </div>
       </div>
@@ -811,9 +862,9 @@ export function InquiryConfigurator({
 
 function BriefRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border-b border-white/10 pb-3">
-      <dt className="text-xs text-muted-dark">{label}</dt>
-      <dd className="mt-1 font-medium text-paper">{value}</dd>
+    <div className="border-b border-white/15 pb-3">
+      <dt className="text-xs text-white/75">{label}</dt>
+      <dd className="mt-1 font-medium text-white">{value}</dd>
     </div>
   );
 }

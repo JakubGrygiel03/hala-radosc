@@ -1,4 +1,9 @@
 import type { ExtraNeed, GuestRange, InquiryEventType } from "../inquiry";
+import {
+  privacySectionsEn,
+  privacySectionsPl,
+  type PrivacySection,
+} from "../privacy";
 import type { RealizationCategory } from "../realizations";
 import type { SpaceId } from "../spaces";
 import type { Locale } from "./types";
@@ -184,6 +189,12 @@ export type Messages = {
     flexibleDate: string;
     preferredHours: string;
     hoursPlaceholder: string;
+    hoursModes: {
+      custom: string;
+      allDay: string;
+      flexible: string;
+    };
+    hoursAllDayValue: string;
     flexibleHours: string;
     siteVisitLabel: string;
     siteVisitHint: string;
@@ -198,6 +209,9 @@ export type Messages = {
     consentBefore: string;
     consentLink: string;
     consentAfter: string;
+    privacyClauseBefore: string;
+    privacyClauseLink: string;
+    privacyClauseAfter: string;
     briefTitle: string;
     briefLabels: {
       type: string;
@@ -286,16 +300,9 @@ export type Messages = {
   };
   privacy: {
     title: string;
-    intro: string;
-    whatDataTitle: string;
-    whatDataBody: string;
-    purposeTitle: string;
-    purposeBody: string;
-    basisTitle: string;
-    basisBody: string;
-    rightsTitle: string;
-    rightsBody: string;
-    disclaimer: string;
+    sections: PrivacySection[];
+    /** TODO: punkty 13–14 + akceptacja Ani/prawnika — blokuje produkcję. */
+    draftNote: string;
   };
   lightbox: {
     close: string;
@@ -924,9 +931,9 @@ const plMessages: Messages = {
     },
   },
   inquiry: {
-    heading: "Konfigurator zapytania o event",
+    heading: "Zapytaj nas o swój event",
     description:
-      "Trzy krótkie kroki — gotowy brief zamiast pustego maila. Zajmuje około 45 sekund.",
+      "W trzech prostych krokach opowiedz nam o swoim wydarzeniu. Dzięki temu lepiej poznamy Twoje potrzeby i przygotujemy ofertę dopasowaną do Twoich oczekiwań.",
     steps: { event: "Wydarzenie", spaces: "Przestrzenie", contact: "Kontakt" },
     whatPlanning: "Co planujesz?",
     guestCount: "Szacowana liczba gości",
@@ -936,6 +943,12 @@ const plMessages: Messages = {
     flexibleDate: "Termin elastyczny",
     preferredHours: "Preferowane godziny",
     hoursPlaceholder: "np. 09:00 – 17:00",
+    hoursModes: {
+      custom: "Do wskazania",
+      allDay: "Cały dzień",
+      flexible: "Elastyczne",
+    },
+    hoursAllDayValue: "Cały dzień",
     flexibleHours: "Godziny elastyczne",
     siteVisitLabel:
       "Chcę umówić bezpłatną wizję lokalną przed rezerwacją",
@@ -950,9 +963,13 @@ const plMessages: Messages = {
       notesPlaceholder:
         "Np. wizja lokalna, rider techniczny, catering...",
     },
-    consentBefore: "Wyrażam zgodę na kontakt w sprawie tego zapytania. Szczegóły w ",
+    consentBefore: "Wyrażam zgodę na kontakt w sprawie tego zapytania.",
     consentLink: "Polityce prywatności",
-    consentAfter: ".",
+    consentAfter: "",
+    privacyClauseBefore:
+      "Administratorem Twoich danych jest Pozytywy Sp. z o.o. Przetwarzamy je w celu obsługi zapytania i przygotowania oferty. Szczegóły znajdziesz w naszej ",
+    privacyClauseLink: "Polityce prywatności",
+    privacyClauseAfter: ".",
     briefTitle: "Twój brief wydarzenia",
     briefLabels: {
       type: "Typ",
@@ -979,7 +996,7 @@ const plMessages: Messages = {
     sendAnother: "Wyślij kolejne zapytanie",
     back: "Wstecz",
     next: "Dalej",
-    submit: "Wyślij zapytanie o dostępność",
+    submit: "Wyślij zapytanie o event",
     submitting: "Wysyłanie…",
     errors: {
       eventType: "Wybierz typ wydarzenia.",
@@ -987,7 +1004,7 @@ const plMessages: Messages = {
       spaces: "Wybierz przynajmniej jedną strefę.",
       preferredDate: "Podaj datę albo zaznacz termin elastyczny.",
       preferredHours:
-        "Podaj preferowane godziny albo zaznacz godziny elastyczne.",
+        "Podaj preferowane godziny albo wybierz cały dzień / elastyczne.",
       fullName: "Podaj imię i nazwisko.",
       email: "Podaj poprawny adres e-mail.",
       phone: "Podaj numer telefonu.",
@@ -1133,23 +1150,10 @@ const plMessages: Messages = {
   },
   privacy: {
     title: "Polityka prywatności",
-    // TODO: Ania/biuro — oficjalne dane administratora RODO (pełna nazwa podmiotu, NIP/KRS, adres siedziby)
-    intro:
-      "Administratorem danych przekazanych przez formularz zapytania na stronie halaradosc.pl jest Hala Radość, kontakt: kontakt@halaradosc.pl.",
-    whatDataTitle: "Jakie dane zbieramy?",
-    whatDataBody:
-      "Imię i nazwisko, adres e-mail, numer telefonu, nazwa organizacji (opcjonalnie) oraz treść zapytania o wynajem (typ wydarzenia, liczba gości, wybrane strefy, termin, uwagi).",
-    purposeTitle: "W jakim celu?",
-    purposeBody:
-      "Wyłącznie w celu odpowiedzi na zapytanie o dostępność i wycenę wynajmu Hali Radość oraz — jeśli wyrazisz zgodę — kontaktu związanego z organizacją wydarzenia.",
-    basisTitle: "Podstawa i okres",
-    basisBody:
-      "Przetwarzanie odbywa się na podstawie zgody oraz prawnie uzasadnionego interesu (obsługa zapytań B2B). Dane przechowujemy przez okres niezbędny do obsługi zapytania i ewentualnej współpracy, nie dłużej niż wymagają przepisy.",
-    rightsTitle: "Twoje prawa",
-    rightsBody:
-      "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz cofnięcia zgody. W sprawie realizacji praw napisz na",
-    disclaimer:
-      "Niniejsza polityka ma charakter uproszczony i może zostać uzupełniona po wdrożeniu produkcyjnym wspólnie z biurem Hali Radość.",
+    sections: privacySectionsPl,
+    // TODO: punkty 13 i 14 + akceptacja Ani i prawnika — blokuje produkcję. Nie dodawać analityki ani cookies.
+    draftNote:
+      "TODO: punkty 13 (transfer poza EOG) i 14 (cookies) oraz pełna akceptacja Ani i prawnika — tekst roboczy, blokuje produkcję. Analityki i cookies nie wdrażamy.",
   },
   lightbox: {
     close: "Zamknij",
@@ -1418,9 +1422,9 @@ const enMessages: Messages = {
     },
   },
   inquiry: {
-    heading: "Event inquiry configurator",
+    heading: "Ask us about your event",
     description:
-      "Three quick steps — a ready brief instead of a blank email. Takes about 45 seconds.",
+      "In three simple steps, tell us about your event. This helps us understand your needs and prepare an offer tailored to your expectations.",
     steps: { event: "Event", spaces: "Spaces", contact: "Contact" },
     whatPlanning: "What are you planning?",
     guestCount: "Estimated number of guests",
@@ -1430,6 +1434,12 @@ const enMessages: Messages = {
     flexibleDate: "Flexible date",
     preferredHours: "Preferred hours",
     hoursPlaceholder: "e.g. 09:00 – 17:00",
+    hoursModes: {
+      custom: "Specific hours",
+      allDay: "All day",
+      flexible: "Flexible",
+    },
+    hoursAllDayValue: "All day",
     flexibleHours: "Flexible hours",
     siteVisitLabel:
       "I would like a complimentary site visit before booking",
@@ -1443,10 +1453,13 @@ const enMessages: Messages = {
       notesPlaceholder:
         "E.g. site visit, technical rider, catering...",
     },
-    consentBefore:
-      "I agree to be contacted about this inquiry. Details in the ",
+    consentBefore: "I agree to be contacted about this inquiry.",
     consentLink: "Privacy Policy",
-    consentAfter: ".",
+    consentAfter: "",
+    privacyClauseBefore:
+      "The controller of your data is Pozytywy Sp. z o.o. We process it to handle your inquiry and prepare an offer. Details are in our ",
+    privacyClauseLink: "Privacy Policy",
+    privacyClauseAfter: ".",
     briefTitle: "Your event brief",
     briefLabels: {
       type: "Type",
@@ -1473,14 +1486,14 @@ const enMessages: Messages = {
     sendAnother: "Send another inquiry",
     back: "Back",
     next: "Next",
-    submit: "Submit availability request",
+    submit: "Send event inquiry",
     submitting: "Sending…",
     errors: {
       eventType: "Select an event type.",
       guestRange: "Select a guest count.",
       spaces: "Select at least one zone.",
       preferredDate: "Enter a date or choose flexible date.",
-      preferredHours: "Enter preferred hours or choose flexible hours.",
+      preferredHours: "Enter preferred hours or choose all day / flexible.",
       fullName: "Enter your full name.",
       email: "Enter a valid email address.",
       phone: "Enter your phone number.",
@@ -1625,23 +1638,10 @@ const enMessages: Messages = {
   },
   privacy: {
     title: "Privacy Policy",
-    // TODO: Ania/office — official GDPR controller details (legal entity name, NIP/KRS, registered address)
-    intro:
-      "The data controller for information submitted through the inquiry form on halaradosc.pl is Hala Radość, contact: kontakt@halaradosc.pl.",
-    whatDataTitle: "What data do we collect?",
-    whatDataBody:
-      "Full name, email address, phone number, organisation name (optional), and hire inquiry details (event type, guest count, selected zones, date, notes).",
-    purposeTitle: "Why do we process it?",
-    purposeBody:
-      "Solely to respond to availability and hire quotes for Hala Radość and — if you agree — contact related to organising your event.",
-    basisTitle: "Legal basis and retention",
-    basisBody:
-      "Processing is based on consent and legitimate interest (B2B inquiry handling). We keep data only as long as needed to handle the inquiry and any cooperation, and no longer than required by law.",
-    rightsTitle: "Your rights",
-    rightsBody:
-      "You have the right to access, rectify, erase, restrict processing, and withdraw consent. To exercise your rights, email",
-    disclaimer:
-      "This policy is simplified and may be updated for production launch together with the Hala Radość office.",
+    sections: privacySectionsEn,
+    // TODO: sections 13–14 + Ania/lawyer approval — blocks production. No analytics or cookies.
+    draftNote:
+      "TODO: sections 13 (transfers outside the EEA) and 14 (cookies), plus full approval by Ania and a lawyer — draft text, blocks production. No analytics or cookies.",
   },
   lightbox: {
     close: "Close",

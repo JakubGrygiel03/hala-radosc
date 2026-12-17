@@ -227,16 +227,18 @@ export function buildDefaultCmsDocument(): CmsDocument {
     },
     privacy: {
       title: L(pl.privacy.title, en.privacy.title),
-      intro: L(pl.privacy.intro, en.privacy.intro),
-      whatDataTitle: L(pl.privacy.whatDataTitle, en.privacy.whatDataTitle),
-      whatDataBody: L(pl.privacy.whatDataBody, en.privacy.whatDataBody),
-      purposeTitle: L(pl.privacy.purposeTitle, en.privacy.purposeTitle),
-      purposeBody: L(pl.privacy.purposeBody, en.privacy.purposeBody),
-      basisTitle: L(pl.privacy.basisTitle, en.privacy.basisTitle),
-      basisBody: L(pl.privacy.basisBody, en.privacy.basisBody),
-      rightsTitle: L(pl.privacy.rightsTitle, en.privacy.rightsTitle),
-      rightsBody: L(pl.privacy.rightsBody, en.privacy.rightsBody),
-      disclaimer: L(pl.privacy.disclaimer, en.privacy.disclaimer),
+      sections: pl.privacy.sections.map((section, index) => {
+        const enSection = en.privacy.sections[index];
+        return {
+          id: section.id,
+          title: L(section.title, enSection?.title ?? section.title),
+          paragraphs: {
+            pl: [...section.paragraphs],
+            en: [...(enSection?.paragraphs ?? section.paragraphs)],
+          },
+        };
+      }),
+      draftNote: L(pl.privacy.draftNote, en.privacy.draftNote),
     },
     inquiry: {
       heading: L(pl.inquiry.heading, en.inquiry.heading),

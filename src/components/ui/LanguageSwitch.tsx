@@ -32,7 +32,7 @@ export function LanguageSwitch({ variant = "light", className }: Props) {
       onClick={toggleLocale}
       aria-label={`${t.common.languageSwitch} (${nextLocale})`}
       className={cn(
-        "relative inline-grid h-9 shrink-0 cursor-pointer grid-cols-2 items-center rounded-[2px] p-0.5 transition-[transform,opacity,box-shadow] duration-200 ease-out hover:opacity-95 hover:shadow-[0_0_0_1px_rgba(181,83,54,0.35)] active:scale-[0.97] focus-visible:outline-offset-2",
+        "relative inline-grid h-9 shrink-0 cursor-pointer grid-cols-2 items-center rounded-[2px] p-0.5 transition-[transform,opacity,box-shadow] duration-200 ease-out hover:opacity-95 hover:shadow-[0_0_0_1px_rgba(183,73,45,0.35)] active:scale-[0.97] focus-visible:outline-offset-2",
         shellStyles[variant],
         !localeReady && "pointer-events-none opacity-0",
         className,
@@ -41,7 +41,7 @@ export function LanguageSwitch({ variant = "light", className }: Props) {
       <span
         aria-hidden
         className={cn(
-          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[2px] bg-amarant shadow-[0_1px_6px_rgba(181,83,54,0.35)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
+          "pointer-events-none absolute inset-y-0.5 left-0.5 w-[calc(50%-2px)] rounded-[2px] bg-amarant shadow-[0_1px_6px_rgba(183,73,45,0.35)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform",
           locale === "en" && "translate-x-full",
         )}
       />

@@ -182,18 +182,16 @@ export type CmsFooterContent = {
   copyright: LocalizedString;
 };
 
+export type CmsPrivacySection = {
+  id: string;
+  title: LocalizedString;
+  paragraphs: LocalizedStringArray;
+};
+
 export type CmsPrivacyContent = {
   title: LocalizedString;
-  intro: LocalizedString;
-  whatDataTitle: LocalizedString;
-  whatDataBody: LocalizedString;
-  purposeTitle: LocalizedString;
-  purposeBody: LocalizedString;
-  basisTitle: LocalizedString;
-  basisBody: LocalizedString;
-  rightsTitle: LocalizedString;
-  rightsBody: LocalizedString;
-  disclaimer: LocalizedString;
+  sections: CmsPrivacySection[];
+  draftNote: LocalizedString;
 };
 
 export type CmsDocument = {

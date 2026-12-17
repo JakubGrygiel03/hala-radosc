@@ -208,40 +208,85 @@ export function SettingsSection() {
 
       <AdminCard title="Polityka prywatności / RODO">
         <div className="space-y-3">
-          {(
-            [
-              ["title", "Tytuł", false],
-              ["intro", "Wstęp", true],
-              ["whatDataTitle", "Jakie dane — tytuł", false],
-              ["whatDataBody", "Jakie dane — treść", true],
-              ["purposeTitle", "Cel — tytuł", false],
-              ["purposeBody", "Cel — treść", true],
-              ["basisTitle", "Podstawa — tytuł", false],
-              ["basisBody", "Podstawa — treść", true],
-              ["rightsTitle", "Prawa — tytuł", false],
-              ["rightsBody", "Prawa — treść", true],
-              ["disclaimer", "Zastrzeżenie", true],
-            ] as const
-          ).map(([key, label, multiline]) => {
-            const value = draft.privacy[key][locale];
-            const Component = multiline ? AdminTextarea : AdminInput;
-            return (
-              <Component
-                key={key}
-                label={label}
-                value={value}
+          <AdminInput
+            label="Tytuł"
+            value={draft.privacy.title[locale]}
+            onChange={(event) =>
+              updateDocument((doc) => ({
+                ...doc,
+                privacy: {
+                  ...doc.privacy,
+                  title: field(doc.privacy.title, locale, event.target.value),
+                },
+              }))
+            }
+          />
+          <AdminTextarea
+            label="Notatka robocza (TODO 13/14)"
+            value={draft.privacy.draftNote[locale]}
+            onChange={(event) =>
+              updateDocument((doc) => ({
+                ...doc,
+                privacy: {
+                  ...doc.privacy,
+                  draftNote: field(
+                    doc.privacy.draftNote,
+                    locale,
+                    event.target.value,
+                  ),
+                },
+              }))
+            }
+          />
+          {draft.privacy.sections.map((section, sectionIndex) => (
+            <div
+              key={section.id}
+              className="space-y-2 rounded-[2px] border border-[#E5DFD5] p-3"
+            >
+              <AdminInput
+                label={`Sekcja ${section.id} — tytuł`}
+                value={section.title[locale]}
                 onChange={(event) =>
-                  updateDocument((doc) => ({
-                    ...doc,
-                    privacy: {
-                      ...doc.privacy,
-                      [key]: field(doc.privacy[key], locale, event.target.value),
-                    },
-                  }))
+                  updateDocument((doc) => {
+                    const sections = [...doc.privacy.sections];
+                    sections[sectionIndex] = {
+                      ...section,
+                      title: field(section.title, locale, event.target.value),
+                    };
+                    return {
+                      ...doc,
+                      privacy: { ...doc.privacy, sections },
+                    };
+                  })
                 }
               />
-            );
-          })}
+              <AdminTextarea
+                label={`Sekcja ${section.id} — treść (akapity oddzielone pustą linią)`}
+                className="min-h-[120px]"
+                value={section.paragraphs[locale].join("\n\n")}
+                onChange={(event) =>
+                  updateDocument((doc) => {
+                    const sections = [...doc.privacy.sections];
+                    const nextParagraphs = event.target.value
+                      .split(/\n\s*\n/)
+                      .map((part) => part.trim())
+                      .filter(Boolean);
+                    sections[sectionIndex] = {
+                      ...section,
+                      paragraphs: {
+                        ...section.paragraphs,
+                        [locale]: nextParagraphs,
+                      },
+                    };
+                    return {
+                      ...doc,
+                      privacy: { ...doc.privacy, sections },
+                    };
+                  })
+                }
+              />
+            </div>
+          ))}
         </div>
       </AdminCard>
 

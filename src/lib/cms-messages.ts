@@ -100,16 +100,14 @@ export function buildMessagesFromCms(
 
   base.privacy = {
     title: localize(doc.privacy.title, locale),
-    intro: localize(doc.privacy.intro, locale),
-    whatDataTitle: localize(doc.privacy.whatDataTitle, locale),
-    whatDataBody: localize(doc.privacy.whatDataBody, locale),
-    purposeTitle: localize(doc.privacy.purposeTitle, locale),
-    purposeBody: localize(doc.privacy.purposeBody, locale),
-    basisTitle: localize(doc.privacy.basisTitle, locale),
-    basisBody: localize(doc.privacy.basisBody, locale),
-    rightsTitle: localize(doc.privacy.rightsTitle, locale),
-    rightsBody: localize(doc.privacy.rightsBody, locale),
-    disclaimer: localize(doc.privacy.disclaimer, locale),
+    sections: doc.privacy.sections.map((section) => ({
+      id: section.id,
+      title: localize(section.title, locale),
+      paragraphs: section.paragraphs[locale]?.length
+        ? section.paragraphs[locale]
+        : section.paragraphs.pl,
+    })),
+    draftNote: localize(doc.privacy.draftNote, locale),
   };
 
   base.inquiry = {

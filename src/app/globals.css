@@ -9,9 +9,15 @@
   --color-ink: #16181d;
   --color-muted: #5a606b;
   --color-muted-dark: #a0a7b4;
-  --color-amarant: #b55336;
-  --color-amarant-hover: #964128;
-  --color-brick: #c86d3b;
+  /* Identyfikacja Ani: przyciski/linki = ciemna cegła (#B7492D, kontrast 5,2:1 z białym) */
+  --color-amarant: #b7492d;
+  --color-amarant-hover: #963d24;
+  /* Cegła jasna (#F16F4F) — tylko ozdoba / na ciemnym tle (z białym 2,95:1) */
+  --color-brick: #f16f4f;
+  --color-brick-dark: #b7492d;
+  --color-olive: #8c8a6d;
+  --color-olive-dark: #6c734f;
+  --color-brown: #5b3b34;
   --color-paper-on-dark: #f7f5f0;
 
   --background: var(--color-paper);
@@ -33,6 +39,10 @@
   --color-amarant: var(--color-amarant);
   --color-amarant-hover: var(--color-amarant-hover);
   --color-brick: var(--color-brick);
+  --color-brick-dark: var(--color-brick-dark);
+  --color-olive: var(--color-olive);
+  --color-olive-dark: var(--color-olive-dark);
+  --color-brown: var(--color-brown);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
   --font-mono: var(--font-mono);
