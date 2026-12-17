@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type Props = {
   title: string;
-  description?: string;
+  description?: ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
   className?: string;

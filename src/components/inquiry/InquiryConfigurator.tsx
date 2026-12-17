@@ -306,7 +306,7 @@ export function InquiryConfigurator({
               {i.successTitle}
             </h2>
             <p className="mt-3 text-muted">
-              {demoMode ? i.successDemo : i.responseTime}
+              {demoMode ? i.successDemo : null}
             </p>
             <pre className="mt-6 max-h-64 overflow-auto rounded-[2px] border border-border-light bg-warm-white p-4 text-left text-xs leading-relaxed text-ink whitespace-pre-wrap">
               {brief}
@@ -852,7 +852,9 @@ export function InquiryConfigurator({
                 value={data.email || "—"}
               />
             </dl>
-            <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
+            {i.responseTime ? (
+              <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
+            ) : null}
           </aside>
         </div>
       </div>

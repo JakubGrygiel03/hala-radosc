@@ -35,7 +35,7 @@ export const contact = {
     embedUrl:
       "https://www.google.com/maps?q=Hala+Rado%C5%9B%C4%87+Stocznia+Cesarska+Gda%C5%84sk+Dokowa&output=embed",
   },
-  responseTime: "Odpowiadamy zwykle w ciągu 24 godzin roboczych.",
+  responseTime: "",
   siteUrl: "https://halaradosc.pl",
 } as const;
 

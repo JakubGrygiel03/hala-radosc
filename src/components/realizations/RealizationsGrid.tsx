@@ -78,7 +78,7 @@ export function RealizationsGrid() {
         })}
       </div>
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {items.map((item) => {
           const copy = t.realizations.items[item.id] ?? {
             categoryLabel: item.categoryLabel,
@@ -93,28 +93,28 @@ export function RealizationsGrid() {
               className="group block w-full rounded-[2px] text-left focus-visible:outline-offset-4"
             >
               <article>
-                <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-iron">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                     unoptimized={item.image.src.startsWith("data:")}
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
-                <div className="mt-3">
-                  <p className="text-xs tracking-[0.08em] text-brick uppercase">
+                <div className="mt-2.5">
+                  <p className="text-[11px] tracking-[0.08em] text-brick uppercase">
                     {copy.categoryLabel}
                   </p>
-                  <h2 className="font-display mt-1.5 text-lg font-semibold text-ink md:text-xl">
+                  <h2 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h2>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:text-sm">
                     {copy.summary}
                   </p>
-                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
-                    <Images className="size-4" aria-hidden />
+                  <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
+                    <Images className="size-3.5" aria-hidden />
                     {t.realizations.viewPhotos}
                   </span>
                 </div>

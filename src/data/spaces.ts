@@ -443,7 +443,7 @@ export const spaces: Space[] = [
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
       "Kawiarnia Hali Radość to przestrzeń kawiarniana — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
-      "Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie realizujemy we współpracy z firmami zewnętrznymi albo poprzez wniesienie własnego cateringu przez organizatora.",
+      "Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie organizują firmy zewnętrzne albo sami organizatorzy — chętnie omówimy możliwości przy kontakcie.",
     ],
     uses: [
       "Przerwy kawowe",

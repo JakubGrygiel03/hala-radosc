@@ -4,11 +4,16 @@ import Image from "next/image";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 
 export function AboutIntro() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { content } = useCmsContent();
   const copy = t.home.aboutIntro;
+  const p1Phrases =
+    locale === "pl"
+      ? ["nowoczesna, industrialna przestrzeń eventowa"]
+      : ["modern, industrial event space"];
 
   return (
     <section
@@ -24,7 +29,9 @@ export function AboutIntro() {
             {copy.title}
           </h2>
           <div className="mt-6 space-y-5 text-base leading-relaxed text-muted md:text-lg">
-            <p>{copy.p1}</p>
+            <p>
+              <EmphasizedText text={copy.p1} phrases={p1Phrases} />
+            </p>
             <p>{copy.p2}</p>
           </div>
           <Button href="/o-nas" variant="primary" className="mt-8">

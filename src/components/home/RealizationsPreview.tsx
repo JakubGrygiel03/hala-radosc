@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { cmsRealizationToRealization } from "@/lib/cms-adapters";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
@@ -15,6 +16,12 @@ export function RealizationsPreview() {
     .filter((item) => item.published)
     .slice(0, 3)
     .map((item) => cmsRealizationToRealization(item, locale));
+  const descriptionPhrases =
+    locale === "pl"
+      ? [
+          "Poznaj nasze dotychczasowe realizacje i zainspiruj się możliwościami, jakie oferujemy.",
+        ]
+      : ["Explore our past events and get inspired."];
 
   return (
     <section
@@ -27,14 +34,19 @@ export function RealizationsPreview() {
           <SectionHeading
             id="realizacje-preview-title"
             title={t.home.realizationsPreview.title}
-            description={t.home.realizationsPreview.description}
+            description={
+              <EmphasizedText
+                text={t.home.realizationsPreview.description}
+                phrases={descriptionPhrases}
+              />
+            }
           />
           <Button href="/realizacje" variant="secondary" className="shrink-0">
             {t.home.realizationsPreview.cta}
           </Button>
         </div>
 
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
             const copy = t.realizations.items[item.id] ?? {
               categoryLabel: item.categoryLabel,
@@ -48,23 +60,23 @@ export function RealizationsPreview() {
                 className="group block focus-visible:outline-offset-4"
               >
                 <article>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-iron">
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
                     <Image
                       src={item.image.src}
                       alt={item.image.alt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       unoptimized={item.image.src.startsWith("data:")}
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
-                  <p className="mt-3 text-xs tracking-[0.08em] text-brick uppercase">
+                  <p className="mt-2.5 text-[11px] tracking-[0.08em] text-brick uppercase">
                     {copy.categoryLabel}
                   </p>
-                  <h3 className="font-display mt-1.5 text-lg font-semibold text-ink md:text-xl">
+                  <h3 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:text-sm">
                     {copy.summary}
                   </p>
                 </article>

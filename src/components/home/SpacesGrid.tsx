@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { HomeGallery } from "@/components/home/HomeGallery";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getVisibleCmsSpaces } from "@/lib/cms-adapters";
 import { localize } from "@/lib/cms-messages";
@@ -16,6 +17,14 @@ export function SpacesGrid() {
   const { t, locale } = useLanguage();
   const { content } = useCmsContent();
   const spaces = getVisibleCmsSpaces(content);
+  const descriptionPhrases =
+    locale === "pl"
+      ? [
+          "Odkryj nasze przestrzenie i znajdź miejsce idealne do realizacji swoich pomysłów.",
+        ]
+      : [
+          "Explore our spaces and find the ideal setting for your ideas.",
+        ];
 
   return (
     <section
@@ -27,7 +36,12 @@ export function SpacesGrid() {
         <SectionHeading
           id="przestrzenie-title"
           title={t.home.spacesGrid.title}
-          description={t.home.spacesGrid.description}
+          description={
+            <EmphasizedText
+              text={t.home.spacesGrid.description}
+              phrases={descriptionPhrases}
+            />
+          }
         />
 
         <div className="mt-10">

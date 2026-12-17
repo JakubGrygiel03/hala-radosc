@@ -470,7 +470,7 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
       "Kawiarnia Hali Radość to przestrzeń kawiarniana z zapleczem sanitarnym — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
-      "Na miejscu jest zestaw baristyczny oraz 2 lodówki i zamrażarka. Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie realizujemy we współpracy z firmami zewnętrznymi albo poprzez wniesienie własnego cateringu przez organizatora.",
+      "Na miejscu jest zestaw baristyczny oraz 2 lodówki i zamrażarka. Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie organizują firmy zewnętrzne albo sami organizatorzy — chętnie omówimy możliwości przy kontakcie.",
     ],
     idealFor: [
       "Przerwy kawowe przy konferencjach i szkoleniach",
@@ -651,7 +651,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "A café space with optional barista service, coffee breaks, and external or client-provided catering.",
     overview: [
       "The café at Hala Radość is a café space — a warm, welcoming zone alongside events in the venue.",
-      "On site: a barista setup plus 2 refrigerators and a freezer. Optional barista service and coffee breaks are available. Event catering is arranged with external partners or through catering brought in by the organiser.",
+      "On site: a barista setup plus 2 refrigerators and a freezer. Optional barista service and coffee breaks are available. Event catering is arranged by external companies or by organisers themselves — we are happy to discuss options when you get in touch.",
     ],
     idealFor: [
       "Coffee breaks during conferences and training",
@@ -840,7 +840,7 @@ const plMessages: Messages = {
       kultura: "Kultura",
     },
     categoryFilterAria: "Filtr kategorii realizacji",
-    viewPhotos: "Zobacz zdjęcia",
+    viewPhotos: "Zobacz galerię",
     closeGallery: "Zamknij galerię",
     inquireSimilar: "Zapytaj o podobne wydarzenie",
     emptyCategory: "Brak realizacji w tej kategorii.",
@@ -983,7 +983,7 @@ const plMessages: Messages = {
     briefFlexibleDate: "termin elastyczny",
     briefFlexibleHours: "Godziny elastyczne",
     mailtoSubject: "Zapytanie o wynajem — Hala Radość",
-    responseTime: "Odpowiadamy zwykle w ciągu 24 godzin roboczych.",
+    responseTime: "",
     successTitle: "Dziękujemy — brief jest gotowy",
     successDemo:
       "Tryb podglądu: skopiuj brief lub otwórz go w programie pocztowym. Na wersji produkcyjnej zapytanie trafia automatycznie na kontakt@halaradosc.pl.",
@@ -1106,7 +1106,7 @@ const plMessages: Messages = {
     "catering-kawiarnia": {
       question: "Czy istnieje możliwość organizacji cateringu i przerw kawowych?",
       answer:
-        "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Współpracujemy również z zewnętrznymi firmami cateringowymi, a zakres obsługi gastronomicznej ustalamy w zależności od potrzeb wydarzenia.",
+        "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Catering na wydarzenie organizują firmy zewnętrzne lub sami organizatorzy — szczegóły i możliwości ustalamy indywidualnie. Skontaktuj się z nami, aby omówić potrzeby Twojego wydarzenia.",
     },
     "wizja-lokalna": {
       question: "Czy można obejrzeć przestrzenie przed dokonaniem rezerwacji?",
@@ -1329,7 +1329,7 @@ const enMessages: Messages = {
       kultura: "Culture",
     },
     categoryFilterAria: "Event category filter",
-    viewPhotos: "View photos",
+    viewPhotos: "View gallery",
     closeGallery: "Close gallery",
     inquireSimilar: "Inquire about a similar event",
     emptyCategory: "No events in this category.",
@@ -1471,7 +1471,7 @@ const enMessages: Messages = {
     briefFlexibleDate: "flexible date",
     briefFlexibleHours: "Flexible hours",
     mailtoSubject: "Venue hire inquiry — Hala Radość",
-    responseTime: "We usually reply within one business day.",
+    responseTime: "",
     successTitle: "Thank you — your brief is ready",
     successDemo:
       "Preview mode: copy the brief or open it in your mail app. On the live site, inquiries are sent automatically to kontakt@halaradosc.pl.",
@@ -1592,7 +1592,7 @@ const enMessages: Messages = {
     "catering-kawiarnia": {
       question: "Is catering and coffee-break service available?",
       answer:
-        "Yes. Hala Radość has a café zone that works well for coffee breaks, light refreshments, and networking. We also work with external catering partners; the scope of food service is agreed based on event needs.",
+        "Yes. Hala Radość has a café zone that works well for coffee breaks, light refreshments, and networking. Event catering is arranged by external companies or by organisers themselves — we agree details and options individually. Get in touch to discuss what your event needs.",
     },
     "wizja-lokalna": {
       question: "Can I visit the spaces before booking?",
