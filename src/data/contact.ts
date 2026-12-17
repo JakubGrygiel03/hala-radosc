@@ -33,7 +33,7 @@ export const contact = {
     lng: 18.6542,
     googleMapsUrl: "https://maps.app.goo.gl/CSA3PT7fzDJhe8Cu6",
     embedUrl:
-      "https://www.google.com/maps?q=Hala+Rado%C5%9B%C4%87+Stocznia+Cesarska+Gda%C5%84sk+Dokowa&output=embed",
+      "https://www.google.com/maps?q=Hala+Rado%C5%9B%C4%87+Stocznia+Cesarska+Gda%C5%84sk+Dokowa&z=16&output=embed",
   },
   responseTime: "",
   siteUrl: "https://halaradosc.pl",
