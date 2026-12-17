@@ -263,15 +263,15 @@ export function AboutPageView() {
         className="bg-paper py-10 md:py-12"
         aria-labelledby="about-highlights-title"
       >
-        <div className="container-site grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
+        <div className="container-site grid items-stretch gap-10 lg:grid-cols-2 lg:gap-14">
+          <div className="flex flex-col">
             <h2
               id="about-highlights-title"
               className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink"
             >
               {copy.highlightsTitle}
             </h2>
-            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
+            <div className="relative mt-6 aspect-[4/3] flex-1 overflow-hidden rounded-[2px] bg-iron lg:min-h-0 lg:aspect-auto">
               <Image
                 src="/images/przestrzenie/foyer/foyer-1.webp"
                 alt={
@@ -285,7 +285,7 @@ export function AboutPageView() {
               />
             </div>
           </div>
-          <ul className="divide-y divide-border-light border-y border-border-light">
+          <ul className="flex flex-col justify-center divide-y divide-border-light border-y border-border-light">
             {(
               [
                 DoorOpen,
@@ -304,7 +304,7 @@ export function AboutPageView() {
                   aria-hidden
                   strokeWidth={1.5}
                 />
-                <p className="text-base leading-relaxed text-ink">
+                <p className="text-[1rem] leading-relaxed text-ink">
                   {copy.highlights[index]}
                 </p>
               </li>
