@@ -56,10 +56,10 @@ export const metadata: Metadata = {
     description: siteMeta.defaultDescription,
     images: [
       {
-        url: "/images/hero-event.webp",
-        width: 2560,
-        height: 1707,
-        alt: "Hala Radość — przestrzeń eventowa wypełniona gośćmi",
+        url: "/images/og-hala-radosc.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Hala Radość — przestrzeń eventowa w Stoczni Cesarskiej",
       },
     ],
   },
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteMeta.defaultTitle,
     description: siteMeta.defaultDescription,
-    images: ["/images/hero-event.webp"],
+    images: ["/images/og-hala-radosc.jpg"],
   },
   robots: {
     index: true,

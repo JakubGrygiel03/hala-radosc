@@ -70,10 +70,10 @@ function emptyRealization(): CmsRealization {
     format: { pl: "", en: "" },
     scale: { pl: "", en: "" },
     zones: [],
-    coverSrc: "/images/hero-event.webp",
+    coverSrc: "/images/home/koncert-swiateczny.webp",
     gallery: [
       {
-        src: "/images/hero-event.webp",
+        src: "/images/home/koncert-swiateczny.webp",
         alt: { pl: "Nowa realizacja", en: "New event" },
       },
     ],

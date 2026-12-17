@@ -42,6 +42,13 @@ export function cmsSpaceToSpace(space: CmsSpace, locale: Locale = "pl"): Space {
         caption: img.caption ? localize(img.caption, locale) : undefined,
       }),
     ),
+    sanitaryGallery: (space.sanitaryGallery ?? []).map(
+      (img): SpaceGalleryImage => ({
+        src: img.src,
+        alt: localize(img.alt, locale),
+        caption: img.caption ? localize(img.caption, locale) : undefined,
+      }),
+    ),
     floorPlans: space.floorPlans.map(
       (plan): SpaceFloorPlan => ({
         id: plan.id,

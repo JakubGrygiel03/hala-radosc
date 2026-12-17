@@ -31,11 +31,16 @@ function buildSpaces(): CmsSpace[] {
       order: space.order,
       image: {
         src: space.image.src,
-        alt: L(space.image.alt, space.image.alt),
+        alt: L(space.image.alt, space.image.altEn ?? space.image.alt),
       },
       gallery: space.gallery.map((img) => ({
         src: img.src,
-        alt: L(img.alt, img.alt),
+        alt: L(img.alt, img.altEn ?? img.alt),
+        caption: img.caption ? L(img.caption, img.caption) : undefined,
+      })),
+      sanitaryGallery: (space.sanitaryGallery ?? []).map((img) => ({
+        src: img.src,
+        alt: L(img.alt, img.altEn ?? img.alt),
         caption: img.caption ? L(img.caption, img.caption) : undefined,
       })),
       name: L(pl.name, en.name),
@@ -60,7 +65,9 @@ function buildSpaces(): CmsSpace[] {
               ? L(plPlan?.note ?? plan.note ?? "", enPlan?.note ?? plan.note ?? "")
               : undefined,
           imageSrc: plan.imageSrc,
-          imageAlt: plan.imageAlt ? L(plan.imageAlt, plan.imageAlt) : undefined,
+          imageAlt: plan.imageAlt
+            ? L(plan.imageAlt, plan.imageAltEn ?? plan.imageAlt)
+            : undefined,
         };
       }),
     };
@@ -147,7 +154,7 @@ export function buildDefaultCmsDocument(): CmsDocument {
         p2: L(pl.home.aboutIntro.p2, en.home.aboutIntro.p2),
         cta: L(pl.home.aboutIntro.cta, en.home.aboutIntro.cta),
         imageAlt: L(pl.home.aboutIntro.imageAlt, en.home.aboutIntro.imageAlt),
-        imageSrc: "/images/hero-stocznia.webp",
+        imageSrc: "/images/home/poznaj-nas.webp",
       },
       spacesGrid: {
         title: L(pl.home.spacesGrid.title, en.home.spacesGrid.title),
@@ -178,7 +185,10 @@ export function buildDefaultCmsDocument(): CmsDocument {
       pageLead: L(pl.about.pageLead, en.about.pageLead),
       chapterTitle: L(pl.about.chapterTitle, en.about.chapterTitle),
       chapterBody: L(pl.about.chapterBody, en.about.chapterBody),
-      chapterImageAlt: L(pl.about.chapterImageAlt, en.about.chapterImageAlt),
+      chapterImageAlt: L(
+        aboutChapter.image.alt,
+        aboutChapter.image.altEn ?? en.about.chapterImageAlt,
+      ),
       chapterImageSrc: aboutChapter.image.src,
       historyTitle: L(pl.about.historyTitle, en.about.historyTitle),
       historyParagraphs: LA(
@@ -261,7 +271,7 @@ export function buildDefaultCmsDocument(): CmsDocument {
     },
     archivePhotos: archivePhotos.map((photo) => ({
       src: photo.src,
-      alt: L(photo.alt, photo.alt),
+      alt: L(photo.alt, photo.altEn ?? photo.alt),
     })),
     spaces: buildSpaces(),
     realizations: buildRealizations(),

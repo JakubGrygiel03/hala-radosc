@@ -8,6 +8,8 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { getVisibleCmsSpaces } from "@/lib/cms-adapters";
 import { localize } from "@/lib/cms-messages";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { cn } from "@/lib/utils";
+import { spacesById } from "@/data/spaces";
 
 export function SpacesGrid() {
   const { t, locale } = useLanguage();
@@ -31,6 +33,7 @@ export function SpacesGrid() {
           {spaces.map((space) => {
             const name = localize(space.name, locale);
             const description = localize(space.description, locale);
+            const objectClassName = spacesById[space.id]?.image.objectClassName;
             return (
               <Link
                 key={space.id}
@@ -45,7 +48,10 @@ export function SpacesGrid() {
                       fill
                       sizes="(max-width: 640px) 100vw, 50vw"
                       unoptimized={space.image.src.startsWith("data:")}
-                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className={cn(
+                        "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                        objectClassName,
+                      )}
                     />
                   </div>
                   <h3 className="font-display mt-4 text-xl font-semibold text-ink md:text-2xl">

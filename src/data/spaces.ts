@@ -14,7 +14,9 @@ export type SpaceLayout = {
 export type SpaceGalleryImage = {
   src: string;
   alt: string;
+  altEn?: string;
   caption?: string;
+  objectClassName?: string;
 };
 
 export type SpaceFloorPlan = {
@@ -24,6 +26,7 @@ export type SpaceFloorPlan = {
   note?: string;
   imageSrc?: string;
   imageAlt?: string;
+  imageAltEn?: string;
 };
 
 export type Space = {
@@ -40,8 +43,9 @@ export type Space = {
   idealFor: string[];
   technicalSpecs: string[];
   gallery: SpaceGalleryImage[];
+  sanitaryGallery?: SpaceGalleryImage[];
   floorPlans: SpaceFloorPlan[];
-  image: { src: string; alt: string; objectClassName?: string };
+  image: { src: string; alt: string; altEn?: string; objectClassName?: string };
 };
 
 export const spaces: Space[] = [
@@ -65,12 +69,12 @@ export const spaces: Space[] = [
         capacity: "Do 250 osób",
       },
       {
-        label: "Układ koncertowy",
-        capacity: "Konfiguracja indywidualna",
+        label: "Układ bankietowy",
+        capacity: "13 stołów po 8 osób, 104 miejsca",
       },
       {
-        label: "Układ bankietowy / warsztatowy",
-        capacity: "Konfiguracja indywidualna",
+        label: "Układ mieszany: stoły i widownia",
+        capacity: "146 miejsc",
       },
     ],
     equipment: [
@@ -89,7 +93,6 @@ export const spaces: Space[] = [
       "Projekcje filmowe",
       "Produkcje filmowe i fotograficzne",
     ],
-    // TODO: Ania — dokładna powierzchnia sali i wymiary sceny (na WP też puste placeholdery)
     technicalSpecs: [
       "Pojemność sali: do 250 osób",
       "Ekran LED o wymiarach 6 × 3 m",
@@ -105,43 +108,63 @@ export const spaces: Space[] = [
       "Dostępność dla osób z niepełnosprawnościami (parter bez barier + przystosowana toaleta)",
       "Dostęp do miejsc parkingowych i bezpośredni podjazd pod boczne wejście do załadunku",
     ],
-    // TODO: Ania — 3–6 zdjęć PUSTEJ Sali Koncertowej (obecnie mieszanka event/placeholder)
     gallery: [
       {
-        src: images.spaces.salaGlowna.src,
-        alt: "Sala Koncertowa Hali Radość — widok na scenę i płytę sali",
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp",
+        alt: "Sala koncertowa — widok na scenę i rzędy krzeseł",
+        altEn: "Concert hall — view of the stage and rows of chairs",
       },
       {
-        src: images.hero.src,
-        alt: "Sala Koncertowa podczas wydarzenia z pełną widownią",
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-2.webp",
+        alt: "Sala koncertowa z industrialnym sufitem i oświetleniem",
+        altEn: "Concert hall with industrial ceiling and lighting",
       },
       {
-        src: images.heroExterior.src,
-        alt: "Hala Radość na terenie Stoczni Cesarskiej — budynek z zewnątrz",
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-3.webp",
+        alt: "Pusta sala koncertowa gotowa na aranżację wydarzenia",
+        altEn: "Empty concert hall ready for event setup",
+      },
+      {
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-4.webp",
+        alt: "Widownia sali koncertowej w układzie teatralnym",
+        altEn: "Concert hall seating in a theatre layout",
+      },
+      {
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-5.webp",
+        alt: "Sala koncertowa podczas wydarzenia z gośćmi",
+        altEn: "Concert hall during an event with guests",
+      },
+      {
+        src: "/images/przestrzenie/sala-glowna/sala-koncertowa-6.webp",
+        alt: "Detal sceny i oświetlenia w Sali Głównej",
+        altEn: "Stage and lighting detail in the Main Hall",
+        objectClassName: "object-[center_22%]",
       },
     ],
     floorPlans: [
-      // TODO: Gosia — rzuty PNG/JPG (teatralny / koncertowy / bankietowy) + dokładne pojemności z rysunków
       {
         id: "teatralny",
         title: "Układ teatralny / konferencyjny",
-        capacityLabel: "Do 250 osób",
-        note: "Ustawienie widowni i sceny dopasujemy do programu wydarzenia.",
-        imageSrc: undefined,
-      },
-      {
-        id: "koncertowy",
-        title: "Układ koncertowy",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Otwarta płyta sali ze sceną — aranżacja pod charakter występu.",
-        imageSrc: undefined,
+        capacityLabel: "250 miejsc",
+        imageSrc: "/images/rzuty/sala-glowna-teatralny.webp",
+        imageAlt: "Rzut Sali Głównej — układ teatralny / konferencyjny",
+        imageAltEn: "Main Hall floor plan — theatre / conference layout",
       },
       {
         id: "bankietowy",
-        title: "Układ bankietowy / warsztatowy",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Stoły, strefy pracy i komunikacja — układ pod Twój scenariusz.",
-        imageSrc: undefined,
+        title: "Układ bankietowy",
+        capacityLabel: "13 stołów po 8 osób, 104 miejsca",
+        imageSrc: "/images/rzuty/sala-glowna-bankietowy.webp",
+        imageAlt: "Rzut Sali Głównej — układ bankietowy",
+        imageAltEn: "Main Hall floor plan — banquet layout",
+      },
+      {
+        id: "mieszany",
+        title: "Układ mieszany: stoły i widownia",
+        capacityLabel: "146 miejsc (7 stołów po 8 + 90 krzeseł)",
+        imageSrc: "/images/rzuty/sala-glowna-mieszany.webp",
+        imageAlt: "Rzut Sali Głównej — układ mieszany",
+        imageAltEn: "Main Hall floor plan — mixed tables and seating",
       },
     ],
     image: images.spaces.salaGlowna,
@@ -166,12 +189,20 @@ export const spaces: Space[] = [
     ],
     layouts: [
       {
-        label: "Warsztatowy / U-kształt",
-        capacity: "Do 30 osób na salę",
+        label: "Sala 1, układ szkoleniowy",
+        capacity: "32 miejsca",
       },
       {
-        label: "Szkoleniowy",
-        capacity: "Do 30 osób na salę · sale 3+4 do połączenia",
+        label: "Sala 1, układ w podkowę",
+        capacity: "15 miejsc",
+      },
+      {
+        label: "Sala 2, wspólny stół",
+        capacity: "18 miejsc",
+      },
+      {
+        label: "Sale 3 i 4 połączone",
+        capacity: "22 miejsca",
       },
     ],
     equipment: [
@@ -187,7 +218,6 @@ export const spaces: Space[] = [
       "Panele równoległe (breakout rooms)",
       "Zaplecze VIP / pokoje dla prelegentów",
     ],
-    // TODO: Ania — dokładna łączna powierzchnia sal konferencyjnych (m²)
     technicalSpecs: [
       "4 wydzielone sale konferencyjne obok Sali Głównej",
       "Pojemność: do 30 osób na salę",
@@ -197,28 +227,77 @@ export const spaces: Space[] = [
       "Dostęp do Wi-Fi",
       "Możliwość łączenia z wynajmem Sali Głównej i Foyer",
     ],
-    // TODO: Ania — zdjęcia pustych sal konferencyjnych
     gallery: [
       {
-        src: images.spaces.saleKonferencyjne.src,
-        alt: "Sala konferencyjna Hali Radość — układ warsztatowy",
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-1.webp",
+        alt: "Sala konferencyjna 1 — układ szkoleniowy ze stołami",
+        altEn: "Conference room 1 — training layout with tables",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-2.webp",
+        alt: "Sala konferencyjna z długim stołem i krzesłami",
+        altEn: "Conference room with a long table and chairs",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-3.webp",
+        alt: "Kameralna sala warsztatowa w Hali Radość",
+        altEn: "Intimate workshop room at Hala Radość",
+        objectClassName: "object-[center_30%]",
+      },
+      {
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-4.webp",
+        alt: "Sala konferencyjna z ekranem i miejscami dla uczestników",
+        altEn: "Conference room with a screen and participant seating",
+      },
+      {
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-5.webp",
+        alt: "Sala konferencyjna przygotowana na spotkanie zespołu",
+        altEn: "Conference room prepared for a team meeting",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-6.webp",
+        alt: "Połączone sale konferencyjne ze wspólnym stołem",
+        altEn: "Combined conference rooms with a shared table",
+        objectClassName: "object-[center_32%]",
       },
     ],
     floorPlans: [
-      // TODO: Gosia — rzut sal konferencyjnych
       {
-        id: "warsztatowy",
-        title: "Układ warsztatowy / U-kształt",
-        capacityLabel: "Do 30 osób na salę",
-        note: "Układ dopasujemy do wielkości grupy i formatu pracy.",
-        imageSrc: undefined,
+        id: "sala-1-rzedy",
+        title: "Sala 1, układ szkoleniowy",
+        capacityLabel: "32 miejsca",
+        imageSrc: "/images/rzuty/sala-1-rzedy.webp",
+        imageAlt: "Rzut Sali 1 — układ szkoleniowy",
+        imageAltEn: "Room 1 floor plan — training layout",
       },
       {
-        id: "szkoleniowy",
-        title: "Układ szkoleniowy",
-        capacityLabel: "Do 30 osób · sale 3+4 do połączenia",
-        note: "Ustawienie pod prezentacje, szkolenia i ścieżki tematyczne.",
-        imageSrc: undefined,
+        id: "sala-1-podkowa",
+        title: "Sala 1, układ w podkowę",
+        capacityLabel: "15 miejsc",
+        imageSrc: "/images/rzuty/sala-1-podkowa.webp",
+        imageAlt: "Rzut Sali 1 — układ w podkowę",
+        imageAltEn: "Room 1 floor plan — U-shape layout",
+      },
+      {
+        id: "sala-2-stol",
+        title: "Sala 2, wspólny stół",
+        capacityLabel: "18 miejsc",
+        imageSrc: "/images/rzuty/sala-2-stol.webp",
+        imageAlt: "Rzut Sali 2 — wspólny stół",
+        imageAltEn: "Room 2 floor plan — shared table",
+      },
+      {
+        id: "sale-3-4-stol",
+        title: "Sale 3 i 4 połączone",
+        capacityLabel: "22 miejsca",
+        // TODO: Gosia poprawi wymiar 5.2 na rysunku.
+        note: "TODO: Gosia poprawi wymiar 5.2 na rysunku.",
+        imageSrc: "/images/rzuty/sale-3-4-stol.webp",
+        imageAlt: "Rzut sal 3 i 4 połączonych",
+        imageAltEn: "Combined rooms 3 and 4 floor plan",
       },
     ],
     image: images.spaces.saleKonferencyjne,
@@ -263,7 +342,6 @@ export const spaces: Space[] = [
       "Networking w przerwach",
       "Wystawy i ekspozycje",
     ],
-    // TODO: Ania — dokładna powierzchnia Foyer (m²)
     technicalSpecs: [
       "Bezpośrednie wejście z zewnątrz z poziomu parteru",
       "Industrialna, doświetlona strefa wejściowa",
@@ -272,35 +350,78 @@ export const spaces: Space[] = [
       "Możliwość łączenia z Salą Główną i Kawiarnią",
       "Dostępność bez barier (parter)",
     ],
-    // TODO: Ania — zdjęcia pustego Foyer
     gallery: [
       {
-        src: images.spaces.foyer.src,
-        alt: "Foyer Hali Radość — strefa wejściowa",
+        src: "/images/przestrzenie/foyer/foyer-1.webp",
+        alt: "Foyer Hali Radość — przestronna strefa wejściowa",
+        altEn: "Hala Radość foyer — spacious entrance area",
       },
-    ],
-    floorPlans: [
-      // TODO: Gosia — rzut Foyer
       {
-        id: "expo",
-        title: "Układ stójka / Expo",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Rozstaw rejestracji i stoisk dopasujemy do scenariusza wydarzenia.",
-        imageSrc: undefined,
+        src: "/images/przestrzenie/foyer/foyer-2.webp",
+        alt: "Foyer z industrialnymi detalami i światłem dziennym",
+        altEn: "Foyer with industrial details and daylight",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/foyer/foyer-3.webp",
+        alt: "Strefa foyer przygotowana na rejestrację gości",
+        altEn: "Foyer area prepared for guest registration",
+      },
+      {
+        src: "/images/przestrzenie/foyer/foyer-4.webp",
+        alt: "Foyer Hali Radość — widok w głąb przestrzeni",
+        altEn: "Hala Radość foyer — view deeper into the space",
+      },
+      {
+        src: "/images/home/poznaj-nas.webp",
+        alt: "Goście w przestrzeni Hali Radość przy foyer",
+        altEn: "Guests in the Hala Radość space near the foyer",
+      },
+      {
+        src: "/images/przestrzenie/foyer/foyer-6.webp",
+        alt: "Foyer podczas wydarzenia — networking gości",
+        altEn: "Foyer during an event — guests networking",
+        objectClassName: "object-[center_30%]",
       },
     ],
+    sanitaryGallery: [
+      {
+        src: "/images/przestrzenie/foyer/zaplecze-sanitarne-1.webp",
+        alt: "Zaplecze sanitarne — jasna toaleta z umywalkami",
+        altEn: "Sanitary facilities — bright restroom with sinks",
+        objectClassName: "object-[center_30%]",
+      },
+      {
+        src: "/images/przestrzenie/foyer/zaplecze-sanitarne-2.webp",
+        alt: "Zaplecze sanitarne — przestronna łazienka",
+        altEn: "Sanitary facilities — spacious bathroom",
+      },
+      {
+        src: "/images/przestrzenie/foyer/zaplecze-sanitarne-3.webp",
+        alt: "Zaplecze sanitarne — czyste stanowiska umywalek",
+        altEn: "Sanitary facilities — clean sink stations",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/foyer/zaplecze-sanitarne-4.webp",
+        alt: "Zaplecze sanitarne — detal wykończenia łazienki",
+        altEn: "Sanitary facilities — bathroom finish detail",
+        objectClassName: "object-[center_32%]",
+      },
+    ],
+    floorPlans: [],
     image: images.spaces.foyer,
   },
   {
     id: "kawiarnia",
     name: "Kawiarnia",
     shortName: "Kawiarnia",
-    subtitle: "Przestrzeń kawiarniana i zaplecze sanitarne",
+    subtitle: "Przestrzeń kawiarniana",
     order: 4,
     description:
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
-      "Kawiarnia Hali Radość to przestrzeń kawiarniana z zapleczem sanitarnym — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
+      "Kawiarnia Hali Radość to przestrzeń kawiarniana — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
       "Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie realizujemy we współpracy z firmami zewnętrznymi albo poprzez wniesienie własnego cateringu przez organizatora.",
     ],
     uses: [
@@ -322,7 +443,6 @@ export const spaces: Space[] = [
     equipment: [
       "Zestaw baristyczny",
       "2 lodówki i zamrażarka",
-      "Zaplecze sanitarne",
       "Strefa siedząca",
     ],
     idealFor: [
@@ -331,9 +451,8 @@ export const spaces: Space[] = [
       "Strefa relaksu dla gości",
       "Współpraca z cateringiem zewnętrznym lub własnym",
     ],
-    // TODO: Ania — dokładna powierzchnia Kawiarni (m²)
     technicalSpecs: [
-      "Przestrzeń kawiarniana z zapleczem sanitarnym",
+      "Przestrzeń kawiarniana",
       "Zestaw baristyczny",
       "2 lodówki i zamrażarka",
       "Możliwość obsługi baristycznej",
@@ -342,23 +461,43 @@ export const spaces: Space[] = [
       "Strefa siedząca / relaksu",
       "Możliwość łączenia z wynajmem innych stref obiektu",
     ],
-    // TODO: Ania — zdjęcia pustej przestrzeni kawiarnianej
     gallery: [
       {
-        src: images.spaces.kawiarnia.src,
-        alt: "Przestrzeń kawiarniana Hali Radość",
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-1.webp",
+        alt: "Przestrzeń kawiarniana — bar i strefa dla gości",
+        altEn: "Café space — bar and guest area",
       },
-    ],
-    floorPlans: [
-      // TODO: Gosia — rzut przestrzeni kawiarnianej
       {
-        id: "kawowa",
-        title: "Układ przerwy kawowej",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Rozstaw strefy kawowej i siedzeń dopasujemy do liczby gości.",
-        imageSrc: undefined,
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-2.webp",
+        alt: "Detal baru kawowego w Hali Radość",
+        altEn: "Coffee bar detail at Hala Radość",
+        objectClassName: "object-[center_25%]",
+      },
+      {
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-3.webp",
+        alt: "Strefa siedząca w przestrzeni kawiarnianej",
+        altEn: "Seating area in the café space",
+      },
+      {
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-4.webp",
+        alt: "Blat i wyposażenie strefy kawowej",
+        altEn: "Counter and equipment in the coffee area",
+        objectClassName: "object-[center_30%]",
+      },
+      {
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-5.webp",
+        alt: "Przestrzeń kawiarniana gotowa na przerwę kawową",
+        altEn: "Café space ready for a coffee break",
+        objectClassName: "object-[center_28%]",
+      },
+      {
+        src: "/images/przestrzenie/kawiarnia/kawiarnia-6.webp",
+        alt: "Kawiarnia Hali Radość — industrialne wnętrze",
+        altEn: "Hala Radość café — industrial interior",
+        objectClassName: "object-[center_32%]",
       },
     ],
+    floorPlans: [],
     image: images.spaces.kawiarnia,
   },
 ];

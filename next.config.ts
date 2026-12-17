@@ -18,6 +18,13 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 
+const imageConfig = {
+  loader: "custom" as const,
+  loaderFile: "./src/lib/image-loader.ts",
+  deviceSizes: [960, 1600, 1920, 2560],
+  imageSizes: [480],
+};
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -28,17 +35,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  images: imageConfig,
   ...(isStaticExport
     ? {
         output: "export" as const,
         trailingSlash: true,
-        images: { unoptimized: true },
       }
     : {
-        images: {
-          formats: ["image/avif", "image/webp"] as ("image/avif" | "image/webp")[],
-          qualities: [75, 85],
-        },
         async redirects() {
           return [
             {

@@ -122,6 +122,7 @@ export function SpaceDetailView({ spaceId }: Props) {
       <SpaceDetailMedia
         spaceId={space.id}
         gallery={space.gallery}
+        sanitaryGallery={space.sanitaryGallery}
         floorPlans={space.floorPlans}
         spaceName={copy.name}
       />

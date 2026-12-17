@@ -26,6 +26,7 @@ export type CmsSpace = {
   order: number;
   image: { src: string; alt: LocalizedString };
   gallery: CmsGalleryImage[];
+  sanitaryGallery?: CmsGalleryImage[];
   name: LocalizedString;
   shortName: LocalizedString;
   subtitle: LocalizedString;

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   useEffect,
   useMemo,
@@ -12,13 +13,19 @@ import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { images } from "@/data/images";
 import { cn } from "@/lib/utils";
 
 const emptySubscribe = () => () => {};
 
 export function LocationFaq() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const { content } = useCmsContent();
+  const locationPhoto = images.location;
+  const locationAlt =
+    locale === "en"
+      ? (locationPhoto.altEn ?? locationPhoto.alt)
+      : locationPhoto.alt;
   const mapRef = useRef<HTMLDivElement>(null);
   const isClient = useSyncExternalStore(
     emptySubscribe,
@@ -119,25 +126,37 @@ export function LocationFaq() {
               </Button>
             </div>
 
-            <div
-              ref={mapRef}
-              className="mt-6 overflow-hidden rounded-[2px] border border-border-light bg-warm-white"
-            >
-              {showMap ? (
-                <iframe
-                  title={t.location.mapIframeTitle}
-                  src={content.contact.maps.embedUrl}
-                  className="aspect-[4/3] w-full border-0"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                  allowFullScreen
+            <div className="mt-6 grid gap-4">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-[2px] bg-iron">
+                <Image
+                  src={locationPhoto.src}
+                  alt={locationAlt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  unoptimized={locationPhoto.src.startsWith("data:")}
+                  className="object-cover"
                 />
-              ) : (
-                <div
-                  className="aspect-[4/3] w-full animate-pulse bg-border-light/40"
-                  aria-hidden
-                />
-              )}
+              </div>
+              <div
+                ref={mapRef}
+                className="overflow-hidden rounded-[2px] border border-border-light bg-warm-white"
+              >
+                {showMap ? (
+                  <iframe
+                    title={t.location.mapIframeTitle}
+                    src={content.contact.maps.embedUrl}
+                    className="aspect-[4/3] w-full border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div
+                    className="aspect-[4/3] w-full animate-pulse bg-border-light/40"
+                    aria-hidden
+                  />
+                )}
+              </div>
             </div>
           </div>
 

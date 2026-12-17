@@ -11,6 +11,7 @@ export type RealizationCategory =
 export type RealizationGalleryImage = {
   src: string;
   alt: string;
+  altEn?: string;
   caption?: string;
 };
 
@@ -24,7 +25,7 @@ export type Realization = {
   format: string;
   zones: string[];
   scale: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; altEn?: string };
   gallery: RealizationGalleryImage[];
   /** Prefill typu wydarzenia w konfiguratorze */
   inquiryEventType: InquiryEventType;
@@ -42,8 +43,39 @@ export const realizationCategories: Array<{
   { id: "spotkania", label: "Spotkania kameralne" },
 ];
 
+/** Placeholdery do czasu dedykowanych galerii wydarzeń od Ani. */
+const coverConcert = {
+  src: "/images/home/koncert-swiateczny.webp",
+  alt: "Publiczność podczas koncertu w Hali Radość",
+  altEn: "Audience during a concert at Hala Radość",
+} as const;
+
+const coverConference = {
+  src: images.hero.src,
+  alt: images.hero.alt,
+  altEn: images.hero.altEn,
+} as const;
+
+const coverWelcome = {
+  src: images.contactPhoto.src,
+  alt: images.contactPhoto.alt,
+  altEn: images.contactPhoto.altEn,
+} as const;
+
+const coverWorkshop = {
+  src: images.spaces.saleKonferencyjne.src,
+  alt: images.spaces.saleKonferencyjne.alt,
+  altEn: images.spaces.saleKonferencyjne.altEn,
+} as const;
+
+const coverCafe = {
+  src: images.spaces.kawiarnia.src,
+  alt: images.spaces.kawiarnia.alt,
+  altEn: images.spaces.kawiarnia.altEn,
+} as const;
+
 export const realizations: Realization[] = [
-  // TODO: Ania — okładka + galeria z ludźmi (koncert Michała Króla) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (koncert Michała Króla)
   {
     id: "koncert-michala-krola",
     title: "Koncert Michała Króla",
@@ -56,20 +88,22 @@ export const realizations: Realization[] = [
     format: "Koncert / widowisko",
     zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
     scale: "średnia–duża",
-    image: images.realizations.concert,
+    image: coverConcert,
     gallery: [
       {
-        src: images.realizations.concert.src,
+        src: coverConcert.src,
         alt: "Koncert Michała Króla — Sala Koncertowa Hali Radość",
+        altEn: "Michał Król concert — Concert Hall at Hala Radość",
       },
       {
-        src: images.hero.src,
+        src: coverConference.src,
         alt: "Publiczność podczas wydarzenia w Hali Radość",
+        altEn: "Audience during an event at Hala Radość",
       },
     ],
     inquiryEventType: "koncert",
   },
-  // TODO: Ania — okładka + galeria z ludźmi (UkraineRecovery) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (UkraineRecovery)
   {
     id: "ukraine-recovery",
     title: "Event Ukraina / UkraineRecovery",
@@ -82,20 +116,22 @@ export const realizations: Realization[] = [
     format: "Konferencja / kongres",
     zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
     scale: "duża / międzynarodowa",
-    image: images.realizations.ukraineRecovery,
+    image: coverWelcome,
     gallery: [
       {
-        src: images.realizations.ukraineRecovery.src,
-        alt: "UkraineRecovery — goście przed wejściem do Hali Radość",
+        src: coverWelcome.src,
+        alt: "UkraineRecovery — powitanie gości w Hali Radość",
+        altEn: "UkraineRecovery — welcoming guests at Hala Radość",
       },
       {
-        src: images.hero.src,
+        src: coverConference.src,
         alt: "Goście wydarzenia w industrialnej przestrzeni Hali Radość",
+        altEn: "Event guests in the industrial space of Hala Radość",
       },
     ],
     inquiryEventType: "konferencja",
   },
-  // TODO: Ania — okładka + galeria z ludźmi (konferencja psychologiczna) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (konferencja psychologiczna)
   {
     id: "konferencja-psychologiczna",
     title: "Konferencja Psychologiczna",
@@ -108,24 +144,27 @@ export const realizations: Realization[] = [
     format: "Konferencja / warsztaty",
     zones: ["Sala Koncertowa", "Sale Konferencyjne", "Foyer", "Kawiarnia"],
     scale: "średnia–duża",
-    image: images.spaces.salaGlowna,
+    image: coverConference,
     gallery: [
       {
-        src: images.spaces.salaGlowna.src,
+        src: coverConference.src,
         alt: "Sala Koncertowa podczas konferencji psychologicznej",
+        altEn: "Concert Hall during the psychology conference",
       },
       {
-        src: images.spaces.saleKonferencyjne.src,
+        src: coverWorkshop.src,
         alt: "Sala warsztatowa — sesja równoległa",
+        altEn: "Workshop room — parallel session",
       },
       {
-        src: images.spaces.kawiarnia.src,
+        src: coverCafe.src,
         alt: "Przestrzeń kawiarniana w przerwie konferencji",
+        altEn: "Café space during a conference break",
       },
     ],
     inquiryEventType: "konferencja",
   },
-  // TODO: Ania — okładka + galeria z ludźmi (koncert Tomasza Żółtko) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (koncert Tomasza Żółtko)
   {
     id: "koncert-tomasza-zoltko",
     title: "Koncert Tomasza Żółtko",
@@ -138,20 +177,26 @@ export const realizations: Realization[] = [
     format: "Koncert / widowisko",
     zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
     scale: "średnia–duża",
-    image: images.tech,
+    image: {
+      src: images.spaces.salaGlowna.src,
+      alt: "Scena Hali Radość podczas koncertu Tomasza Żółtko",
+      altEn: "Hala Radość stage during Tomasz Żółtko's concert",
+    },
     gallery: [
       {
-        src: images.tech.src,
+        src: images.spaces.salaGlowna.src,
         alt: "Scena Hali Radość podczas koncertu Tomasza Żółtko",
+        altEn: "Hala Radość stage during Tomasz Żółtko's concert",
       },
       {
-        src: images.hero.src,
+        src: coverConcert.src,
         alt: "Goście podczas wydarzenia muzycznego",
+        altEn: "Guests during a music event",
       },
     ],
     inquiryEventType: "koncert",
   },
-  // TODO: Ania — okładka + galeria z ludźmi (festyn Dzień Dziecka) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (festyn Dzień Dziecka)
   {
     id: "festyn-dzien-dziecka",
     title: "Festyn na Dzień Dziecka",
@@ -164,20 +209,22 @@ export const realizations: Realization[] = [
     format: "Wydarzenie miejskie / rodzinne",
     zones: ["Sala Koncertowa", "Foyer", "Sale Konferencyjne"],
     scale: "otwarte / miejskie",
-    image: images.realizations.openDay,
+    image: coverWelcome,
     gallery: [
       {
-        src: images.realizations.openDay.src,
+        src: coverWelcome.src,
         alt: "Festyn na Dzień Dziecka w Hali Radość",
+        altEn: "Children's Day festival at Hala Radość",
       },
       {
         src: images.spaces.foyer.src,
         alt: "Wejście i Foyer wypełnione gośćmi festynu",
+        altEn: "Entrance and foyer filled with festival guests",
       },
     ],
     inquiryEventType: "wystawa",
   },
-  // TODO: Ania — okładka + galeria z ludźmi (babyshower) + doprecyzowanie opisu/stref
+  // TODO: Ania — dedykowana galeria z ludźmi (babyshower)
   {
     id: "kameralne-przyjecie-babyshower",
     title: "Kameralne przyjęcie / Babyshower",
@@ -190,15 +237,21 @@ export const realizations: Realization[] = [
     format: "Spotkanie kameralne",
     zones: ["Sale Konferencyjne", "Kawiarnia"],
     scale: "kameralna",
-    image: images.realizations.workshop,
+    image: {
+      src: "/images/home/nakryty-stol.webp",
+      alt: "Kameralne przyjęcie — elegancko nakryty stół w Hali Radość",
+      altEn: "Intimate gathering — elegantly set table at Hala Radość",
+    },
     gallery: [
       {
-        src: images.realizations.workshop.src,
-        alt: "Kameralne przyjęcie w sali warsztatowej Hali Radość",
+        src: "/images/home/nakryty-stol.webp",
+        alt: "Kameralne przyjęcie w Hali Radość",
+        altEn: "Intimate gathering at Hala Radość",
       },
       {
-        src: images.spaces.kawiarnia.src,
+        src: coverCafe.src,
         alt: "Przestrzeń kawiarniana podczas spotkania",
+        altEn: "Café space during a gathering",
       },
     ],
     inquiryEventType: "szkolenie",

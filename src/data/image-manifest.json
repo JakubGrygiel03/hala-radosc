@@ -1,0 +1,558 @@
+{
+ "/images/home/poznaj-nas.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/home/blok-sala-koncertowa.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1920
+ },
+ "/images/home/wejscie-do-hali.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/home/koncert-swiateczny.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/home/zespol-kawiarni.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/home/nakryty-stol.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2560
+ },
+ "/images/hero/powitanie-w-hali.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/hero/konferencja-widownia.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/lokalizacja/hala-z-drona-pinezka.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/hala-przed-remontem.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-01.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-02.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-03.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-04.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-05.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-06.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-07.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-08.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-09.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-10.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-11.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-12.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/archiwum/remont-13.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 1080
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1920
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-2.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1920
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-3.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1920
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-4.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-5.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/sala-glowna/sala-koncertowa-6.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-1.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2560
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-2.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2560
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-3.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2560
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-4.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1706
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-5.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2560
+ },
+ "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-6.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/przestrzenie/foyer/foyer-1.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/foyer/foyer-2.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/przestrzenie/foyer/foyer-3.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/foyer/foyer-4.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/foyer/foyer-6.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/przestrzenie/foyer/zaplecze-sanitarne-1.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/przestrzenie/foyer/zaplecze-sanitarne-2.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/foyer/zaplecze-sanitarne-3.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/przestrzenie/foyer/zaplecze-sanitarne-4.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-1.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-2.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2880
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-3.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   2560
+  ],
+  "width": 2560,
+  "height": 1707
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-4.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-5.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/przestrzenie/kawiarnia/kawiarnia-6.webp": {
+  "widths": [
+   480,
+   960,
+   1600,
+   1920
+  ],
+  "width": 1920,
+  "height": 2400
+ },
+ "/images/rzuty/sala-glowna-teatralny.webp": {
+  "widths": [
+   960,
+   2052
+  ],
+  "width": 2052,
+  "height": 2104
+ },
+ "/images/rzuty/sala-glowna-bankietowy.webp": {
+  "widths": [
+   960,
+   2052
+  ],
+  "width": 2052,
+  "height": 2104
+ },
+ "/images/rzuty/sala-glowna-mieszany.webp": {
+  "widths": [
+   960,
+   2059
+  ],
+  "width": 2059,
+  "height": 2111
+ },
+ "/images/rzuty/sala-1-rzedy.webp": {
+  "widths": [
+   960,
+   2018
+  ],
+  "width": 2018,
+  "height": 1887
+ },
+ "/images/rzuty/sala-1-podkowa.webp": {
+  "widths": [
+   960,
+   2018
+  ],
+  "width": 2018,
+  "height": 1887
+ },
+ "/images/rzuty/sala-2-stol.webp": {
+  "widths": [
+   960,
+   2047
+  ],
+  "width": 2047,
+  "height": 1864
+ },
+ "/images/rzuty/sale-3-4-stol.webp": {
+  "widths": [
+   960,
+   2823
+  ],
+  "width": 2823,
+  "height": 1690
+ }
+}

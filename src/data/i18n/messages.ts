@@ -8,7 +8,7 @@ export type SpaceFloorPlanMessage = {
   title: string;
   capacityLabel: string;
   note?: string;
-  layoutFallbackNote: string;
+  layoutFallbackNote?: string;
 };
 
 export type SpaceContentEntry = {
@@ -88,6 +88,10 @@ export type Messages = {
       cta: string;
       imageAlt: string;
     };
+    gallery: {
+      title: string;
+      description: string;
+    };
     spacesGrid: {
       title: string;
       description: string;
@@ -131,6 +135,7 @@ export type Messages = {
     breadcrumbSpaces: string;
     spaceSwitcherAria: string;
     photoGallery: string;
+    sanitaryGallery: string;
     floorPlans: string;
     floorPlansLead: string;
     layoutLabel: string;
@@ -318,26 +323,17 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       {
         id: "teatralny",
         title: "Układ teatralny / konferencyjny",
-        capacityLabel: "Do 250 osób",
-        note: "Ustawienie widowni i sceny dopasujemy do programu wydarzenia.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
-      },
-      {
-        id: "koncertowy",
-        title: "Układ koncertowy",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Otwarta płyta sali ze sceną — aranżacja pod charakter występu.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+        capacityLabel: "250 miejsc",
       },
       {
         id: "bankietowy",
-        title: "Układ bankietowy / warsztatowy",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Stoły, strefy pracy i komunikacja — układ pod Twój scenariusz.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+        title: "Układ bankietowy",
+        capacityLabel: "13 stołów po 8 osób, 104 miejsca",
+      },
+      {
+        id: "mieszany",
+        title: "Układ mieszany: stoły i widownia",
+        capacityLabel: "146 miejsc (7 stołów po 8 + 90 krzeseł)",
       },
     ],
   },
@@ -368,20 +364,25 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     floorPlans: [
       {
-        id: "warsztatowy",
-        title: "Układ warsztatowy / U-kształt",
-        capacityLabel: "Do 30 osób na salę",
-        note: "Układ dopasujemy do wielkości grupy i formatu pracy.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+        id: "sala-1-rzedy",
+        title: "Sala 1, układ szkoleniowy",
+        capacityLabel: "32 miejsca",
       },
       {
-        id: "szkoleniowy",
-        title: "Układ szkoleniowy",
-        capacityLabel: "Do 30 osób · sale 3+4 do połączenia",
-        note: "Ustawienie pod prezentacje, szkolenia i ścieżki tematyczne.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+        id: "sala-1-podkowa",
+        title: "Sala 1, układ w podkowę",
+        capacityLabel: "15 miejsc",
+      },
+      {
+        id: "sala-2-stol",
+        title: "Sala 2, wspólny stół",
+        capacityLabel: "18 miejsc",
+      },
+      {
+        id: "sale-3-4-stol",
+        title: "Sale 3 i 4 połączone",
+        capacityLabel: "22 miejsca",
+        note: "TODO: Gosia poprawi wymiar 5.2 na rysunku.",
       },
     ],
   },
@@ -409,21 +410,12 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Możliwość łączenia z Salą Główną i Kawiarnią",
       "Dostępność bez barier (parter)",
     ],
-    floorPlans: [
-      {
-        id: "expo",
-        title: "Układ stójka / Expo",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Rozstaw rejestracji i stoisk dopasujemy do scenariusza wydarzenia.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
-      },
-    ],
+    floorPlans: [],
   },
   kawiarnia: {
     name: "Kawiarnia",
     shortName: "Kawiarnia",
-    subtitle: "Przestrzeń kawiarniana i zaplecze sanitarne",
+    subtitle: "Przestrzeń kawiarniana",
     description:
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
@@ -446,16 +438,7 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Strefa siedząca / relaksu",
       "Możliwość łączenia z wynajmem innych stref obiektu",
     ],
-    floorPlans: [
-      {
-        id: "kawowa",
-        title: "Układ przerwy kawowej",
-        capacityLabel: "Konfiguracja indywidualna",
-        note: "Rozstaw strefy kawowej i siedzeń dopasujemy do liczby gości.",
-        layoutFallbackNote:
-          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
-      },
-    ],
+    floorPlans: [],
   },
 };
 
@@ -499,27 +482,18 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     floorPlans: [
       {
         id: "teatralny",
-        title: "Theater / Conference Layout",
-        capacityLabel: "Up to 250 guests",
-        note: "We will align seating and stage setup with your programme.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
-      },
-      {
-        id: "koncertowy",
-        title: "Concert Layout",
-        capacityLabel: "Custom configuration",
-        note: "Open floor with stage — layout matched to the performance.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
+        title: "Theatre / conference layout",
+        capacityLabel: "250 seats",
       },
       {
         id: "bankietowy",
-        title: "Banquet / Workshop Layout",
-        capacityLabel: "Custom configuration",
-        note: "Tables, work zones, and circulation — layout for your scenario.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
+        title: "Banquet layout",
+        capacityLabel: "13 tables of 8, 104 seats",
+      },
+      {
+        id: "mieszany",
+        title: "Mixed layout: tables and seating",
+        capacityLabel: "146 seats (7 tables of 8 + 90 chairs)",
       },
     ],
   },
@@ -550,20 +524,25 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     floorPlans: [
       {
-        id: "warsztatowy",
-        title: "Workshop / U-shape layout",
-        capacityLabel: "Up to 30 guests per room",
-        note: "Layout matched to group size and working format.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
+        id: "sala-1-rzedy",
+        title: "Room 1, training layout",
+        capacityLabel: "32 seats",
       },
       {
-        id: "szkoleniowy",
-        title: "Training layout",
-        capacityLabel: "Up to 30 guests · rooms 3+4 combinable",
-        note: "Setup for presentations, training, and parallel tracks.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
+        id: "sala-1-podkowa",
+        title: "Room 1, U-shape layout",
+        capacityLabel: "15 seats",
+      },
+      {
+        id: "sala-2-stol",
+        title: "Room 2, shared table",
+        capacityLabel: "18 seats",
+      },
+      {
+        id: "sale-3-4-stol",
+        title: "Rooms 3 and 4 combined",
+        capacityLabel: "22 seats",
+        note: "TODO: Gosia will correct the 5.2 dimension on the drawing.",
       },
     ],
   },
@@ -591,25 +570,16 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Can be combined with Main Hall and Café hire",
       "Step-free access (ground floor)",
     ],
-    floorPlans: [
-      {
-        id: "expo",
-        title: "Stand / Expo layout",
-        capacityLabel: "Custom configuration",
-        note: "Registration and stand placement tailored to your event plan.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
-      },
-    ],
+    floorPlans: [],
   },
   kawiarnia: {
     name: "Café",
     shortName: "Café",
-    subtitle: "Café space & sanitary back-of-house",
+    subtitle: "Café space",
     description:
-      "A café space with sanitary back-of-house facilities, optional barista service, coffee breaks, and external or client-provided catering.",
+      "A café space with optional barista service, coffee breaks, and external or client-provided catering.",
     overview: [
-      "The café at Hala Radość is a café space with sanitary back-of-house — a warm, welcoming zone alongside events in the venue.",
+      "The café at Hala Radość is a café space — a warm, welcoming zone alongside events in the venue.",
       "On site: a barista setup plus 2 refrigerators and a freezer. Optional barista service and coffee breaks are available. Event catering is arranged with external partners or through catering brought in by the organiser.",
     ],
     idealFor: [
@@ -619,7 +589,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "External or client-provided catering",
     ],
     technicalSpecs: [
-      "Café space with sanitary back-of-house facilities",
+      "Café space",
       "Barista setup",
       "2 refrigerators and a freezer",
       "Optional barista service",
@@ -628,16 +598,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Seating / relaxation zone",
       "Can be combined with hire of other zones",
     ],
-    floorPlans: [
-      {
-        id: "kawowa",
-        title: "Coffee break layout",
-        capacityLabel: "Custom configuration",
-        note: "Coffee and seating zones matched to guest numbers.",
-        layoutFallbackNote:
-          "We will tailor the room setup to the character of your event.",
-      },
-    ],
+    floorPlans: [],
   },
 };
 
@@ -694,7 +655,12 @@ const plMessages: Messages = {
       p2: "W odrestaurowanej hali stoczniowej tworzymy miejsce pełne życia, pasji i radości – odwiedź nas i wynajmij przestrzeń na swoje wydarzenie!",
       cta: "Dowiedz się więcej",
       imageAlt:
-        "Hala Radość — ceglany budynek na terenie Stoczni Cesarskiej w Gdańsku",
+        "Goście i atmosfera Hali Radość — poznaj naszą przestrzeń",
+    },
+    gallery: {
+      title: "Hala Radość w kadrach",
+      description:
+        "Sala, foyer, kawiarnia i wydarzenia — zobacz, jak żyje nasza przestrzeń.",
     },
     spacesGrid: {
       title: "Przestrzenie Hali Radość",
@@ -718,7 +684,7 @@ const plMessages: Messages = {
     chapterBody:
       "W samym sercu Stoczni Cesarskiej w Gdańsku, w przestrzeni naznaczonej wieloletnią historią przemysłu stoczniowego, powstała Hala Radość – miejsce, które łączy przeszłość z teraźniejszością, industrialną architekturę z nowoczesnością, a przede wszystkim ludzi z ich pomysłami.",
     chapterImageAlt:
-      "Stocznia Cesarska w Gdańsku — kontekst historyczny Hali Radość",
+      "Hala Radość przed remontem — historyczne wnętrze wręgowni",
     historyTitle: "Miejsce z historią",
     historyParagraphs: [
       "Hala Radość mieści się w zabytkowym budynku dawnej Stoczni Gdańskiej, oznaczonym numerem 40A. Przestrzeń, znana niegdyś jako Wręgownia, a później jako Hala Wydziału Produkcji Oprzyrządowania i Narzędziownia, przez lata stanowiła część infrastruktury przemysłowej stoczni.",
@@ -758,6 +724,7 @@ const plMessages: Messages = {
     breadcrumbSpaces: "Przestrzenie",
     spaceSwitcherAria: "Szybkie przełączanie stref",
     photoGallery: "Zdjęcia przestrzeni",
+    sanitaryGallery: "Zaplecze sanitarne",
     floorPlans: "Rzuty i układy sali",
     floorPlansLead:
       "Wybrane scenariusze aranżacji — ustawienie sali dopasujemy do charakteru Twojego wydarzenia.",
@@ -1124,7 +1091,12 @@ const enMessages: Messages = {
       p2: "Inside a restored shipyard hall, we create a place full of life, passion, and joy – visit us and book the space for your next event!",
       cta: "Learn more",
       imageAlt:
-        "Hala Radość — brick building at the Imperial Shipyard in Gdańsk",
+        "Guests and atmosphere at Hala Radość — meet our venue",
+    },
+    gallery: {
+      title: "Hala Radość in frames",
+      description:
+        "Hall, foyer, café, and events — see how our space comes alive.",
     },
     spacesGrid: {
       title: "Spaces at Hala Radość",
@@ -1148,7 +1120,7 @@ const enMessages: Messages = {
     chapterBody:
       "In the very heart of Gdańsk's Imperial Shipyard, in a place shaped by decades of shipbuilding industry, Hala Radość was born — connecting past and present, industrial architecture with modernity, and above all people with their ideas.",
     chapterImageAlt:
-      "Imperial Shipyard in Gdańsk — historical context of Hala Radość",
+      "Hala Radość before renovation — historic frame-shop interior",
     historyTitle: "A place with history",
     historyParagraphs: [
       "Hala Radość occupies a historic building of the former Gdańsk Shipyard, designated Building 40A. Once known as the Framing Hall (Wręgownia), later the Tooling Production and Toolroom hall, for many years it formed part of the shipyard's industrial infrastructure.",
@@ -1188,6 +1160,7 @@ const enMessages: Messages = {
     breadcrumbSpaces: "Spaces",
     spaceSwitcherAria: "Quick zone switcher",
     photoGallery: "Space photos",
+    sanitaryGallery: "Sanitary facilities",
     floorPlans: "Floor plans & layouts",
     floorPlansLead:
       "Selected layout scenarios — we will tailor the room setup to your event.",

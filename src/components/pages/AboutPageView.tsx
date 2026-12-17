@@ -115,19 +115,17 @@ export function AboutPageView() {
             </h2>
             <p className="max-w-sm text-sm text-muted-dark">{copy.archiveLead}</p>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-2.5 md:grid-cols-4 md:gap-3">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-3">
             {content.archivePhotos.map((photo, index) => (
               <div
                 key={`${photo.src}-${index}`}
-                className={`relative overflow-hidden rounded-[2px] bg-iron ${
-                  index === 0 ? "aspect-[4/5] md:aspect-[3/4]" : "aspect-[4/3]"
-                }`}
+                className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron"
               >
                 <Image
                   src={photo.src}
                   alt={localize(photo.alt, locale)}
                   fill
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
                   unoptimized={photo.src.startsWith("data:")}
                   className="object-cover transition-transform duration-700 hover:scale-[1.04]"
                 />
