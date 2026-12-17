@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/utils";
+import { cn, polishOrphans } from "@/lib/utils";
 
 type Props = {
   title: string;
@@ -18,6 +18,11 @@ export function SectionHeading({
   className,
   id,
 }: Props) {
+  const descriptionNode =
+    typeof description === "string"
+      ? polishOrphans(description)
+      : description;
+
   return (
     <div
       className={cn(
@@ -33,16 +38,16 @@ export function SectionHeading({
           tone === "dark" ? "text-paper" : "text-ink",
         )}
       >
-        {title}
+        {polishOrphans(title)}
       </h2>
-      {description ? (
+      {descriptionNode ? (
         <p
           className={cn(
-            "mt-5 text-base leading-relaxed md:text-lg",
+            "mt-5 text-pretty text-base leading-relaxed md:text-lg",
             tone === "dark" ? "text-muted-dark" : "text-muted",
           )}
         >
-          {description}
+          {descriptionNode}
         </p>
       ) : null}
     </div>

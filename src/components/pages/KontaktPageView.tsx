@@ -115,7 +115,8 @@ export function KontaktPageView() {
         className="bg-warm-white py-12 md:py-16"
         aria-labelledby="kontakt-faq-title"
       >
-        <div className="container-site max-w-3xl">
+        <div className="container-site">
+          <div className="max-w-3xl">
           <h2
             id="kontakt-faq-title"
             className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold text-ink"
@@ -162,6 +163,7 @@ export function KontaktPageView() {
                 </div>
               );
             })}
+          </div>
           </div>
         </div>
       </section>

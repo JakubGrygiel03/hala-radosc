@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { cn } from "@/lib/utils";
+import { cn, polishOrphans } from "@/lib/utils";
 
 type Props = {
   title: string;
@@ -52,11 +52,11 @@ export function CinematicHero({
         )}
       >
         <div className="hero-copy max-w-2xl">
-          <h1 className="font-display text-[clamp(1.85rem,4.6vw,3.35rem)] font-semibold leading-[1.08] tracking-tight text-white [text-shadow:0_1px_18px_rgba(0,0,0,0.55)]">
-            {title}
+          <h1 className="font-display text-balance text-[clamp(1.85rem,4.6vw,3.35rem)] font-semibold leading-[1.08] tracking-tight text-white [text-shadow:0_1px_18px_rgba(0,0,0,0.55)]">
+            {polishOrphans(title)}
           </h1>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-white/90 md:text-lg [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
-            {subtitle}
+          <p className="mt-4 max-w-lg text-pretty text-base leading-relaxed text-white/90 md:text-lg [text-shadow:0_1px_12px_rgba(0,0,0,0.45)]">
+            {polishOrphans(subtitle)}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             {actions}
