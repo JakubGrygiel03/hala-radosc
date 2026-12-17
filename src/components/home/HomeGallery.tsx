@@ -7,7 +7,7 @@ import { images } from "@/data/images";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/utils";
 
-/** Lekki przewijany pas — bez autoplay / auto-animacji. */
+/** Siatka 8 zdjęć — 2 kolumny na mobile/tablet, 4×2 od 1024 px. */
 export function HomeGallery() {
   const { locale } = useLanguage();
   const [open, setOpen] = useState(false);
@@ -21,29 +21,28 @@ export function HomeGallery() {
 
   return (
     <>
-      <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] md:-mx-0 md:px-0">
-        <div className="flex w-max gap-3 md:gap-4">
-          {items.map((image, i) => (
-            <button
-              key={image.src}
-              type="button"
-              onClick={() => {
-                setIndex(i);
-                setOpen(true);
-              }}
-              className="relative h-44 w-36 shrink-0 overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4 sm:h-52 sm:w-44 md:h-56 md:w-52"
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="208px"
-                unoptimized={image.src.startsWith("data:")}
-                className={cn("object-cover", image.objectClassName)}
-              />
-            </button>
-          ))}
-        </div>
+      <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+        {items.map((image, i) => (
+          <button
+            key={image.src}
+            type="button"
+            onClick={() => {
+              setIndex(i);
+              setOpen(true);
+            }}
+            aria-label={image.alt}
+            className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(max-width: 1023px) 50vw, 25vw"
+              unoptimized={image.src.startsWith("data:")}
+              className={cn("object-cover", image.objectClassName)}
+            />
+          </button>
+        ))}
       </div>
 
       <ImageLightbox
