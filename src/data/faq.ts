@@ -4,42 +4,67 @@ export type FaqItem = {
   answer: string;
 };
 
+/** 10 pytań z briefu Ani (PODSTRONA: Kontakt i FAQ). */
 export const faqItems: FaqItem[] = [
   {
-    id: "wynajem-stref",
+    id: "rodzaje-wydarzen",
+    question: "Jakiego rodzaju wydarzenia można organizować w Hali Radość?",
+    answer:
+      "Hala Radość to wielofunkcyjna przestrzeń eventowa w sercu Stoczni Cesarskiej w Gdańsku. Organizujemy i udostępniamy nasze wnętrza na konferencje, koncerty, szkolenia, warsztaty, spotkania biznesowe, gale, wydarzenia integracyjne oraz inicjatywy kulturalne i społeczne. Jesteśmy również otwarci na niestandardowe pomysły.",
+  },
+  {
+    id: "dni-wynajmu",
+    question: "W jakie dni można wynająć Halę Radość?",
+    answer:
+      "Nasze przestrzenie są dostępne do wynajęcia od poniedziałku do soboty oraz w niedziele w godzinach popołudniowych. Dostępność konkretnego terminu ustalamy indywidualnie.",
+  },
+  {
+    id: "koszt-wynajmu",
+    question: "Ile kosztuje wynajem przestrzeni?",
+    answer:
+      "Każde wydarzenie jest inne, dlatego oferty wynajmu przygotowujemy indywidualnie. Cena zależy od wybranych przestrzeni, czasu trwania wydarzenia, liczby uczestników oraz dodatkowych potrzeb technicznych i organizacyjnych. Wypełnij formularz kontaktowy, a przygotujemy ofertę dopasowaną do Twoich planów.",
+  },
+  {
+    id: "wybrane-przestrzenie",
+    question: "Czy można wynająć tylko wybrane przestrzenie?",
+    answer:
+      "Tak! W zależności od charakteru i skali wydarzenia możesz wynająć pojedynczą salę, połączyć kilka przestrzeni lub skorzystać z całego obiektu. Chętnie pomożemy Ci wybrać rozwiązanie najlepiej odpowiadające Twoim potrzebom.",
+  },
+  {
+    id: "wyposazenie-techniczne",
+    question: "Czy Hala posiada własne wyposażenie techniczne?",
+    answer:
+      "Tak. Hala Radość dysponuje nowoczesnym zapleczem technicznym, które umożliwia realizację różnorodnych wydarzeń biznesowych, muzycznych i kulturalnych. Szczegółowe informacje dotyczące wyposażenia poszczególnych sal znajdziesz w zakładce „Przestrzenie”.",
+  },
+  {
+    id: "obsluga-techniczna",
+    question: "Czy zapewniacie obsługę techniczną wydarzenia?",
+    answer:
+      "Tak. Zakres obsługi technicznej ustalamy indywidualnie, w zależności od charakteru wydarzenia oraz potrzeb organizatora. Możemy zapewnić wsparcie w zakresie realizacji dźwięku, oświetlenia i multimediów. Podczas każdego wydarzenia na miejscu obecny jest również opiekun obiektu, który czuwa nad jego prawidłowym funkcjonowaniem i służy bieżącym wsparciem organizacyjnym.",
+  },
+  {
+    id: "aranzacja",
     question:
-      "Czy muszę wynająć całą Halę, czy mogę wybrać pojedynczą strefę?",
+      "Czy można dostosować aranżację przestrzeni do charakteru wydarzenia?",
     answer:
-      "Nie trzeba brać całego obiektu. Możesz wynająć pojedynczą strefę albo dowolną kombinację: Salę Koncertową, Sale Konferencyjne, Foyer i Kawiarnię — dopasujemy układ do Twojego wydarzenia.",
+      "Oczywiście! Nasze wnętrza dają różnorodne możliwości aranżacyjne. Ustawienie widowni, stołów oraz pozostałych elementów wyposażenia możemy dostosować do formatu wydarzenia, liczby uczestników i indywidualnych potrzeb organizatora.",
   },
   {
-    id: "dostepnosc-profil",
-    question: "W jakie dni i na jakie wydarzenia jest dostępna Hala?",
+    id: "catering-kawiarnia",
+    question: "Czy istnieje możliwość organizacji cateringu i przerw kawowych?",
     answer:
-      "Hala jest dostępna od poniedziałku do soboty oraz w wybrane niedzielne popołudnia (od ok. 15:00–16:00). Przyjmujemy koncerty, konferencje, szkolenia, targi, spotkania i kulturalne integracje firmowe. Nie organizujemy głośnych imprez alkoholowych ani tanecznych do późnej nocy — m.in. ze względu na wykładzinę w Sali Głównej i niedzielny rytm obiektu.",
-  },
-  {
-    id: "technika",
-    question: "Jak wygląda obsługa techniczna i zaplecze obiektu?",
-    answer:
-      "Możesz skorzystać z realizatora Hali (opcja dodatkowo płatna) albo przyjechać z własną ekipą — zawsze w obecności opiekuna technicznego Hali. Na miejscu są Wi-Fi i łącze kablowe, klimatyzacja, ogrzewanie oraz garderoba / green room dla artystów i prelegentów.",
-  },
-  {
-    id: "kawa-catering",
-    question: "Jak wygląda kwestia kawiarni i cateringu?",
-    answer:
-      "Kawiarnia to przestrzeń kawiarniana z zapleczem sanitarnym. Możliwa jest obsługa baristyczna, organizacja przerw kawowych oraz współpraca z cateringiem zewnętrznym albo wniesienie własnego cateringu przez organizatora — szczegóły ustalamy indywidualnie.",
+      "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Współpracujemy również z zewnętrznymi firmami cateringowymi, a zakres obsługi gastronomicznej ustalamy w zależności od potrzeb wydarzenia.",
   },
   {
     id: "wizja-lokalna",
-    question: "Czy można obejrzeć Halę przed rezerwacją (wizja lokalna)?",
+    question: "Czy można obejrzeć przestrzenie przed dokonaniem rezerwacji?",
     answer:
-      "Tak — wizja lokalna przed rezerwacją jest bezpłatna. Pokażemy obiekt, omówimy możliwości aranżacji i wspólnie dopasujemy układ stref do Twojego wydarzenia. Wystarczy zaznaczyć to w konfiguratorze albo napisać / zadzwonić.",
+      "Jak najbardziej! Chętnie zaprosimy Cię na indywidualną prezentację Hali Radość, podczas której pokażemy dostępne przestrzenie, przedstawimy ich możliwości i przy dobrej kawie porozmawiamy o Twoich planach.",
   },
   {
-    id: "wycena-terminy",
-    question: "Dlaczego nie ma publicznego cennika ani kalendarza?",
+    id: "rezerwacja-terminu",
+    question: "Jak zarezerwować termin wydarzenia?",
     answer:
-      "Każde wydarzenie wyceniamy indywidualnie — zależnie od wybranej strefy, czasu, techniki i zaplecza. Terminy też uzgadniamy elastycznie, dlatego nie publikujemy sztywnego cennika ani otwartego kalendarza. Najszybciej sprawdzisz dostępność przez konfigurator zapytania.",
+      "Skontaktuj się z nami telefonicznie, mailowo lub za pośrednictwem formularza dostępnego na stronie. Sprawdzimy dostępność wybranego terminu, omówimy szczegóły wydarzenia i przygotujemy indywidualną ofertę. Po zaakceptowaniu warunków współpracy przejdziemy do finalizacji rezerwacji.",
   },
 ];

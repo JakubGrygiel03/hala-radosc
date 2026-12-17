@@ -178,7 +178,7 @@ export function AboutPageView() {
             <Button href="/przestrzenie" variant="primary">
               {copy.ctaSpaces}
             </Button>
-            <Button href="/#konfigurator" variant="secondary">
+            <Button href="/wynajem" variant="secondary">
               {copy.ctaInquiry}
             </Button>
           </div>

@@ -254,12 +254,26 @@ export type Messages = {
   kontakt: {
     title: string;
     subtitle: string;
+    sectionTitle: string;
+    faqTitle: string;
+    toWynajem: string;
+    toDirections: string;
+    email: string;
+    phone: string;
+    address: string;
+  };
+  wynajem: {
+    title: string;
+    subtitle: string;
     fillInquiry: string;
     callUs: string;
     email: string;
     phone: string;
     address: string;
     districtMeta: string;
+    bottomLead: string;
+    toKontaktFaq: string;
+    toDirections: string;
   };
   privacy: {
     title: string;
@@ -620,8 +634,8 @@ const plMessages: Messages = {
     events: "Nasze realizacje",
     venueHire: "Wynajem",
     location: "Lokalizacja",
-    contact: "Kontakt",
-    checkAvailability: "Zapytaj o termin",
+    contact: "Kontakt i FAQ",
+    checkAvailability: "Zapytaj o event",
     openMenu: "Otwórz menu",
     closeMenu: "Zamknij menu",
     mainNav: "Główna nawigacja",
@@ -965,48 +979,83 @@ const plMessages: Messages = {
     faqTitle: "Najczęstsze pytania",
   },
   faq: {
-    "wynajem-stref": {
+    "rodzaje-wydarzen": {
+      question: "Jakiego rodzaju wydarzenia można organizować w Hali Radość?",
+      answer:
+        "Hala Radość to wielofunkcyjna przestrzeń eventowa w sercu Stoczni Cesarskiej w Gdańsku. Organizujemy i udostępniamy nasze wnętrza na konferencje, koncerty, szkolenia, warsztaty, spotkania biznesowe, gale, wydarzenia integracyjne oraz inicjatywy kulturalne i społeczne. Jesteśmy również otwarci na niestandardowe pomysły.",
+    },
+    "dni-wynajmu": {
+      question: "W jakie dni można wynająć Halę Radość?",
+      answer:
+        "Nasze przestrzenie są dostępne do wynajęcia od poniedziałku do soboty oraz w niedziele w godzinach popołudniowych. Dostępność konkretnego terminu ustalamy indywidualnie.",
+    },
+    "koszt-wynajmu": {
+      question: "Ile kosztuje wynajem przestrzeni?",
+      answer:
+        "Każde wydarzenie jest inne, dlatego oferty wynajmu przygotowujemy indywidualnie. Cena zależy od wybranych przestrzeni, czasu trwania wydarzenia, liczby uczestników oraz dodatkowych potrzeb technicznych i organizacyjnych. Wypełnij formularz kontaktowy, a przygotujemy ofertę dopasowaną do Twoich planów.",
+    },
+    "wybrane-przestrzenie": {
+      question: "Czy można wynająć tylko wybrane przestrzenie?",
+      answer:
+        "Tak! W zależności od charakteru i skali wydarzenia możesz wynająć pojedynczą salę, połączyć kilka przestrzeni lub skorzystać z całego obiektu. Chętnie pomożemy Ci wybrać rozwiązanie najlepiej odpowiadające Twoim potrzebom.",
+    },
+    "wyposazenie-techniczne": {
+      question: "Czy Hala posiada własne wyposażenie techniczne?",
+      answer:
+        "Tak. Hala Radość dysponuje nowoczesnym zapleczem technicznym, które umożliwia realizację różnorodnych wydarzeń biznesowych, muzycznych i kulturalnych. Szczegółowe informacje dotyczące wyposażenia poszczególnych sal znajdziesz w zakładce „Przestrzenie”.",
+    },
+    "obsluga-techniczna": {
+      question: "Czy zapewniacie obsługę techniczną wydarzenia?",
+      answer:
+        "Tak. Zakres obsługi technicznej ustalamy indywidualnie, w zależności od charakteru wydarzenia oraz potrzeb organizatora. Możemy zapewnić wsparcie w zakresie realizacji dźwięku, oświetlenia i multimediów. Podczas każdego wydarzenia na miejscu obecny jest również opiekun obiektu, który czuwa nad jego prawidłowym funkcjonowaniem i służy bieżącym wsparciem organizacyjnym.",
+    },
+    aranzacja: {
       question:
-        "Czy muszę wynająć całą Halę, czy mogę wybrać pojedynczą strefę?",
+        "Czy można dostosować aranżację przestrzeni do charakteru wydarzenia?",
       answer:
-        "Nie trzeba brać całego obiektu. Możesz wynająć pojedynczą strefę albo dowolną kombinację: Salę Koncertową, Sale Konferencyjne, Foyer i Kawiarnię — dopasujemy układ do Twojego wydarzenia.",
+        "Oczywiście! Nasze wnętrza dają różnorodne możliwości aranżacyjne. Ustawienie widowni, stołów oraz pozostałych elementów wyposażenia możemy dostosować do formatu wydarzenia, liczby uczestników i indywidualnych potrzeb organizatora.",
     },
-    "dostepnosc-profil": {
-      question: "W jakie dni i na jakie wydarzenia jest dostępna Hala?",
+    "catering-kawiarnia": {
+      question: "Czy istnieje możliwość organizacji cateringu i przerw kawowych?",
       answer:
-        "Hala jest dostępna od poniedziałku do soboty oraz w wybrane niedzielne popołudnia (od ok. 15:00–16:00). Przyjmujemy koncerty, konferencje, szkolenia, targi, spotkania i kulturalne integracje firmowe. Nie organizujemy głośnych imprez alkoholowych ani tanecznych do późnej nocy — m.in. ze względu na wykładzinę w Sali Głównej i niedzielny rytm obiektu.",
-    },
-    technika: {
-      question: "Jak wygląda obsługa techniczna i zaplecze obiektu?",
-      answer:
-        "Możesz skorzystać z realizatora Hali (opcja dodatkowo płatna) albo przyjechać z własną ekipą — zawsze w obecności opiekuna technicznego Hali. Na miejscu są Wi-Fi i łącze kablowe, klimatyzacja, ogrzewanie oraz garderoba / green room dla artystów i prelegentów.",
-    },
-    "kawa-catering": {
-      question: "Jak wygląda kwestia kawiarni i cateringu?",
-      answer:
-        "Kawiarnia to przestrzeń kawiarniana z zapleczem sanitarnym. Możliwa jest obsługa baristyczna, organizacja przerw kawowych oraz współpraca z cateringiem zewnętrznym albo wniesienie własnego cateringu przez organizatora — szczegóły ustalamy indywidualnie.",
+        "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Współpracujemy również z zewnętrznymi firmami cateringowymi, a zakres obsługi gastronomicznej ustalamy w zależności od potrzeb wydarzenia.",
     },
     "wizja-lokalna": {
-      question: "Czy można obejrzeć Halę przed rezerwacją (wizja lokalna)?",
+      question: "Czy można obejrzeć przestrzenie przed dokonaniem rezerwacji?",
       answer:
-        "Tak — wizja lokalna przed rezerwacją jest bezpłatna. Pokażemy obiekt, omówimy możliwości aranżacji i wspólnie dopasujemy układ stref do Twojego wydarzenia. Wystarczy zaznaczyć to w konfiguratorze albo napisać / zadzwonić.",
+        "Jak najbardziej! Chętnie zaprosimy Cię na indywidualną prezentację Hali Radość, podczas której pokażemy dostępne przestrzenie, przedstawimy ich możliwości i przy dobrej kawie porozmawiamy o Twoich planach.",
     },
-    "wycena-terminy": {
-      question: "Dlaczego nie ma publicznego cennika ani kalendarza?",
+    "rezerwacja-terminu": {
+      question: "Jak zarezerwować termin wydarzenia?",
       answer:
-        "Każde wydarzenie wyceniamy indywidualnie — zależnie od wybranej strefy, czasu, techniki i zaplecza. Terminy też uzgadniamy elastycznie, dlatego nie publikujemy sztywnego cennika ani otwartego kalendarza. Najszybciej sprawdzisz dostępność przez konfigurator zapytania.",
+        "Skontaktuj się z nami telefonicznie, mailowo lub za pośrednictwem formularza dostępnego na stronie. Sprawdzimy dostępność wybranego terminu, omówimy szczegóły wydarzenia i przygotujemy indywidualną ofertę. Po zaakceptowaniu warunków współpracy przejdziemy do finalizacji rezerwacji.",
     },
   },
   kontakt: {
+    title: "Kontakt i FAQ",
+    subtitle:
+      "Planujesz wydarzenie i chcesz zobaczyć Halę Radość na żywo? Skontaktuj się z nami, aby umówić się na indywidualną prezentację przestrzeni, poznać nasze możliwości i omówić szczegóły współpracy.",
+    sectionTitle: "Kontakt",
+    faqTitle: "Najczęściej zadawane pytania",
+    toWynajem: "Zapytaj o event",
+    toDirections: "Jak do nas dojechać?",
+    email: "E-mail",
+    phone: "Telefon",
+    address: "Adres",
+  },
+  wynajem: {
     title: "Porozmawiajmy o Twoim wydarzeniu",
     subtitle:
-      "Wypełnij konfigurator albo napisz / zadzwoń bezpośrednio. Chętnie umówimy wizję lokalną przy kawie.",
+      "Wypełnij konfigurator albo napisz / zadzwoń bezpośrednio. Chętnie umówimy się na prezentację na żywo przy dobrej kawie.",
     fillInquiry: "Wypełnij zapytanie",
     callUs: "Zadzwoń",
     email: "E-mail",
     phone: "Telefon",
     address: "Adres",
     districtMeta: "Stocznia Cesarska · Gdańsk",
+    bottomLead: "Masz pytania o dojazd albo chcesz najpierw przeczytać FAQ?",
+    toKontaktFaq: "Kontakt i FAQ",
+    toDirections: "Jak do nas dojechać?",
   },
   privacy: {
     title: "Polityka prywatności",
@@ -1055,8 +1104,8 @@ const enMessages: Messages = {
     events: "Our Events",
     venueHire: "Venue Hire",
     location: "Location",
-    contact: "Contact",
-    checkAvailability: "Check availability",
+    contact: "Contact & FAQ",
+    checkAvailability: "Inquire about an event",
     openMenu: "Open menu",
     closeMenu: "Close menu",
     mainNav: "Main navigation",
@@ -1395,47 +1444,82 @@ const enMessages: Messages = {
     faqTitle: "Frequently Asked Questions",
   },
   faq: {
-    "wynajem-stref": {
-      question: "Do I need to hire the whole hall, or can I book one zone?",
+    "rodzaje-wydarzen": {
+      question: "What kinds of events can be held at Hala Radość?",
       answer:
-        "You do not need the entire venue. You can hire a single zone or any combination: Concert Hall, Conference Rooms, Foyer, and Café — we will align the layout to your event.",
+        "Hala Radość is a multifunctional event venue in the heart of Gdańsk's Imperial Shipyard. We host and hire our spaces for conferences, concerts, training sessions, workshops, business meetings, galas, team events, and cultural or community initiatives. We are also open to non-standard ideas.",
     },
-    "dostepnosc-profil": {
-      question: "When is the hall available and what events do you host?",
+    "dni-wynajmu": {
+      question: "On which days can I hire Hala Radość?",
       answer:
-        "The hall is available Monday to Saturday and on selected Sunday afternoons (from around 3:00–4:00 p.m.). We host concerts, conferences, training, fairs, meetings, and cultural corporate gatherings. We do not host loud alcohol-focused or late-night dance parties — including due to Main Hall flooring and the venue's Sunday rhythm.",
+        "Our spaces are available Monday to Saturday and on Sunday afternoons. Availability for a specific date is confirmed individually.",
     },
-    technika: {
-      question: "How does technical support and back-of-house work?",
+    "koszt-wynajmu": {
+      question: "How much does venue hire cost?",
       answer:
-        "You can use Hala's engineer (paid extra) or bring your own crew — always with a Hala technical supervisor on site. Wi-Fi and wired connectivity, air conditioning, heating, and a dressing room / green room for artists and speakers are available.",
+        "Every event is different, so hire quotes are prepared individually. The price depends on selected spaces, event duration, guest numbers, and additional technical or organisational needs. Fill in the contact form and we will prepare an offer tailored to your plans.",
     },
-    "kawa-catering": {
-      question: "What about the café and catering?",
+    "wybrane-przestrzenie": {
+      question: "Can I hire only selected spaces?",
       answer:
-        "The café is a café space with sanitary back-of-house facilities. Optional barista service, coffee breaks, and external or client-provided catering are available — details are agreed individually.",
+        "Yes! Depending on the character and scale of your event, you can hire a single room, combine several spaces, or use the whole venue. We will gladly help you choose what fits your needs best.",
+    },
+    "wyposazenie-techniczne": {
+      question: "Does the hall have its own technical equipment?",
+      answer:
+        "Yes. Hala Radość has modern technical facilities for business, music, and cultural events. Detailed equipment for each room is listed under Spaces.",
+    },
+    "obsluga-techniczna": {
+      question: "Do you provide technical support for events?",
+      answer:
+        "Yes. The scope of technical support is agreed individually, depending on the event and organiser needs. We can support sound, lighting, and multimedia. An on-site venue host is also present at every event to keep things running smoothly.",
+    },
+    aranzacja: {
+      question: "Can the layout be adapted to the character of the event?",
+      answer:
+        "Absolutely! Our interiors offer flexible layout options. Seating, tables, and other furnishings can be adapted to the event format, guest numbers, and organiser needs.",
+    },
+    "catering-kawiarnia": {
+      question: "Is catering and coffee-break service available?",
+      answer:
+        "Yes. Hala Radość has a café zone that works well for coffee breaks, light refreshments, and networking. We also work with external catering partners; the scope of food service is agreed based on event needs.",
     },
     "wizja-lokalna": {
-      question: "Can I visit the hall before booking (site visit)?",
+      question: "Can I visit the spaces before booking?",
       answer:
-        "Yes — a site visit before booking is complimentary. We will show the venue, discuss layout options, and align zones to your event. Tick this in the configurator or email / call us.",
+        "Of course! We will gladly invite you to a personal tour of Hala Radość, show available spaces, present their possibilities, and talk through your plans over good coffee.",
     },
-    "wycena-terminy": {
-      question: "Why is there no public price list or calendar?",
+    "rezerwacja-terminu": {
+      question: "How do I reserve an event date?",
       answer:
-        "Every event is quoted individually — depending on zone, time, technical needs, and support. Dates are also agreed flexibly, so we do not publish a fixed price list or open calendar. Fastest way to check availability is the inquiry configurator.",
+        "Contact us by phone, email, or the form on the website. We will check availability, discuss event details, and prepare an individual offer. After you accept the terms, we finalise the booking.",
     },
   },
   kontakt: {
+    title: "Contact & FAQ",
+    subtitle:
+      "Planning an event and want to see Hala Radość in person? Get in touch to arrange a personal tour, learn what we offer, and discuss collaboration details.",
+    sectionTitle: "Contact",
+    faqTitle: "Frequently asked questions",
+    toWynajem: "Inquire about an event",
+    toDirections: "How do I get there?",
+    email: "Email",
+    phone: "Phone",
+    address: "Address",
+  },
+  wynajem: {
     title: "Let's talk about your event",
     subtitle:
-      "Use the configurator or write / call us directly. We are happy to arrange a site visit over coffee.",
+      "Fill in the configurator or write / call us directly. We are happy to arrange a live tour over good coffee.",
     fillInquiry: "Fill in inquiry",
     callUs: "Call us",
     email: "Email",
     phone: "Phone",
     address: "Address",
     districtMeta: "Imperial Shipyard · Gdańsk",
+    bottomLead: "Have questions about getting here, or want to read the FAQ first?",
+    toKontaktFaq: "Contact & FAQ",
+    toDirections: "How do I get there?",
   },
   privacy: {
     title: "Privacy Policy",

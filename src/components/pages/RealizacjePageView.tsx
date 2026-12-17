@@ -17,7 +17,7 @@ export function RealizacjePageView() {
         image={images.pageHeroes.realizations}
         meta={t.realizationsPage.heroMeta}
         actions={
-          <Button href="/kontakt#konfigurator" variant="primary">
+          <Button href="/wynajem" variant="primary">
             {t.nav.checkAvailability}
           </Button>
         }

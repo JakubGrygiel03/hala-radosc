@@ -134,12 +134,27 @@ export function buildMessagesFromCms(
   base.kontakt = {
     title: localize(doc.kontakt.title, locale),
     subtitle: localize(doc.kontakt.subtitle, locale),
-    fillInquiry: localize(doc.kontakt.fillInquiry, locale),
-    callUs: localize(doc.kontakt.callUs, locale),
+    sectionTitle: localize(doc.kontakt.sectionTitle, locale),
+    faqTitle: localize(doc.kontakt.faqTitle, locale),
+    toWynajem: localize(doc.kontakt.toWynajem, locale),
+    toDirections: localize(doc.kontakt.toDirections, locale),
     email: localize(doc.kontakt.email, locale),
     phone: localize(doc.kontakt.phone, locale),
     address: localize(doc.kontakt.address, locale),
-    districtMeta: localize(doc.kontakt.districtMeta, locale),
+  };
+
+  base.wynajem = {
+    title: localize(doc.wynajem.title, locale),
+    subtitle: localize(doc.wynajem.subtitle, locale),
+    fillInquiry: localize(doc.wynajem.fillInquiry, locale),
+    callUs: localize(doc.wynajem.callUs, locale),
+    email: localize(doc.wynajem.email, locale),
+    phone: localize(doc.wynajem.phone, locale),
+    address: localize(doc.wynajem.address, locale),
+    districtMeta: localize(doc.wynajem.districtMeta, locale),
+    bottomLead: localize(doc.wynajem.bottomLead, locale),
+    toKontaktFaq: localize(doc.wynajem.toKontaktFaq, locale),
+    toDirections: localize(doc.wynajem.toDirections, locale),
   };
 
   const spaceContent = { ...base.spaceContent };

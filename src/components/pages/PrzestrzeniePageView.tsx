@@ -24,7 +24,7 @@ export function PrzestrzeniePageView() {
         image={images.pageHeroes.spaces}
         meta={t.spacesPage.heroMeta}
         actions={
-          <Button href="/#konfigurator" variant="primary">
+          <Button href="/wynajem" variant="primary">
             {t.nav.checkAvailability}
           </Button>
         }

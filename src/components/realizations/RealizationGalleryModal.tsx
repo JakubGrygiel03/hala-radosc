@@ -138,7 +138,7 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
 
           <div className="border-t border-border-light px-5 py-4 sm:px-7">
             <Button
-              href={`/?typ=${item.inquiryEventType}#konfigurator`}
+              href={`/wynajem?typ=${item.inquiryEventType}`}
               variant="primary"
               className="w-full sm:w-auto"
               onClick={handleClose}

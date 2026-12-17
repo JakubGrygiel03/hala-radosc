@@ -223,12 +223,26 @@ export type CmsDocument = {
   kontakt: {
     title: LocalizedString;
     subtitle: LocalizedString;
+    sectionTitle: LocalizedString;
+    faqTitle: LocalizedString;
+    toWynajem: LocalizedString;
+    toDirections: LocalizedString;
+    email: LocalizedString;
+    phone: LocalizedString;
+    address: LocalizedString;
+  };
+  wynajem: {
+    title: LocalizedString;
+    subtitle: LocalizedString;
     fillInquiry: LocalizedString;
     callUs: LocalizedString;
     email: LocalizedString;
     phone: LocalizedString;
     address: LocalizedString;
     districtMeta: LocalizedString;
+    bottomLead: LocalizedString;
+    toKontaktFaq: LocalizedString;
+    toDirections: LocalizedString;
   };
   archivePhotos: Array<{ src: string; alt: LocalizedString }>;
   spaces: CmsSpace[];

@@ -18,7 +18,7 @@ export function Hero() {
       meta={t.home.hero.badge}
       actions={
         <>
-          <Button href="/#konfigurator" variant="primary">
+          <Button href="/wynajem" variant="primary">
             {t.home.hero.primaryCta}
           </Button>
           <Button href="/#przestrzenie" variant="outline-light">

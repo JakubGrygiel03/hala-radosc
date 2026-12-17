@@ -16,7 +16,7 @@ const cinematicRoutes = new Set([
   "/",
   "/przestrzenie",
   "/realizacje",
-  "/kontakt",
+  "/wynajem",
 ]);
 
 export function Header() {
@@ -87,8 +87,7 @@ export function Header() {
           {navigation.map((item) => {
             const active =
               normalizedPath === item.match ||
-              (item.match === "/przestrzenie" &&
-                normalizedPath.startsWith("/przestrzenie/"));
+              (item.match === "/wynajem" && normalizedPath === "/wynajem");
             return (
               <Link
                 key={item.key}
@@ -115,7 +114,7 @@ export function Header() {
             <LanguageSwitch variant={langVariant} />
           </div>
           <Button
-            href="/#konfigurator"
+            href="/wynajem"
             className="inline-flex max-w-[11.5rem] shrink truncate px-2.5 text-xs sm:max-w-none sm:px-4 sm:text-sm lg:px-3 xl:px-5"
             variant="primary"
           >
@@ -162,7 +161,7 @@ export function Header() {
               </Link>
             ))}
             <Button
-              href="/#konfigurator"
+              href="/wynajem"
               className="mt-2 w-full"
               onClick={() => setOpen(false)}
             >

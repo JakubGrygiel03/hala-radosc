@@ -202,7 +202,7 @@ export function SpaceDetailView({ spaceId }: Props) {
             </p>
           </div>
           <Button
-            href={`/?strefa=${space.id}#konfigurator`}
+            href={`/wynajem?space=${space.id}`}
             variant="primary"
             className="shrink-0"
           >

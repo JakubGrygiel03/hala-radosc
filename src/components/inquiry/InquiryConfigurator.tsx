@@ -78,7 +78,9 @@ export function InquiryConfigurator({
   ] as const;
   const searchParams = useSearchParams();
   const prefillType = resolveEventTypePrefill(searchParams.get("typ"));
-  const prefillSpace = resolveSpacePrefill(searchParams.get("strefa"));
+  const prefillSpace = resolveSpacePrefill(
+    searchParams.get("space") ?? searchParams.get("strefa"),
+  );
   const [step, setStep] = useState(1);
   const [data, setData] = useState<InquiryFormData>(() => ({
     ...emptyInquiry,

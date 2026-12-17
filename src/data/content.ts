@@ -12,9 +12,9 @@ export const navigation: Array<{
   match: string;
 }> = [
   { href: "/o-nas", key: "about", match: "/o-nas" },
-  { href: "/przestrzenie", key: "spaces", match: "/przestrzenie" },
+  { href: "/#przestrzenie", key: "spaces", match: "/#przestrzenie" },
   { href: "/realizacje", key: "events", match: "/realizacje" },
-  { href: "/#konfigurator", key: "venueHire", match: "/#konfigurator" },
+  { href: "/wynajem", key: "venueHire", match: "/wynajem" },
   { href: "/#dojazd", key: "location", match: "/#dojazd" },
   { href: "/kontakt", key: "contact", match: "/kontakt" },
 ];
@@ -24,7 +24,7 @@ export const heroContent = {
   title: "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni.",
   subtitle:
     "Historyczna wręgownia (~800 m²) z zapleczem scenicznym, konferencyjnym i kawiarnianym — na koncerty, konferencje, gale i eventy z energią.",
-  primaryCta: { label: "Zapytaj o termin i wycenę", href: "/#konfigurator" },
+  primaryCta: { label: "Zapytaj o termin i wycenę", href: "/wynajem" },
   secondaryCta: { label: "Poznaj przestrzenie", href: "/#przestrzenie" },
 };
 
