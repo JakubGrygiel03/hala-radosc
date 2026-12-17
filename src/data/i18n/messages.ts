@@ -102,6 +102,16 @@ export type Messages = {
       description: string;
       cta: string;
     };
+    organizeCta: {
+      title: string;
+      paragraphs: string[];
+      cta: string;
+    };
+    contactTeaser: {
+      title: string;
+      body: string;
+      faqCta: string;
+    };
   };
   about: {
     pageBadge: string;
@@ -356,25 +366,35 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Sale Konferencyjne",
     subtitle: "Kameralne sale warsztatowe i breakout",
     description:
-      "Cztery kameralne sale (do 30 osób każda) na szkolenia, warsztaty, panele równoległe oraz zaplecze dla prelegentów i artystów — z możliwością połączenia sal 3 i 4.",
+      "Cztery kameralne sale (ok. 40 m², do 40 osób) na szkolenia, warsztaty i spotkania — z możliwością połączenia dwóch sal w ok. 70 m².",
     overview: [
-      "Sale konferencyjne Hali Radość to cztery kameralne, wydzielone pomieszczenia — każde do 30 osób — idealne na szkolenia, warsztaty i ścieżki tematyczne towarzyszące większym wydarzeniom.",
-      "Dwie sale wyposażone są w ekrany interaktywne 86\". Sale 3 i 4 można połączyć w jedną większą przestrzeń. Sprawdzają się jako breakout rooms przy konferencjach w Sali Głównej, a także samodzielnie — na spotkania zarządu, sesje strategiczne lub zaplecze VIP.",
+      "Sale konferencyjne Hali Radość to kameralne, funkcjonalne przestrzenie, łączące industrialny charakter wnętrz z nowoczesnym wyposażeniem i komfortowymi warunkami do pracy, nauki oraz spotkań biznesowych.",
+      "Dysponujemy czterema salami o powierzchni ok. 40 m² każda, mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 70 m².",
+      "Elastyczne możliwości ustawienia stołów i krzeseł oraz dostępne wyposażenie multimedialne pozwalają dostosować wnętrza do charakteru wydarzenia i indywidualnych potrzeb organizatora.",
     ],
     idealFor: [
       "Szkolenia i warsztaty",
-      "Spotkania zarządu i sesje strategiczne",
-      "Panele równoległe (breakout rooms)",
-      "Zaplecze VIP / pokoje dla prelegentów",
+      "Spotkania biznesowe",
+      "Kameralne konferencje i seminaria",
+      "Prezentacje produktowe",
+      "Spotkania zespołowe i integracyjne",
+      "Panele dyskusyjne",
+      "Kursy i wydarzenia edukacyjne",
+      "Spotkania networkingowe",
     ],
     technicalSpecs: [
-      "4 wydzielone sale konferencyjne obok Sali Głównej",
-      "Pojemność: do 30 osób na salę",
-      "2 sale z ekranami interaktywnymi 86\"",
-      "Możliwość połączenia sal 3 i 4 w jedną większą przestrzeń",
-      "Elastyczna aranżacja mebli (szkoleniowa, U-kształt, warsztatowa)",
+      "Liczba sal konferencyjnych: 4",
+      "Powierzchnia każdej sali: ok. 40 m²",
+      "Pojemność sali: do 40 osób, w zależności od konfiguracji",
+      "Możliwość połączenia dwóch sal w przestrzeń o powierzchni ok. 70 m²",
+      "Duże monitory interaktywne 86\" w salach nr 1 i 2",
+      "System nagłośnienia – głośniki i mikrofony",
+      "Możliwość indywidualnej aranżacji stołów i krzeseł",
       "Dostęp do Wi-Fi",
-      "Możliwość łączenia z wynajmem Sali Głównej i Foyer",
+      "Klimatyzacja i wentylacja",
+      "Możliwość zapewnienia obsługi technicznej wydarzenia",
+      "Dostępność dla osób z niepełnosprawnościami",
+      "Dostęp do miejsc parkingowych",
     ],
     floorPlans: [
       {
@@ -405,24 +425,35 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Foyer",
     subtitle: "Strefa powitalna i networking",
     description:
-      "Przestronna strefa wejściowa z industrialnym charakterem — na rejestrację, stoiska partnerów, networking i wystawy.",
+      "Otwarta, wielofunkcyjna przestrzeń ok. 120 m² — rejestracja, networking, wystawy i uzupełnienie większych eventów.",
     overview: [
-      "Foyer Hali Radość to przestronna, doświetlona strefa wejściowa z industrialnym charakterem — pierwsze wrażenie Twoich gości.",
-      "Sprawdza się przy rejestracji uczestników, stoiskach partnerskich, networkingu w przerwach oraz kameralnych wystawach fotografii i sztuki. Na miejscu jest wbudowane nagłośnienie.",
+      "Foyer Hali Radość to otwarta, wielofunkcyjna przestrzeń o powierzchni ok. 120 m², łącząca industrialny charakter wnętrza z komfortową atmosferą sprzyjającą spotkaniom i integracji. Duże, industrialne okna zapewniają dostęp do naturalnego światła, podkreślając wyjątkowy charakter historycznej architektury.",
+      "Przestrzeń wyposażona jest w system nagłośnienia, telewizor oraz wygodne kanapy. Możliwość indywidualnego ustawienia stołów prostokątnych i okrągłych pozwala dostosować wnętrze do różnorodnych formatów wydarzeń.",
+      "Foyer doskonale sprawdza się zarówno jako samodzielna przestrzeń eventowa, jak i uzupełnienie większych wydarzeń organizowanych w Hali Radość.",
     ],
     idealFor: [
-      "Rejestracja i powitanie gości",
-      "Strefa Expo / stoiska partnerów",
-      "Networking w przerwach",
-      "Wystawy i ekspozycje",
+      "Spotkania networkingowe",
+      "Bankiety i przyjęcia",
+      "Wystawy i wernisaże",
+      "Targi i prezentacje produktowe",
+      "Spotkania biznesowe i integracje firmowe",
+      "Warsztaty i wydarzenia kreatywne",
+      "Przerwy kawowe i strefy cateringowe",
+      "Strefy partnerskie i ekspozycyjne",
     ],
     technicalSpecs: [
-      "Bezpośrednie wejście z zewnątrz z poziomu parteru",
-      "Industrialna, doświetlona strefa wejściowa",
-      "Wbudowane nagłośnienie",
-      "Elastyczna powierzchnia pod rejestrację i stoiska",
-      "Możliwość łączenia z Salą Główną i Kawiarnią",
-      "Dostępność bez barier (parter)",
+      "Powierzchnia foyer: ok. 120 m²",
+      "System nagłośnienia",
+      "Telewizor multimedialny",
+      "Duże industrialne okna zapewniające dostęp do naturalnego światła",
+      "Wyposażenie wypoczynkowe – kanapy",
+      "Możliwość ustawienia stołów prostokątnych i okrągłych",
+      "Możliwość indywidualnej aranżacji przestrzeni",
+      "Możliwość organizacji szatni i rejestracji uczestników",
+      "Dostęp do Wi-Fi",
+      "Klimatyzacja i wentylacja",
+      "Dostępność dla osób z niepełnosprawnościami",
+      "Dostęp do miejsc parkingowych",
     ],
     floorPlans: [],
   },
@@ -516,25 +547,35 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Conference Rooms",
     subtitle: "Intimate workshop & breakout rooms",
     description:
-      "Four intimate rooms (up to 30 guests each) for training, workshops, parallel tracks, and speaker support — with rooms 3 and 4 available to combine.",
+      "Four intimate rooms (approx. 40 m², up to 40 guests) for training, workshops, and meetings — with two rooms combinable into approx. 70 m².",
     overview: [
-      "The conference rooms at Hala Radość are four separate, intimate spaces — each for up to 30 guests — ideal for training, workshops, and thematic tracks alongside larger events.",
-      "Two rooms feature 86\" interactive screens. Rooms 3 and 4 can be combined into one larger space. They work as breakout rooms during Main Hall conferences, or on their own — for board meetings, strategy sessions, or VIP back-of-house.",
+      "The conference rooms at Hala Radość are intimate, functional spaces combining an industrial interior with modern equipment and comfortable conditions for work, learning, and business meetings.",
+      "We have four rooms of about 40 m² each, seating up to 40 guests depending on configuration. Two rooms can be combined into a larger space of about 70 m².",
+      "Flexible table and chair layouts plus multimedia equipment make it easy to adapt the rooms to the event and organiser needs.",
     ],
     idealFor: [
       "Training sessions and workshops",
-      "Board meetings and strategy sessions",
-      "Parallel panels (breakout rooms)",
-      "VIP back-of-house / speaker rooms",
+      "Business meetings",
+      "Intimate conferences and seminars",
+      "Product presentations",
+      "Team meetings and integrations",
+      "Discussion panels",
+      "Courses and educational events",
+      "Networking meetings",
     ],
     technicalSpecs: [
-      "4 separate conference rooms adjacent to the Main Hall",
-      "Capacity: up to 30 guests per room",
-      "2 rooms with 86\" interactive screens",
-      "Rooms 3 and 4 can be combined into one larger space",
-      "Flexible furniture layouts (classroom, U-shape, workshop)",
+      "Number of conference rooms: 4",
+      "Area of each room: approx. 40 m²",
+      "Capacity: up to 40 guests, depending on configuration",
+      "Two rooms can be combined into approx. 70 m²",
+      "Large 86\" interactive monitors in rooms 1 and 2",
+      "Sound system — speakers and microphones",
+      "Flexible table and chair layouts",
       "Wi-Fi access",
-      "Can be combined with Main Hall and Foyer hire",
+      "Air conditioning and ventilation",
+      "Optional technical support for the event",
+      "Accessibility for people with disabilities",
+      "Parking access",
     ],
     floorPlans: [
       {
@@ -565,24 +606,35 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Foyer",
     subtitle: "Welcome & networking zone",
     description:
-      "A spacious entrance area with industrial character — for registration, partner stands, networking, and exhibitions.",
+      "An open, multifunctional space of approx. 120 m² — registration, networking, exhibitions, and support for larger events.",
     overview: [
-      "The foyer at Hala Radość is a bright entrance zone with industrial character — your guests' first impression.",
-      "Ideal for registration, partner stands, break-time networking, and intimate photography or art displays. Built-in sound system on site.",
+      "The foyer at Hala Radość is an open, multifunctional space of about 120 m², combining an industrial interior with a comfortable atmosphere for meetings and networking. Large industrial windows bring in daylight and highlight the historic architecture.",
+      "The space has a sound system, a TV, and comfortable sofas. Rectangular and round tables can be arranged to suit different event formats.",
+      "The foyer works well both as a standalone event space and as a complement to larger events at Hala Radość.",
     ],
     idealFor: [
-      "Guest registration and welcome",
-      "Expo zone / partner stands",
-      "Networking during breaks",
-      "Exhibitions and displays",
+      "Networking meetings",
+      "Banquets and receptions",
+      "Exhibitions and vernissages",
+      "Fairs and product presentations",
+      "Business meetings and corporate integrations",
+      "Workshops and creative events",
+      "Coffee breaks and catering zones",
+      "Partner and exhibition zones",
     ],
     technicalSpecs: [
-      "Direct street-level entrance on the ground floor",
-      "Bright industrial entrance zone",
-      "Built-in sound system",
-      "Flexible space for registration and stands",
-      "Can be combined with Main Hall and Café hire",
-      "Step-free access (ground floor)",
+      "Foyer area: approx. 120 m²",
+      "Sound system",
+      "Multimedia TV",
+      "Large industrial windows with natural light",
+      "Lounge seating — sofas",
+      "Rectangular and round table options",
+      "Flexible space layout",
+      "Cloakroom and guest registration options",
+      "Wi-Fi access",
+      "Air conditioning and ventilation",
+      "Accessibility for people with disabilities",
+      "Parking access",
     ],
     floorPlans: [],
   },
@@ -644,7 +696,7 @@ const plMessages: Messages = {
   },
   footer: {
     blurb:
-      "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni — konferencje, koncerty, gale i wydarzenia z energią.",
+      "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni — konferencje, koncerty, bankiety i wydarzenia z energią.",
     navigation: "Nawigacja",
     directContact: "Kontakt bezpośredni",
     openMaps: "Otwórz w Google Maps",
@@ -652,7 +704,7 @@ const plMessages: Messages = {
     privacy: "Polityka prywatności",
     copyright: "© 2026 Hala Radość · Gdańsk",
     addressFull:
-      "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Stocznia Cesarska, 80-863 Gdańsk",
+      "Hala Radość, ul. Dokowa 1, Stocznia Cesarska, 80-863 Gdańsk",
   },
   home: {
     hero: {
@@ -667,7 +719,7 @@ const plMessages: Messages = {
       title: "Poznaj nas!",
       p1: "Hala Radość to nowoczesna, industrialna przestrzeń eventowa w centrum Gdańska na Stoczni Cesarskiej – idealna na koncerty, konferencje, warsztaty, wydarzenia kulturalne, firmowe i społeczne.",
       p2: "W odrestaurowanej hali stoczniowej tworzymy miejsce pełne życia, pasji i radości – odwiedź nas i wynajmij przestrzeń na swoje wydarzenie!",
-      cta: "Dowiedz się więcej",
+      cta: "Dowiedz się więcej o nas",
       imageAlt:
         "Goście i atmosfera Hali Radość — poznaj naszą przestrzeń",
     },
@@ -679,14 +731,28 @@ const plMessages: Messages = {
     spacesGrid: {
       title: "Przestrzenie Hali Radość",
       description:
-        "Wynajmij pojedynczą strefę, dowolną kombinację albo cały obiekt — dopasujemy układ do Twojego wydarzenia.",
+        "Industrialna architektura, nowoczesne wyposażenie i różnorodność wnętrz pozwalają dostosować Halę Radość do charakteru i potrzeb Twojego wydarzenia. Odkryj nasze przestrzenie i znajdź miejsce idealne do realizacji swoich pomysłów.",
       exploreCta: "Zobacz więcej",
     },
     realizationsPreview: {
-      title: "Wybrane wydarzenia w Hali Radość",
+      title: "Zobacz wydarzenia, które organizowaliśmy",
       description:
-        "Koncerty, konferencje i spotkania, które już wypełniły nasze przestrzenie.",
-      cta: "Zobacz wydarzenia, które działy się w naszej Hali",
+        "Każde wydarzenie nadaje naszej przestrzeni nowy charakter. Zobacz, jak różnorodne inicjatywy, pomysły i aranżacje znajdują swoje miejsce w Hali Radość. Poznaj nasze dotychczasowe realizacje i zainspiruj się możliwościami, jakie oferujemy.",
+      cta: "Zobacz realizowane eventy",
+    },
+    organizeCta: {
+      title: "Zorganizuj swoje wydarzenie w Hali Radość!",
+      paragraphs: [
+        "Szukasz wyjątkowej przestrzeni na konferencję, szkolenie, spotkanie biznesowe, koncert lub wydarzenie o zupełnie innym charakterze?",
+        "Jesteśmy otwarci na różnorodne pomysły i indywidualne potrzeby organizatorów. Chętnie pokażemy Ci nasze przestrzenie, przedstawimy możliwości aranżacyjne i techniczne oraz pomożemy dopasować ofertę do charakteru Twojego wydarzenia.",
+        "Wypełnij formularz kontaktowy i opowiedz nam o swoich planach. Skontaktujemy się z Tobą, aby omówić szczegóły, sprawdzić dostępność terminów i przygotować indywidualną ofertę. Z przyjemnością umówimy się również na spotkanie i prezentację Hali Radość na żywo.",
+      ],
+      cta: "Zapytaj nas o swój event",
+    },
+    contactTeaser: {
+      title: "Kontakt",
+      body: "Planujesz wydarzenie i chcesz zobaczyć Halę Radość na żywo? Skontaktuj się z nami, aby umówić się na indywidualną prezentację przestrzeni, poznać nasze możliwości i omówić szczegóły współpracy.",
+      faqCta: "Zobacz najczęściej zadawane pytania",
     },
   },
   about: {
@@ -962,18 +1028,17 @@ const plMessages: Messages = {
     },
   },
   location: {
-    title: "Dojazd — Stocznia Cesarska",
-    lead: "Hala Radość, Stocznia Cesarska, Gdańsk",
-    driversLabel: "Dla kierowców i pieszych: ",
+    title: "Lokalizacja",
+    lead: "Hala Radość znajduje się na historycznych terenach Stoczni Cesarskiej w Gdańsku, w bezpośrednim sąsiedztwie Europejskiego Centrum Solidarności. Centralna lokalizacja oraz dogodny dostęp do komunikacji miejskiej umożliwiają sprawny dojazd zarówno mieszkańcom Trójmiasta, jak i gościom spoza miasta.",
+    driversLabel: "Dojazd samochodem i parking: ",
     drivers:
-      "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 / ul. Odlewników (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS). Bezpośrednie wejście z poziomu ulicy — cały obiekt na parterze bez barier, z przystosowaną toaletą. Podjazd autem lub busem zarówno pod główne wejście do Foyer, jak i pod boczne wejście techniczne / ewakuacyjne prosto na Salę Główną.",
-    transitLabel: "Komunikacja: ",
+      "Goście Hali Radość mogą skorzystać z parkingu bezpośrednio przy budynku oraz dużego parkingu SC3, znajdującego się w pobliżu, przy ul. Dokowej 1. Dla uczestników wydarzeń dostępna jest możliwość bezpłatnego parkowania. Wystarczy zarejestrować numer rejestracyjny pojazdu na tablecie znajdującym się w foyer Hali. Czas bezpłatnego postoju wskazany jest podczas rejestracji.",
+    transitLabel: "Dojazd komunikacją miejską: ",
     transit:
-      "Ok. 8–10 min pieszo z przystanku SKM Gdańsk Stocznia oraz ok. 15 min z dworca Gdańsk Główny; blisko przystanków tramwajowych (Brama Oliwska / Jana z Kolna).",
-    parkingLabel: "Parking: ",
-    parking:
-      "Parkingi na terenie Stoczni Cesarskiej i w okolicach ECS — szczegóły chętnie podpowiemy przy rezerwacji.",
-    openMaps: "Otwórz nawigację Google Maps",
+      "Tramwaj i autobus: przystanki Europejskie Centrum Solidarności, Plac Solidarności oraz Dworzec Główny. SKM i kolej: stacje Gdańsk Stocznia oraz Gdańsk Główny.",
+    parkingLabel: "Adres: ",
+    parking: "ul. Dokowa 1, 80-863 Gdańsk",
+    openMaps: "Wyznacz trasę w Google Maps",
     mapIframeTitle:
       "Mapa dojazdu do Hali Radość — Stocznia Cesarska, Gdańsk",
     faqTitle: "Najczęstsze pytania",
@@ -1122,7 +1187,7 @@ const enMessages: Messages = {
     privacy: "Privacy Policy",
     copyright: "© 2026 Hala Radość · Gdańsk",
     addressFull:
-      "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Imperial Shipyard (Stocznia Cesarska), 80-863 Gdańsk",
+      "Hala Radość, ul. Dokowa 1, Imperial Shipyard (Stocznia Cesarska), 80-863 Gdańsk",
   },
   home: {
     hero: {
@@ -1138,7 +1203,7 @@ const enMessages: Messages = {
       title: "Get to know us",
       p1: "Hala Radość is a modern, industrial event space in the heart of Gdańsk's Imperial Shipyard – ideal for concerts, conferences, workshops, as well as cultural, corporate, and community events.",
       p2: "Inside a restored shipyard hall, we create a place full of life, passion, and joy – visit us and book the space for your next event!",
-      cta: "Learn more",
+      cta: "Learn more about us",
       imageAlt:
         "Guests and atmosphere at Hala Radość — meet our venue",
     },
@@ -1154,10 +1219,24 @@ const enMessages: Messages = {
       exploreCta: "Explore space",
     },
     realizationsPreview: {
-      title: "Events we have hosted",
+      title: "See the events we have hosted",
       description:
-        "Every event brings a new character to our space. See how diverse initiatives, ideas, and stage setups come to life at Hala Radość. Explore our past events and get inspired.",
-      cta: "See events hosted in our hall",
+        "Every event gives our space a new character. See how diverse initiatives, ideas, and layouts find their place at Hala Radość. Explore our past events and get inspired.",
+      cta: "See hosted events",
+    },
+    organizeCta: {
+      title: "Host your event at Hala Radość!",
+      paragraphs: [
+        "Looking for a distinctive space for a conference, training session, business meeting, concert, or something entirely different?",
+        "We welcome varied ideas and individual organiser needs. We will gladly show you our spaces, present layout and technical options, and help match an offer to your event.",
+        "Fill in the contact form and tell us about your plans. We will get back to you to discuss details, check dates, and prepare an individual offer. We are also happy to arrange a live tour of Hala Radość.",
+      ],
+      cta: "Ask us about your event",
+    },
+    contactTeaser: {
+      title: "Contact",
+      body: "Planning an event and want to see Hala Radość in person? Get in touch to arrange a personal tour, learn what we offer, and discuss collaboration details.",
+      faqCta: "See frequently asked questions",
     },
   },
   about: {
@@ -1427,18 +1506,17 @@ const enMessages: Messages = {
     },
   },
   location: {
-    title: "Getting here — Imperial Shipyard",
-    lead: "Hala Radość, Imperial Shipyard (Stocznia Cesarska), Gdańsk",
-    driversLabel: "By car or on foot: ",
+    title: "Location",
+    lead: "Hala Radość sits on the historic grounds of Gdańsk's Imperial Shipyard, next to the European Solidarity Centre. The central location and easy public-transport links make it convenient for Tri-City residents and visitors from further afield.",
+    driversLabel: "By car and parking: ",
     drivers:
-      "Enter the Imperial Shipyard from ul. Dokowa 1 / ul. Odlewników (near ul. Ks. Jerzego Popiełuszki and the European Solidarity Centre). Street-level access — the entire venue is on the ground floor with step-free access and an adapted restroom. Drive-up for cars or buses to the main Foyer entrance and to the side technical / evacuation entrance directly to the Main Hall.",
+      "Guests can use parking directly by the building and the larger SC3 car park nearby on ul. Dokowa 1. Event participants may park free of charge — register the vehicle plate on the tablet in the foyer. The free parking window is shown during registration.",
     transitLabel: "Public transport: ",
     transit:
-      "About 8–10 minutes on foot from SKM Gdańsk Stocznia and about 15 minutes from Gdańsk Główny station; close to tram stops (Brama Oliwska / Jana z Kolna).",
-    parkingLabel: "Parking: ",
-    parking:
-      "Parking on the Imperial Shipyard site and near the ESC — we will gladly advise when you book.",
-    openMaps: "Open Google Maps navigation",
+      "Tram and bus: European Solidarity Centre, Solidarności Square, and Gdańsk Główny stops. SKM and rail: Gdańsk Stocznia and Gdańsk Główny stations.",
+    parkingLabel: "Address: ",
+    parking: "ul. Dokowa 1, 80-863 Gdańsk",
+    openMaps: "Get directions in Google Maps",
     mapIframeTitle:
       "Directions to Hala Radość — Imperial Shipyard, Gdańsk",
     faqTitle: "Frequently Asked Questions",

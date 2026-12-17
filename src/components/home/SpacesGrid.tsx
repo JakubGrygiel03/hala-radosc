@@ -5,11 +5,12 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { HomeGallery } from "@/components/home/HomeGallery";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getVisibleCmsSpaces } from "@/lib/cms-adapters";
 import { localize } from "@/lib/cms-messages";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { cn } from "@/lib/utils";
 import { spacesById } from "@/data/spaces";
+import { cn } from "@/lib/utils";
 
 export function SpacesGrid() {
   const { t, locale } = useLanguage();
@@ -28,6 +29,10 @@ export function SpacesGrid() {
           title={t.home.spacesGrid.title}
           description={t.home.spacesGrid.description}
         />
+
+        <div className="mt-10">
+          <HomeGallery />
+        </div>
 
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {spaces.map((space) => {

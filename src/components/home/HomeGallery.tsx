@@ -7,8 +7,9 @@ import { images } from "@/data/images";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/utils";
 
+/** Lekki przewijany pas — bez autoplay / auto-animacji. */
 export function HomeGallery() {
-  const { t, locale } = useLanguage();
+  const { locale } = useLanguage();
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
 
@@ -19,22 +20,9 @@ export function HomeGallery() {
   }));
 
   return (
-    <section
-      className="section-pad bg-warm-white"
-      aria-labelledby="home-gallery-title"
-    >
-      <div className="container-site">
-        <h2
-          id="home-gallery-title"
-          className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-ink"
-        >
-          {t.home.gallery.title}
-        </h2>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted md:text-lg">
-          {t.home.gallery.description}
-        </p>
-
-        <div className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    <>
+      <div className="-mx-4 overflow-x-auto px-4 pb-1 [scrollbar-width:thin] md:-mx-0 md:px-0">
+        <div className="flex w-max gap-3 md:gap-4">
           {items.map((image, i) => (
             <button
               key={image.src}
@@ -43,18 +31,15 @@ export function HomeGallery() {
                 setIndex(i);
                 setOpen(true);
               }}
-              className="group relative aspect-[4/5] overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4 md:aspect-[4/3]"
+              className="relative h-44 w-36 shrink-0 overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4 sm:h-52 sm:w-44 md:h-56 md:w-52"
             >
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(max-width: 768px) 50vw, 25vw"
+                sizes="208px"
                 unoptimized={image.src.startsWith("data:")}
-                className={cn(
-                  "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                  image.objectClassName,
-                )}
+                className={cn("object-cover", image.objectClassName)}
               />
             </button>
           ))}
@@ -67,6 +52,6 @@ export function HomeGallery() {
         isOpen={open}
         onClose={() => setOpen(false)}
       />
-    </section>
+    </>
   );
 }

@@ -1,7 +1,8 @@
 import dynamic from "next/dynamic";
 import { AboutIntro } from "@/components/home/AboutIntro";
 import { Hero } from "@/components/home/Hero";
-import { HomeGallery } from "@/components/home/HomeGallery";
+import { HomeContactTeaser } from "@/components/home/HomeContactTeaser";
+import { HomeOrganizeCta } from "@/components/home/HomeOrganizeCta";
 import { SpacesGrid } from "@/components/home/SpacesGrid";
 
 const RealizationsPreview = dynamic(
@@ -55,11 +56,12 @@ export default function HomePage() {
     <>
       <Hero />
       <AboutIntro />
-      <HomeGallery />
       <SpacesGrid />
       <RealizationsPreview />
+      <HomeOrganizeCta />
       <InquiryConfiguratorLazy />
       <LocationFaq />
+      <HomeContactTeaser />
     </>
   );
 }

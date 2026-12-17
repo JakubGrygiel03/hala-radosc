@@ -144,20 +144,20 @@ export function SpaceDetailView({ spaceId }: Props) {
             </Button>
           </div>
 
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {copy.idealFor.map((item, index) => {
               const Icon = idealIcons[index % idealIcons.length];
               return (
                 <li
                   key={`${spaceId}-ideal-${index}`}
-                  className="border border-border-light/90 bg-paper px-4 py-4 transition-colors hover:border-brick/35"
+                  className="flex items-center gap-2.5 border border-border-light/80 bg-paper px-3 py-2.5"
                 >
                   <Icon
-                    className="size-5 text-brick"
+                    className="size-4 shrink-0 text-brick"
                     aria-hidden
                     strokeWidth={1.75}
                   />
-                  <p className="mt-3 text-sm font-medium leading-snug text-ink">
+                  <p className="text-sm font-medium leading-snug text-ink">
                     {item}
                   </p>
                 </li>
