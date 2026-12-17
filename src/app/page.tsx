@@ -59,7 +59,7 @@ export default function HomePage() {
       <SpacesGrid />
       <RealizationsPreview />
       <HomeOrganizeCta />
-      <InquiryConfiguratorLazy />
+      <InquiryConfiguratorLazy className="section-anchor bg-warm-white pt-4 md:pt-6" />
       <LocationFaq />
       <HomeContactTeaser />
     </>

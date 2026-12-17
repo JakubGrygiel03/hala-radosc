@@ -26,7 +26,7 @@ export function RealizationsPreview() {
   return (
     <section
       id="realizacje-preview"
-      className="section-anchor bg-paper"
+      className="section-anchor bg-paper pb-6 md:pb-8"
       aria-labelledby="realizacje-preview-title"
     >
       <div className="container-site">

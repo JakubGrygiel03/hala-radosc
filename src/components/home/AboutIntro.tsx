@@ -24,7 +24,7 @@ export function AboutIntro() {
         <div>
           <h2
             id="about-intro-title"
-            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-ink"
+            className="font-display text-balance text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-ink"
           >
             {copy.title}
           </h2>

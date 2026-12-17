@@ -1,7 +1,7 @@
 "use client";
 
+import Image from "next/image";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { Button } from "@/components/ui/Button";
 import { EmphasizedText } from "@/components/ui/EmphasizedText";
 
 export function HomeOrganizeCta() {
@@ -24,31 +24,50 @@ export function HomeOrganizeCta() {
           ["Fill in the contact form and tell us about your plans."],
         ];
 
+  const title = copy.title.replace(
+    / w Hali Radość!?\s*$/,
+    (match) => match.replace(" w ", " w\u00a0"),
+  );
+
+  const imageAlt =
+    locale === "en"
+      ? "Welcome to Hala Radość — guests at the entrance"
+      : "Witamy w Hali Radość — goście przy wejściu";
+
   return (
     <section
-      className="section-pad bg-paper"
+      className="section-anchor bg-paper py-6 md:py-8"
       aria-labelledby="home-organize-title"
     >
-      <div className="container-site max-w-3xl">
-        <h2
-          id="home-organize-title"
-          className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-ink"
-        >
-          {copy.title}
-        </h2>
-        <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
-          {copy.paragraphs.map((paragraph, index) => (
-            <p key={paragraph.slice(0, 48)}>
-              <EmphasizedText
-                text={paragraph}
-                phrases={phrasesByIndex[index] ?? []}
-              />
-            </p>
-          ))}
+      <div className="container-site grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <h2
+            id="home-organize-title"
+            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-balance text-ink"
+          >
+            {title}
+          </h2>
+          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted md:text-lg">
+            {copy.paragraphs.map((paragraph, index) => (
+              <p key={paragraph.slice(0, 48)}>
+                <EmphasizedText
+                  text={paragraph}
+                  phrases={phrasesByIndex[index] ?? []}
+                />
+              </p>
+            ))}
+          </div>
         </div>
-        <Button href="/wynajem" variant="primary" className="mt-8">
-          {copy.cta}
-        </Button>
+
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
+          <Image
+            src="/images/hero/powitanie-w-hali.webp"
+            alt={imageAlt}
+            fill
+            sizes="(max-width: 1023px) 100vw, 50vw"
+            className="object-cover object-[center_35%]"
+          />
+        </div>
       </div>
     </section>
   );
