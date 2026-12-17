@@ -116,13 +116,13 @@ export const spaces: Space[] = [
       },
       {
         src: "/images/przestrzenie/sala-glowna/sala-koncertowa-2.webp",
-        alt: "Sala koncertowa z industrialnym sufitem i oświetleniem",
-        altEn: "Concert hall with industrial ceiling and lighting",
+        alt: "Widok z sceny na rzędy krzeseł i stanowisko techniczne",
+        altEn: "View from the stage toward seating rows and the tech desk",
       },
       {
         src: "/images/przestrzenie/sala-glowna/sala-koncertowa-3.webp",
-        alt: "Pusta sala koncertowa gotowa na aranżację wydarzenia",
-        altEn: "Empty concert hall ready for event setup",
+        alt: "Scena z ekranem LED, perkusją w kabinie i rzędami krzeseł",
+        altEn: "Stage with LED screen, drum booth, and rows of chairs",
       },
       {
         src: "/images/przestrzenie/sala-glowna/sala-koncertowa-4.webp",
@@ -131,13 +131,13 @@ export const spaces: Space[] = [
       },
       {
         src: "/images/przestrzenie/sala-glowna/sala-koncertowa-5.webp",
-        alt: "Sala koncertowa podczas wydarzenia z gośćmi",
-        altEn: "Concert hall during an event with guests",
+        alt: "Publiczność na widowni sali koncertowej podczas wydarzenia",
+        altEn: "Audience seated in the concert hall during an event",
       },
       {
         src: "/images/przestrzenie/sala-glowna/sala-koncertowa-6.webp",
-        alt: "Detal sceny i oświetlenia w Sali Głównej",
-        altEn: "Stage and lighting detail in the Main Hall",
+        alt: "Panel dyskusyjny na scenie przed ekranem LED",
+        altEn: "Discussion panel on stage in front of the LED screen",
         objectClassName: "object-[center_22%]",
       },
     ],
@@ -242,37 +242,37 @@ export const spaces: Space[] = [
     gallery: [
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-1.webp",
-        alt: "Sala konferencyjna 1 — układ szkoleniowy ze stołami",
-        altEn: "Conference room 1 — training layout with tables",
+        alt: "Sala spotkań — puste wnętrze z klawiszami i lustrem przy ścianie",
+        altEn: "Meeting room — empty interior with a keyboard and a mirror by the wall",
         objectClassName: "object-[center_28%]",
       },
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-2.webp",
-        alt: "Sala konferencyjna z długim stołem i krzesłami",
-        altEn: "Conference room with a long table and chairs",
+        alt: "Spotkanie przy długim stole — widok przez okrągłe okno w drzwiach",
+        altEn: "Meeting around a long table — view through a round door window",
         objectClassName: "object-[center_28%]",
       },
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-3.webp",
-        alt: "Kameralna sala warsztatowa w Hali Radość",
-        altEn: "Intimate workshop room at Hala Radość",
+        alt: "Sala spotkań z klawiszami, mikrofonem i lustrem",
+        altEn: "Meeting room with a keyboard, microphone, and mirror",
         objectClassName: "object-[center_30%]",
       },
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-4.webp",
-        alt: "Sala konferencyjna z ekranem i miejscami dla uczestników",
-        altEn: "Conference room with a screen and participant seating",
+        alt: "Drzwi Sali spotkań 3 z okrągłym oknem i tabliczką",
+        altEn: "Meeting room 3 door with a round window and room plaque",
       },
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-5.webp",
-        alt: "Sala konferencyjna przygotowana na spotkanie zespołu",
-        altEn: "Conference room prepared for a team meeting",
+        alt: "Przestronna sala z sofą, pufami i stolikami przy ściance przesuwnej",
+        altEn: "Spacious room with a sofa, bean bags, and tables by a folding partition",
         objectClassName: "object-[center_28%]",
       },
       {
         src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-6.webp",
-        alt: "Połączone sale konferencyjne ze wspólnym stołem",
-        altEn: "Combined conference rooms with a shared table",
+        alt: "Otwarte drzwi Sali spotkań 1 z okrągłym oknem",
+        altEn: "Open meeting room 1 door with a round window",
         objectClassName: "object-[center_32%]",
       },
     ],
@@ -377,13 +377,13 @@ export const spaces: Space[] = [
     gallery: [
       {
         src: "/images/przestrzenie/foyer/foyer-1.webp",
-        alt: "Foyer Hali Radość — przestronna strefa wejściowa",
-        altEn: "Hala Radość foyer — spacious entrance area",
+        alt: "Foyer ze stolikami, pomarańczowymi krzesłami i dużym oknem",
+        altEn: "Foyer with tables, orange chairs, and a large industrial window",
       },
       {
         src: "/images/przestrzenie/foyer/foyer-2.webp",
-        alt: "Foyer z industrialnymi detalami i światłem dziennym",
-        altEn: "Foyer with industrial details and daylight",
+        alt: "Strefa wypoczynkowa foyer — sofa, stolik i telewizor na ścianie",
+        altEn: "Foyer lounge — sofa, side table, and wall-mounted TV",
         objectClassName: "object-[center_28%]",
       },
       {
@@ -498,13 +498,13 @@ export const spaces: Space[] = [
     gallery: [
       {
         src: "/images/przestrzenie/kawiarnia/kawiarnia-1.webp",
-        alt: "Przestrzeń kawiarniana — bar i strefa dla gości",
-        altEn: "Café space — bar and guest area",
+        alt: "Barista przy ekspresie ciśnieniowym w kawiarni",
+        altEn: "Barista at the espresso machine in the café",
       },
       {
         src: "/images/przestrzenie/kawiarnia/kawiarnia-2.webp",
-        alt: "Detal baru kawowego w Hali Radość",
-        altEn: "Coffee bar detail at Hala Radość",
+        alt: "Stanowisko kawowe — ekspres, młynek i półki z kawą",
+        altEn: "Coffee station — espresso machine, grinder, and coffee shelves",
         objectClassName: "object-[center_25%]",
       },
       {

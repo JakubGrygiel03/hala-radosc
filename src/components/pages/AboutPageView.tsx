@@ -276,8 +276,8 @@ export function AboutPageView() {
                 src="/images/przestrzenie/foyer/foyer-1.webp"
                 alt={
                   locale === "en"
-                    ? "Hala Radość foyer — spacious entrance area"
-                    : "Foyer Hali Radość — przestronna strefa wejściowa"
+                    ? "Foyer with tables, orange chairs, and a large industrial window"
+                    : "Foyer ze stolikami, pomarańczowymi krzesłami i dużym oknem"
                 }
                 fill
                 sizes="(max-width: 1023px) 100vw, 50vw"

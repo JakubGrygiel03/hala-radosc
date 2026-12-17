@@ -25,6 +25,13 @@ const categoryOrder: CategoryId[] = [
   "kultura",
 ];
 
+/** Krótki opis na kafelku: pełne pierwsze zdanie, bez urywania wielokropkiem. */
+function cardSummary(text: string) {
+  const trimmed = text.trim();
+  const match = trimmed.match(/^[\s\S]*?[.!?…](?=\s|$)/);
+  return (match?.[0] ?? trimmed).trim();
+}
+
 export function RealizationsGrid() {
   const { t, locale } = useLanguage();
   const { content } = useCmsContent();
@@ -78,7 +85,7 @@ export function RealizationsGrid() {
         })}
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 justify-items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {items.map((item) => {
           const copy = t.realizations.items[item.id] ?? {
             categoryLabel: item.categoryLabel,
@@ -90,15 +97,15 @@ export function RealizationsGrid() {
               key={item.id}
               type="button"
               onClick={() => setActiveItem(item)}
-              className="group block w-full rounded-[2px] text-left focus-visible:outline-offset-4"
+              className="group block w-full max-w-none rounded-[2px] text-left focus-visible:outline-offset-4"
             >
-              <article>
+              <article className="h-full">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     unoptimized={item.image.src.startsWith("data:")}
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
@@ -110,8 +117,8 @@ export function RealizationsGrid() {
                   <h2 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h2>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:text-sm">
-                    {copy.summary}
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
+                    {cardSummary(copy.summary)}
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
                     <Images className="size-3.5" aria-hidden />
