@@ -151,7 +151,6 @@ export type CmsAboutContent = {
   historyParagraphs: LocalizedStringArray;
   visionTitle: LocalizedString;
   visionBody: LocalizedString;
-  sundayNote: LocalizedString;
   archiveTitle: LocalizedString;
   archiveLead: LocalizedString;
   highlightsTitle: LocalizedString;

@@ -207,7 +207,7 @@ export const spaces: Space[] = [
       },
     ],
     equipment: [
-      "4 sale konferencyjne (do 30 osób każda)",
+      "4 sale konferencyjne (do 40 osób każda)",
       "2 sale z ekranami interaktywnymi 86\"",
       "Możliwość połączenia sal 3 i 4",
       "Wi-Fi",

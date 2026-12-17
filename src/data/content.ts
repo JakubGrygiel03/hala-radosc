@@ -64,7 +64,7 @@ export const locationContent = {
   title: "Dojazd — Stocznia Cesarska",
   lead: "Hala Radość, Stocznia Cesarska, Gdańsk",
   drivers:
-    "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 / ul. Odlewników (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS). Bezpośrednie wejście z poziomu ulicy — cały obiekt na parterze bez barier, z przystosowaną toaletą. Podjazd autem lub busem zarówno pod główne wejście do Foyer, jak i pod boczne wejście techniczne / ewakuacyjne prosto na Salę Główną.",
+    "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS). Bezpośrednie wejście z poziomu ulicy — cały obiekt na parterze bez barier, z przystosowaną toaletą. Podjazd autem lub busem zarówno pod główne wejście do Foyer, jak i pod boczne wejście techniczne / ewakuacyjne prosto na Salę Główną.",
   transit:
     "Ok. 8–10 min pieszo z przystanku SKM Gdańsk Stocznia oraz ok. 15 min z dworca Gdańsk Główny; blisko przystanków tramwajowych (Brama Oliwska / Jana z Kolna).",
   parking:

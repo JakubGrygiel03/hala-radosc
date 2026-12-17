@@ -11,12 +11,12 @@ export const contact = {
   phone: "+48698757929",
   phoneDisplay: "+48 698 757 929",
   address: {
-    streetPrimary: "ul. Dokowa 1 / ul. Odlewników",
+    streetPrimary: "ul. Dokowa 1",
     district: "Stocznia Cesarska",
     postalCode: "80-863",
     city: "Gdańsk",
     country: "Polska",
-    full: "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Stocznia Cesarska, 80-863 Gdańsk",
+    full: "Hala Radość, ul. Dokowa 1, Stocznia Cesarska, 80-863 Gdańsk",
   },
   social: {
     facebook: {

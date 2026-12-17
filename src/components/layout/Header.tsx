@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Menu, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
@@ -19,10 +19,27 @@ const cinematicRoutes = new Set([
   "/wynajem",
 ]);
 
+function subscribeScroll(onStoreChange: () => void) {
+  window.addEventListener("scroll", onStoreChange, { passive: true });
+  window.addEventListener("resize", onStoreChange);
+  return () => {
+    window.removeEventListener("scroll", onStoreChange);
+    window.removeEventListener("resize", onStoreChange);
+  };
+}
+
+function getScrollScrolled() {
+  return window.scrollY > 4;
+}
+
 export function Header() {
   const { t } = useLanguage();
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
+  const scrolled = useSyncExternalStore(
+    subscribeScroll,
+    getScrollScrolled,
+    () => false,
+  );
   const [open, setOpen] = useState(false);
 
   const normalizedPath =
@@ -32,17 +49,6 @@ export function Header() {
 
   const overCinematic =
     cinematicRoutes.has(normalizedPath) && !scrolled && !open;
-
-  // Sync scroll before paint — avoids cinematic↔solid header flash on reload
-  useLayoutEffect(() => {
-    setScrolled(window.scrollY > 4);
-  }, [normalizedPath]);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 4);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";

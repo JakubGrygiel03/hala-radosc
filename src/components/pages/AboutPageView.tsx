@@ -95,9 +95,6 @@ export function AboutPageView() {
                 <p key={`vision-${index}`}>{paragraph}</p>
               ))}
           </div>
-          <p className="mt-5 border-t border-border-light pt-5 text-sm leading-relaxed text-muted md:text-base">
-            {copy.sundayNote}
-          </p>
         </div>
       </section>
 

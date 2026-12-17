@@ -66,7 +66,6 @@ export function buildMessagesFromCms(
     historyParagraphs: localizeArr(doc.about.historyParagraphs, locale),
     visionTitle: localize(doc.about.visionTitle, locale),
     visionBody: localize(doc.about.visionBody, locale),
-    sundayNote: localize(doc.about.sundayNote, locale),
     archiveTitle: localize(doc.about.archiveTitle, locale),
     archiveLead: localize(doc.about.archiveLead, locale),
     highlightsTitle: localize(doc.about.highlightsTitle, locale),

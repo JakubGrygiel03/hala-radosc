@@ -197,7 +197,6 @@ export function buildDefaultCmsDocument(): CmsDocument {
       ),
       visionTitle: L(pl.about.visionTitle, en.about.visionTitle),
       visionBody: L(pl.about.visionBody, en.about.visionBody),
-      sundayNote: L(pl.about.sundayNote, en.about.sundayNote),
       archiveTitle: L(pl.about.archiveTitle, en.about.archiveTitle),
       archiveLead: L(pl.about.archiveLead, en.about.archiveLead),
       highlightsTitle: L(pl.about.highlightsTitle, en.about.highlightsTitle),

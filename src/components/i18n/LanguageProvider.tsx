@@ -6,7 +6,6 @@ import {
   useContext,
   useLayoutEffect,
   useMemo,
-  useState,
   useSyncExternalStore,
 } from "react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
@@ -85,34 +84,30 @@ function writeClientLocale(next: Locale) {
   window.dispatchEvent(new Event(LANG_CHANGE_EVENT));
 }
 
+function subscribeClientReady(onStoreChange: () => void) {
+  // Client snapshot is always true after hydration; subscribe is a no-op.
+  void onStoreChange;
+  return () => {};
+}
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const storeLocale = useSyncExternalStore(
+  const locale = useSyncExternalStore(
     subscribeLocale,
     readClientLocale,
     () => "pl" as Locale,
   );
-  // Hydration always matches SSR ("pl"); real locale applies in useLayoutEffect
-  const [locale, setLocaleState] = useState<Locale>("pl");
-  const [localeReady, setLocaleReady] = useState(false);
+  // false on SSR / first paint snapshot; true once client store is used
+  const localeReady = useSyncExternalStore(
+    subscribeClientReady,
+    () => true,
+    () => false,
+  );
   const { messages } = useCmsContent();
 
   useLayoutEffect(() => {
-    const next = readClientLocale();
-    setLocaleState(next);
-    setLocaleReady(true);
-    applyDocumentLocale(next);
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!localeReady) return;
-    if (locale !== storeLocale) {
-      setLocaleState(storeLocale);
-      applyDocumentLocale(storeLocale);
-      return;
-    }
-    // Reveal only after the committed locale matches storage (no PL→EN paint)
-    revealLocale();
-  }, [localeReady, locale, storeLocale]);
+    applyDocumentLocale(locale);
+    if (localeReady) revealLocale();
+  }, [locale, localeReady]);
 
   const setLocale = useCallback((next: Locale) => {
     writeClientLocale(next);
