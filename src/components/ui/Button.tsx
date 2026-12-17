@@ -43,6 +43,20 @@ export function Button(props: ButtonAsButton | ButtonAsLink) {
 
   if ("href" in props && props.href) {
     const { href, target, rel, onClick } = props;
+    const isExternalOrProtocol = /^(https?:|mailto:|tel:)/i.test(href);
+    if (isExternalOrProtocol) {
+      return (
+        <a
+          href={href}
+          className={classes}
+          target={target}
+          rel={rel}
+          onClick={onClick}
+        >
+          {children}
+        </a>
+      );
+    }
     return (
       <Link
         href={href}

@@ -1,12 +1,19 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { realizations } from "@/data/realizations";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { cmsRealizationToRealization } from "@/lib/cms-adapters";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 
 export function RealizationsPreview() {
-  const items = realizations.slice(0, 4);
+  const { t, locale } = useLanguage();
+  const { content } = useCmsContent();
+  const items = content.realizations
+    .slice(0, 3)
+    .map((item) => cmsRealizationToRealization(item, locale));
 
   return (
     <section
@@ -18,46 +25,51 @@ export function RealizationsPreview() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <SectionHeading
             id="realizacje-preview-title"
-            title="Wybrane wydarzenia w Hali 40A"
-            description="Dowód kompetencji zamiast gołej galerii — konferencje, koncerty, kultura miejska i warsztaty."
+            title={t.home.realizationsPreview.title}
+            description={t.home.realizationsPreview.description}
           />
           <Button href="/realizacje" variant="secondary" className="shrink-0">
-            Wszystkie realizacje
+            {t.home.realizationsPreview.cta}
           </Button>
         </div>
 
-        <div className="mt-8 grid gap-8 sm:grid-cols-2">
-          {items.map((item) => (
-            <article key={item.id}>
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[2px]">
-                <Image
-                  src={item.image.src}
-                  alt={item.image.alt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="mt-4">
-                <p className="text-xs tracking-[0.08em] text-brick uppercase">
-                  {item.categoryLabel}
-                </p>
-                <h3 className="font-display mt-1.5 text-xl font-semibold text-ink md:text-2xl">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {item.summary}
-                </p>
-                <Link
-                  href={`/kontakt?typ=${item.inquiryEventType}#konfigurator`}
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amarant hover:text-amarant-hover"
-                >
-                  Zorganizuj podobne
-                  <ArrowRight className="size-4" aria-hidden />
-                </Link>
-              </div>
-            </article>
-          ))}
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => {
+            const copy = t.realizations.items[item.id] ?? {
+              categoryLabel: item.categoryLabel,
+              title: item.title,
+              summary: item.summary,
+            };
+            return (
+              <Link
+                key={item.id}
+                href="/realizacje"
+                className="group block focus-visible:outline-offset-4"
+              >
+                <article>
+                  <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-iron">
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      unoptimized={item.image.src.startsWith("data:")}
+                      className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <p className="mt-3 text-xs tracking-[0.08em] text-brick uppercase">
+                    {copy.categoryLabel}
+                  </p>
+                  <h3 className="font-display mt-1.5 text-lg font-semibold text-ink md:text-xl">
+                    {copy.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                    {copy.summary}
+                  </p>
+                </article>
+              </Link>
+            );
+          })}
         </div>
       </div>
     </section>

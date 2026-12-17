@@ -1,0 +1,1498 @@
+import type { ExtraNeed, GuestRange, InquiryEventType } from "../inquiry";
+import type { RealizationCategory } from "../realizations";
+import type { SpaceId } from "../spaces";
+import type { Locale } from "./types";
+
+export type SpaceFloorPlanMessage = {
+  id: string;
+  title: string;
+  capacityLabel: string;
+  note?: string;
+  layoutFallbackNote: string;
+};
+
+export type SpaceContentEntry = {
+  name: string;
+  shortName: string;
+  subtitle: string;
+  description: string;
+  overview: string[];
+  idealFor: string[];
+  technicalSpecs: string[];
+  floorPlans: SpaceFloorPlanMessage[];
+};
+
+export type RealizationItemMessage = {
+  title: string;
+  summary: string;
+  fullDescription: string;
+  categoryLabel: string;
+  zones: string[];
+  format: string;
+  scale: string;
+};
+
+export type FaqItemMessage = {
+  question: string;
+  answer: string;
+};
+
+export type Messages = {
+  common: {
+    languageSwitch: string;
+    venueName: string;
+    districtLine: string;
+    districtLineLong: string;
+    notSpecified: string;
+    yes: string;
+    no: string;
+    flexible: string;
+    none: string;
+  };
+  nav: {
+    about: string;
+    spaces: string;
+    events: string;
+    venueHire: string;
+    location: string;
+    contact: string;
+    checkAvailability: string;
+    openMenu: string;
+    closeMenu: string;
+    mainNav: string;
+    mobileNav: string;
+    homeAria: string;
+  };
+  footer: {
+    blurb: string;
+    navigation: string;
+    directContact: string;
+    openMaps: string;
+    socialMedia: string;
+    privacy: string;
+    copyright: string;
+    addressFull: string;
+  };
+  home: {
+    hero: {
+      badge: string;
+      title: string;
+      subtitle: string;
+      primaryCta: string;
+      secondaryCta: string;
+    };
+    aboutIntro: {
+      title: string;
+      p1: string;
+      p2: string;
+      cta: string;
+      imageAlt: string;
+    };
+    spacesGrid: {
+      title: string;
+      description: string;
+      exploreCta: string;
+    };
+    realizationsPreview: {
+      title: string;
+      description: string;
+      cta: string;
+    };
+  };
+  about: {
+    pageBadge: string;
+    pageTitle: string;
+    pageLead: string;
+    chapterTitle: string;
+    chapterBody: string;
+    chapterImageAlt: string;
+    historyTitle: string;
+    historyParagraphs: string[];
+    visionTitle: string;
+    visionBody: string;
+    sundayNote: string;
+    archiveTitle: string;
+    archiveLead: string;
+    highlightsTitle: string;
+    highlights: string[];
+    ctaTitle: string;
+    ctaBody: string;
+    ctaSpaces: string;
+    ctaInquiry: string;
+  };
+  spacesPage: {
+    heroTitle: string;
+    heroSubtitle: string;
+    heroMeta: string;
+    exploreDetails: string;
+  };
+  spacesUi: {
+    breadcrumbAria: string;
+    breadcrumbSpaces: string;
+    spaceSwitcherAria: string;
+    photoGallery: string;
+    floorPlans: string;
+    floorPlansLead: string;
+    layoutLabel: string;
+    idealFor: string;
+    viewPastEvents: string;
+    technicalSpecs: string;
+    bookDatePrefix: string;
+    bookDateBody: string;
+    inquireAboutSpace: string;
+    zoom: string;
+    floorPlanAltSuffix: string;
+  };
+  spaceContent: Record<SpaceId, SpaceContentEntry>;
+  realizationsPage: {
+    heroTitle: string;
+    heroSubtitle: string;
+    heroMeta: string;
+  };
+  realizations: {
+    categories: Record<"wszystkie" | RealizationCategory, string>;
+    categoryFilterAria: string;
+    viewPhotos: string;
+    closeGallery: string;
+    inquireSimilar: string;
+    emptyCategory: string;
+    items: Record<string, RealizationItemMessage>;
+  };
+  inquiry: {
+    heading: string;
+    description: string;
+    steps: { event: string; spaces: string; contact: string };
+    whatPlanning: string;
+    guestCount: string;
+    whichSpaces: string;
+    extraSupport: string;
+    preferredDate: string;
+    flexibleDate: string;
+    preferredHours: string;
+    hoursPlaceholder: string;
+    flexibleHours: string;
+    siteVisitLabel: string;
+    siteVisitHint: string;
+    fields: {
+      fullName: string;
+      organization: string;
+      email: string;
+      phone: string;
+      notes: string;
+      notesPlaceholder: string;
+    };
+    consentBefore: string;
+    consentLink: string;
+    consentAfter: string;
+    briefTitle: string;
+    briefLabels: {
+      type: string;
+      guests: string;
+      zones: string;
+      extras: string;
+      date: string;
+      hours: string;
+      siteVisit: string;
+      contact: string;
+      email: string;
+    };
+    briefHeader: string;
+    briefFlexibleDate: string;
+    briefFlexibleHours: string;
+    mailtoSubject: string;
+    responseTime: string;
+    successTitle: string;
+    successDemo: string;
+    copied: string;
+    copyBrief: string;
+    openMailto: string;
+    sendAnother: string;
+    back: string;
+    next: string;
+    submit: string;
+    submitting: string;
+    errors: {
+      eventType: string;
+      guestRange: string;
+      spaces: string;
+      preferredDate: string;
+      preferredHours: string;
+      fullName: string;
+      email: string;
+      phone: string;
+      consent: string;
+      form: string;
+      copyFailed: string;
+    };
+    eventTypes: Record<
+      InquiryEventType,
+      { label: string; description: string }
+    >;
+    guestRanges: Record<GuestRange, string>;
+    spaceOptions: Record<SpaceId, string>;
+    extras: Record<ExtraNeed, string>;
+  };
+  location: {
+    title: string;
+    lead: string;
+    driversLabel: string;
+    drivers: string;
+    transitLabel: string;
+    transit: string;
+    parkingLabel: string;
+    parking: string;
+    openMaps: string;
+    mapIframeTitle: string;
+    faqTitle: string;
+  };
+  faq: Record<string, FaqItemMessage>;
+  kontakt: {
+    title: string;
+    subtitle: string;
+    fillInquiry: string;
+    callUs: string;
+    email: string;
+    phone: string;
+    address: string;
+    districtMeta: string;
+  };
+  privacy: {
+    title: string;
+    intro: string;
+    whatDataTitle: string;
+    whatDataBody: string;
+    purposeTitle: string;
+    purposeBody: string;
+    basisTitle: string;
+    basisBody: string;
+    rightsTitle: string;
+    rightsBody: string;
+    disclaimer: string;
+  };
+  lightbox: {
+    close: string;
+    previous: string;
+    next: string;
+    dialogLabel: string;
+  };
+};
+
+const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
+  "sala-glowna": {
+    name: "Sala Koncertowa",
+    shortName: "Sala Koncertowa",
+    subtitle: "Sala Główna Hali Radość",
+    description:
+      "Największa przestrzeń Hali Radość. Przestronna sala ze sceną, oświetleniem scenicznym i pełną elastycznością aranżacji — od konferencji i gal po koncerty na żywo.",
+    overview: [
+      "Sala koncertowa to największa przestrzeń Hali Radość, łącząca industrialny charakter wnętrza z nowoczesnym zapleczem technicznym i scenicznym.",
+      "Przestronna sala, mieszcząca do 250 osób, wyposażona w ekran LED, nagłośnienie oraz oświetlenie sceniczne, stwarza doskonałe warunki do realizacji wydarzeń muzycznych, biznesowych, kulturalnych i edukacyjnych.",
+      "Elastyczne możliwości aranżacji pozwalają dostosować przestrzeń do indywidualnych potrzeb organizatorów i charakteru wydarzenia.",
+    ],
+    idealFor: [
+      "Koncerty i występy artystyczne",
+      "Konferencje i kongresy",
+      "Eventy i integracje firmowe",
+      "Szkolenia i warsztaty",
+      "Wystawy i wydarzenia kulturalne",
+      "Gale i akcje charytatywne",
+      "Projekcje filmowe",
+      "Produkcje filmowe i fotograficzne",
+    ],
+    technicalSpecs: [
+      "Pojemność sali: do 250 osób",
+      "Ekran LED o wymiarach 6 × 3 m",
+      "System nagłośnienia scenicznego",
+      "System oświetlenia scenicznego",
+      "Scena na podwyższeniu",
+      "Mikrofony przewodowe i bezprzewodowe",
+      "Możliwość indywidualnej aranżacji widowni",
+      "Zaplecze dla artystów i prelegentów (garderoba / green room)",
+      "Dostęp do Wi-Fi i łącza kablowego",
+      "Klimatyzacja, ogrzewanie i wentylacja",
+      "Możliwość zapewnienia obsługi technicznej (lub praca własnej ekipy z opiekunem Hali)",
+      "Dostępność dla osób z niepełnosprawnościami (parter bez barier + przystosowana toaleta)",
+      "Dostęp do miejsc parkingowych i bezpośredni podjazd pod boczne wejście do załadunku",
+    ],
+    floorPlans: [
+      {
+        id: "teatralny",
+        title: "Układ teatralny / konferencyjny",
+        capacityLabel: "Do 250 osób",
+        note: "Ustawienie widowni i sceny dopasujemy do programu wydarzenia.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+      {
+        id: "koncertowy",
+        title: "Układ koncertowy",
+        capacityLabel: "Konfiguracja indywidualna",
+        note: "Otwarta płyta sali ze sceną — aranżacja pod charakter występu.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+      {
+        id: "bankietowy",
+        title: "Układ bankietowy / warsztatowy",
+        capacityLabel: "Konfiguracja indywidualna",
+        note: "Stoły, strefy pracy i komunikacja — układ pod Twój scenariusz.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+    ],
+  },
+  "sale-konferencyjne": {
+    name: "Sale Konferencyjne",
+    shortName: "Sale Konferencyjne",
+    subtitle: "Kameralne sale warsztatowe i breakout",
+    description:
+      "Cztery kameralne sale (do 30 osób każda) na szkolenia, warsztaty, panele równoległe oraz zaplecze dla prelegentów i artystów — z możliwością połączenia sal 3 i 4.",
+    overview: [
+      "Sale konferencyjne Hali Radość to cztery kameralne, wydzielone pomieszczenia — każde do 30 osób — idealne na szkolenia, warsztaty i ścieżki tematyczne towarzyszące większym wydarzeniom.",
+      "Dwie sale wyposażone są w ekrany interaktywne 86\". Sale 3 i 4 można połączyć w jedną większą przestrzeń. Sprawdzają się jako breakout rooms przy konferencjach w Sali Głównej, a także samodzielnie — na spotkania zarządu, sesje strategiczne lub zaplecze VIP.",
+    ],
+    idealFor: [
+      "Szkolenia i warsztaty",
+      "Spotkania zarządu i sesje strategiczne",
+      "Panele równoległe (breakout rooms)",
+      "Zaplecze VIP / pokoje dla prelegentów",
+    ],
+    technicalSpecs: [
+      "4 wydzielone sale konferencyjne obok Sali Głównej",
+      "Pojemność: do 30 osób na salę",
+      "2 sale z ekranami interaktywnymi 86\"",
+      "Możliwość połączenia sal 3 i 4 w jedną większą przestrzeń",
+      "Elastyczna aranżacja mebli (szkoleniowa, U-kształt, warsztatowa)",
+      "Dostęp do Wi-Fi",
+      "Możliwość łączenia z wynajmem Sali Głównej i Foyer",
+    ],
+    floorPlans: [
+      {
+        id: "warsztatowy",
+        title: "Układ warsztatowy / U-kształt",
+        capacityLabel: "Do 30 osób na salę",
+        note: "Układ dopasujemy do wielkości grupy i formatu pracy.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+      {
+        id: "szkoleniowy",
+        title: "Układ szkoleniowy",
+        capacityLabel: "Do 30 osób · sale 3+4 do połączenia",
+        note: "Ustawienie pod prezentacje, szkolenia i ścieżki tematyczne.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+    ],
+  },
+  foyer: {
+    name: "Foyer",
+    shortName: "Foyer",
+    subtitle: "Strefa powitalna i networking",
+    description:
+      "Przestronna strefa wejściowa z industrialnym charakterem — na rejestrację, stoiska partnerów, networking i wystawy.",
+    overview: [
+      "Foyer Hali Radość to przestronna, doświetlona strefa wejściowa z industrialnym charakterem — pierwsze wrażenie Twoich gości.",
+      "Sprawdza się przy rejestracji uczestników, stoiskach partnerskich, networkingu w przerwach oraz kameralnych wystawach fotografii i sztuki. Na miejscu jest wbudowane nagłośnienie.",
+    ],
+    idealFor: [
+      "Rejestracja i powitanie gości",
+      "Strefa Expo / stoiska partnerów",
+      "Networking w przerwach",
+      "Wystawy i ekspozycje",
+    ],
+    technicalSpecs: [
+      "Bezpośrednie wejście z zewnątrz z poziomu parteru",
+      "Industrialna, doświetlona strefa wejściowa",
+      "Wbudowane nagłośnienie",
+      "Elastyczna powierzchnia pod rejestrację i stoiska",
+      "Możliwość łączenia z Salą Główną i Kawiarnią",
+      "Dostępność bez barier (parter)",
+    ],
+    floorPlans: [
+      {
+        id: "expo",
+        title: "Układ stójka / Expo",
+        capacityLabel: "Konfiguracja indywidualna",
+        note: "Rozstaw rejestracji i stoisk dopasujemy do scenariusza wydarzenia.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+    ],
+  },
+  kawiarnia: {
+    name: "Kawiarnia",
+    shortName: "Kawiarnia",
+    subtitle: "Przestrzeń kawiarniana i zaplecze sanitarne",
+    description:
+      "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
+    overview: [
+      "Kawiarnia Hali Radość to przestrzeń kawiarniana z zapleczem sanitarnym — ciepła, gościnna strefa towarzysząca wydarzeniom w obiekcie.",
+      "Na miejscu jest zestaw baristyczny oraz 2 lodówki i zamrażarka. Możliwa jest obsługa baristyczna oraz organizacja przerw kawowych. Catering na wydarzenie realizujemy we współpracy z firmami zewnętrznymi albo poprzez wniesienie własnego cateringu przez organizatora.",
+    ],
+    idealFor: [
+      "Przerwy kawowe przy konferencjach i szkoleniach",
+      "Obsługa baristyczna podczas eventów",
+      "Strefa relaksu dla gości",
+      "Współpraca z cateringiem zewnętrznym lub własnym",
+    ],
+    technicalSpecs: [
+      "Przestrzeń kawiarniana z zapleczem sanitarnym",
+      "Zestaw baristyczny",
+      "2 lodówki i zamrażarka",
+      "Możliwość obsługi baristycznej",
+      "Organizacja przerw kawowych przy wydarzeniach",
+      "Współpraca z cateringiem zewnętrznym lub wniesienie własnego cateringu przez organizatora",
+      "Strefa siedząca / relaksu",
+      "Możliwość łączenia z wynajmem innych stref obiektu",
+    ],
+    floorPlans: [
+      {
+        id: "kawowa",
+        title: "Układ przerwy kawowej",
+        capacityLabel: "Konfiguracja indywidualna",
+        note: "Rozstaw strefy kawowej i siedzeń dopasujemy do liczby gości.",
+        layoutFallbackNote:
+          "Ustawienie sali dopasujemy indywidualnie do charakteru Twojego wydarzenia.",
+      },
+    ],
+  },
+};
+
+const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
+  "sala-glowna": {
+    name: "Concert Hall",
+    shortName: "Concert Hall",
+    subtitle: "Main Hall of Hala Radość",
+    description:
+      "The largest space at Hala Radość. A generous hall with a stage, stage lighting, and full layout flexibility — from conferences and galas to live concerts.",
+    overview: [
+      "The concert hall is the largest space at Hala Radość, combining industrial character with modern technical and stage infrastructure.",
+      "The spacious hall seats up to 250 guests and is equipped with an LED screen, sound system, and stage lighting — ideal for musical, business, cultural, and educational events.",
+      "Flexible layout options let us tailor the space to your programme and the character of your event.",
+    ],
+    idealFor: [
+      "Concerts and live performances",
+      "Conferences and congresses",
+      "Corporate events and team integrations",
+      "Training sessions and workshops",
+      "Exhibitions and cultural events",
+      "Galas and charity events",
+      "Film screenings",
+      "Film and photo productions",
+    ],
+    technicalSpecs: [
+      "Hall capacity: up to 250 guests",
+      "LED screen measuring 6 × 3 m",
+      "Stage sound system",
+      "Stage lighting system",
+      "Raised stage",
+      "Wired and wireless microphones",
+      "Custom audience layout options",
+      "Backstage for artists and speakers (dressing room / green room)",
+      "Wi-Fi and wired connectivity",
+      "Air conditioning, heating, and ventilation",
+      "Optional in-house technical support (or your crew with a Hala technician on site)",
+      "Accessibility (step-free ground floor + adapted restroom)",
+      "Parking access and direct drive-up to the side entrance for load-in",
+    ],
+    floorPlans: [
+      {
+        id: "teatralny",
+        title: "Theater / Conference Layout",
+        capacityLabel: "Up to 250 guests",
+        note: "We will align seating and stage setup with your programme.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+      {
+        id: "koncertowy",
+        title: "Concert Layout",
+        capacityLabel: "Custom configuration",
+        note: "Open floor with stage — layout matched to the performance.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+      {
+        id: "bankietowy",
+        title: "Banquet / Workshop Layout",
+        capacityLabel: "Custom configuration",
+        note: "Tables, work zones, and circulation — layout for your scenario.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+    ],
+  },
+  "sale-konferencyjne": {
+    name: "Conference Rooms",
+    shortName: "Conference Rooms",
+    subtitle: "Intimate workshop & breakout rooms",
+    description:
+      "Four intimate rooms (up to 30 guests each) for training, workshops, parallel tracks, and speaker support — with rooms 3 and 4 available to combine.",
+    overview: [
+      "The conference rooms at Hala Radość are four separate, intimate spaces — each for up to 30 guests — ideal for training, workshops, and thematic tracks alongside larger events.",
+      "Two rooms feature 86\" interactive screens. Rooms 3 and 4 can be combined into one larger space. They work as breakout rooms during Main Hall conferences, or on their own — for board meetings, strategy sessions, or VIP back-of-house.",
+    ],
+    idealFor: [
+      "Training sessions and workshops",
+      "Board meetings and strategy sessions",
+      "Parallel panels (breakout rooms)",
+      "VIP back-of-house / speaker rooms",
+    ],
+    technicalSpecs: [
+      "4 separate conference rooms adjacent to the Main Hall",
+      "Capacity: up to 30 guests per room",
+      "2 rooms with 86\" interactive screens",
+      "Rooms 3 and 4 can be combined into one larger space",
+      "Flexible furniture layouts (classroom, U-shape, workshop)",
+      "Wi-Fi access",
+      "Can be combined with Main Hall and Foyer hire",
+    ],
+    floorPlans: [
+      {
+        id: "warsztatowy",
+        title: "Workshop / U-shape layout",
+        capacityLabel: "Up to 30 guests per room",
+        note: "Layout matched to group size and working format.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+      {
+        id: "szkoleniowy",
+        title: "Training layout",
+        capacityLabel: "Up to 30 guests · rooms 3+4 combinable",
+        note: "Setup for presentations, training, and parallel tracks.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+    ],
+  },
+  foyer: {
+    name: "Foyer",
+    shortName: "Foyer",
+    subtitle: "Welcome & networking zone",
+    description:
+      "A spacious entrance area with industrial character — for registration, partner stands, networking, and exhibitions.",
+    overview: [
+      "The foyer at Hala Radość is a bright entrance zone with industrial character — your guests' first impression.",
+      "Ideal for registration, partner stands, break-time networking, and intimate photography or art displays. Built-in sound system on site.",
+    ],
+    idealFor: [
+      "Guest registration and welcome",
+      "Expo zone / partner stands",
+      "Networking during breaks",
+      "Exhibitions and displays",
+    ],
+    technicalSpecs: [
+      "Direct street-level entrance on the ground floor",
+      "Bright industrial entrance zone",
+      "Built-in sound system",
+      "Flexible space for registration and stands",
+      "Can be combined with Main Hall and Café hire",
+      "Step-free access (ground floor)",
+    ],
+    floorPlans: [
+      {
+        id: "expo",
+        title: "Stand / Expo layout",
+        capacityLabel: "Custom configuration",
+        note: "Registration and stand placement tailored to your event plan.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+    ],
+  },
+  kawiarnia: {
+    name: "Café",
+    shortName: "Café",
+    subtitle: "Café space & sanitary back-of-house",
+    description:
+      "A café space with sanitary back-of-house facilities, optional barista service, coffee breaks, and external or client-provided catering.",
+    overview: [
+      "The café at Hala Radość is a café space with sanitary back-of-house — a warm, welcoming zone alongside events in the venue.",
+      "On site: a barista setup plus 2 refrigerators and a freezer. Optional barista service and coffee breaks are available. Event catering is arranged with external partners or through catering brought in by the organiser.",
+    ],
+    idealFor: [
+      "Coffee breaks during conferences and training",
+      "Barista service during events",
+      "Relaxation zone for guests",
+      "External or client-provided catering",
+    ],
+    technicalSpecs: [
+      "Café space with sanitary back-of-house facilities",
+      "Barista setup",
+      "2 refrigerators and a freezer",
+      "Optional barista service",
+      "Coffee breaks during events",
+      "External catering or catering provided by the organiser",
+      "Seating / relaxation zone",
+      "Can be combined with hire of other zones",
+    ],
+    floorPlans: [
+      {
+        id: "kawowa",
+        title: "Coffee break layout",
+        capacityLabel: "Custom configuration",
+        note: "Coffee and seating zones matched to guest numbers.",
+        layoutFallbackNote:
+          "We will tailor the room setup to the character of your event.",
+      },
+    ],
+  },
+};
+
+const plMessages: Messages = {
+  common: {
+    languageSwitch: "Wybierz język",
+    venueName: "Hala Radość",
+    districtLine: "Stocznia Cesarska · Gdańsk",
+    districtLineLong: "Hala Radość, Stocznia Cesarska, Gdańsk",
+    notSpecified: "nie wskazano",
+    yes: "Tak",
+    no: "Nie",
+    flexible: "elastyczny",
+    none: "brak",
+  },
+  nav: {
+    about: "O nas",
+    spaces: "Przestrzenie",
+    events: "Nasze realizacje",
+    venueHire: "Wynajem",
+    location: "Lokalizacja",
+    contact: "Kontakt",
+    checkAvailability: "Zapytaj o termin",
+    openMenu: "Otwórz menu",
+    closeMenu: "Zamknij menu",
+    mainNav: "Główna nawigacja",
+    mobileNav: "Menu mobilne",
+    homeAria: "Hala Radość — strona główna",
+  },
+  footer: {
+    blurb:
+      "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni — konferencje, koncerty, gale i wydarzenia z energią.",
+    navigation: "Nawigacja",
+    directContact: "Kontakt bezpośredni",
+    openMaps: "Otwórz w Google Maps",
+    socialMedia: "Social Media",
+    privacy: "Polityka prywatności",
+    copyright: "© 2026 Hala Radość · Gdańsk",
+    addressFull:
+      "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Stocznia Cesarska, 80-863 Gdańsk",
+  },
+  home: {
+    hero: {
+      badge: "Stocznia Cesarska · Gdańsk",
+      title: "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni.",
+      subtitle:
+        "Historyczna wręgownia (~800 m²) z zapleczem scenicznym, konferencyjnym i kawiarnianym — na koncerty, konferencje, gale i eventy z energią.",
+      primaryCta: "Zapytaj o termin i wycenę",
+      secondaryCta: "Poznaj przestrzenie",
+    },
+    aboutIntro: {
+      title: "Poznaj nas!",
+      p1: "Hala Radość to nowoczesna, industrialna przestrzeń eventowa w centrum Gdańska na Stoczni Cesarskiej – idealna na koncerty, konferencje, warsztaty, wydarzenia kulturalne, firmowe i społeczne.",
+      p2: "W odrestaurowanej hali stoczniowej tworzymy miejsce pełne życia, pasji i radości – odwiedź nas i wynajmij przestrzeń na swoje wydarzenie!",
+      cta: "Dowiedz się więcej",
+      imageAlt:
+        "Hala Radość — ceglany budynek na terenie Stoczni Cesarskiej w Gdańsku",
+    },
+    spacesGrid: {
+      title: "Przestrzenie Hali Radość",
+      description:
+        "Wynajmij pojedynczą strefę, dowolną kombinację albo cały obiekt — dopasujemy układ do Twojego wydarzenia.",
+      exploreCta: "Zobacz więcej",
+    },
+    realizationsPreview: {
+      title: "Wybrane wydarzenia w Hali Radość",
+      description:
+        "Koncerty, konferencje i spotkania, które już wypełniły nasze przestrzenie.",
+      cta: "Zobacz wydarzenia, które działy się w naszej Hali",
+    },
+  },
+  about: {
+    pageBadge: "Hala Radość",
+    pageTitle: "O nas",
+    pageLead:
+      "Industrialna przestrzeń eventowa w sercu Stoczni Cesarskiej — miejsce, które łączy historię budynku z życiem miasta.",
+    chapterTitle: "Nowy rozdział stoczniowej historii",
+    chapterBody:
+      "W samym sercu Stoczni Cesarskiej w Gdańsku, w przestrzeni naznaczonej wieloletnią historią przemysłu stoczniowego, powstała Hala Radość – miejsce, które łączy przeszłość z teraźniejszością, industrialną architekturę z nowoczesnością, a przede wszystkim ludzi z ich pomysłami.",
+    chapterImageAlt:
+      "Stocznia Cesarska w Gdańsku — kontekst historyczny Hali Radość",
+    historyTitle: "Miejsce z historią",
+    historyParagraphs: [
+      "Hala Radość mieści się w zabytkowym budynku dawnej Stoczni Gdańskiej, oznaczonym numerem 40A. Przestrzeń, znana niegdyś jako Wręgownia, a później jako Hala Wydziału Produkcji Oprzyrządowania i Narzędziownia, przez lata stanowiła część infrastruktury przemysłowej stoczni.",
+      "Jej architektura, charakterystyczna konstrukcja i industrialne wnętrze przypominają o pierwotnym przeznaczeniu budynku i jego związku z historią Gdańska.",
+      "Dziś, wraz z przemianami zachodzącymi na terenach postoczniowych, hala zyskała zupełnie nową funkcję, zachowując jednocześnie swoją autentyczność i niepowtarzalny charakter.",
+    ],
+    visionTitle: "Od wizji do rzeczywistości",
+    visionBody:
+      "U podstaw projektu Hali Radość pojawiła się wizja stworzenia miejsca, które będzie odpowiadało na współczesne potrzeby miasta i jego mieszkańców. Przestrzeni, w której będą mogły spotykać się różne środowiska, pokolenia, inicjatywy i pomysły. Od początku zależało nam na wykorzystaniu potencjału historycznego budynku i nadaniu mu nowej funkcji. Chcieliśmy stworzyć wielofunkcyjną przestrzeń społeczno-kulturalną, która będzie sprzyjała organizacji wydarzeń, rozwojowi kultury, działalności biznesowej i budowaniu relacji.\n\nRealizacja tej wizji wymagała kompleksowego procesu adaptacji – od przygotowania dokumentacji i projektów architektonicznych, przez prace remontowe, aż po wyposażenie i aranżację wnętrz. Jednym z najważniejszych założeń było zachowanie równowagi pomiędzy autentycznym, industrialnym charakterem budynku a nowoczesnością i funkcjonalnością przestrzeni.\n\nPowstanie Hali Radość to efekt wielu miesięcy pracy, wspólnego zaangażowania, pasji i dbałości o szczegóły. W realizację projektu zaangażowało się wiele osób, które swoimi umiejętnościami, doświadczeniem i pracą przyczyniły się do przemiany tego miejsca.\n\nW 2025 roku wizja stała się rzeczywistością. Dawna hala przemysłowa zyskała nowe życie, stając się nowoczesną, wielofunkcyjną przestrzenią spotkań i wydarzeń, która wpisuje się w zmieniający się krajobraz postoczniowego Gdańska.\n\nDziś Hala Radość to przestrzeń otwarta na biznes, kulturę, kreatywność i inicjatywy społeczne. Miejsce, w którym mogą odbywać się konferencje, koncerty, szkolenia, warsztaty, wystawy i projekty artystyczne. Chcemy, aby każde kolejne wydarzenie było częścią nowej historii tego budynku.\n\nRewitalizacja to dla nas coś więcej niż odnowienie historycznych murów. To nadanie im nowego znaczenia, przywrócenie życia i stworzenie przestrzeni, która będzie służyć ludziom przez kolejne lata.",
+    sundayNote:
+      "Od poniedziałku do soboty Hala służy wydarzeniom komercyjnym i kulturalnym, a w niedziele rano odbywają się tu spotkania Kościoła Radość.",
+    archiveTitle: "Przemiana miejsca",
+    archiveLead: "Od industrialnej wręgowni do żywej przestrzeni eventowej.",
+    highlightsTitle: "Co wyróżnia Halę Radość?",
+    highlights: [
+      "Bezpośrednie wejście z zewnątrz z poziomu parteru (bez przechodzenia przez galerię handlową).",
+      "Wszystko na jednym poziomie — pełna dostępność bez barier (podjazd) i w pełni przystosowana toaleta dla osób z niepełnosprawnościami.",
+      "Wygodny podjazd autem lub busem pod oba wejścia (główne do Foyer oraz boczne prowadzące bezpośrednio na Salę Główną).",
+      "Wysoki sufit w Sali Głównej — dużo przestrzeni, oddechu i swobody realizacji scenicznej.",
+      "Elastyczny wynajem pojedynczej strefy lub dowolnej kombinacji + bezpłatna wizja lokalna przed rezerwacją.",
+    ],
+    ctaTitle: "Zobacz przestrzenie i zapytaj o termin",
+    ctaBody:
+      "Porównaj strefy obiektu albo od razu wyślij zapytanie o wynajem.",
+    ctaSpaces: "Przestrzenie",
+    ctaInquiry: "Zapytaj o termin",
+  },
+  spacesPage: {
+    heroTitle: "Cztery strefy. Jedna elastyczna hala eventowa.",
+    heroSubtitle:
+      "Wynajmij pojedynczą przestrzeń, dowolną kombinację albo cały obiekt — dopasujemy układ do Twojego wydarzenia.",
+    heroMeta: "Sala · Foyer · Konferencje · Kawiarnia",
+    exploreDetails: "Zobacz szczegóły",
+  },
+  spacesUi: {
+    breadcrumbAria: "Okruszki",
+    breadcrumbSpaces: "Przestrzenie",
+    spaceSwitcherAria: "Szybkie przełączanie stref",
+    photoGallery: "Zdjęcia przestrzeni",
+    floorPlans: "Rzuty i układy sali",
+    floorPlansLead:
+      "Wybrane scenariusze aranżacji — ustawienie sali dopasujemy do charakteru Twojego wydarzenia.",
+    layoutLabel: "Układ",
+    idealFor: "Idealne na wynajem",
+    viewPastEvents: "Zobacz nasze realizacje",
+    technicalSpecs: "Informacje techniczne",
+    bookDatePrefix: "Zarezerwuj termin —",
+    bookDateBody:
+      "Możesz wynająć samą tę strefę albo połączyć ją z innymi przestrzeniami obiektu. Przed rezerwacją chętnie umówimy bezpłatną wizję lokalną.",
+    inquireAboutSpace: "Zapytaj o tę przestrzeń",
+    zoom: "Powiększ",
+    floorPlanAltSuffix: "rzut",
+  },
+  spaceContent: plSpaceContent,
+  realizationsPage: {
+    heroTitle: "Realizacje w Hali Radość",
+    heroSubtitle:
+      "Od konferencji międzynarodowych po koncerty na żywo i wydarzenia miejskie w Stoczni Cesarskiej — dowód, że obiekt żyje.",
+    heroMeta: "Konferencje · Koncerty · Kultura · Warsztaty",
+  },
+  realizations: {
+    categories: {
+      wszystkie: "Wszystkie",
+      konferencje: "Konferencje",
+      koncerty: "Koncerty",
+      kultura: "Kultura i Miasto",
+      warsztaty: "Warsztaty",
+      spotkania: "Spotkania kameralne",
+    },
+    categoryFilterAria: "Filtr kategorii realizacji",
+    viewPhotos: "Zobacz zdjęcia",
+    closeGallery: "Zamknij galerię",
+    inquireSimilar: "Zapytaj o podobne wydarzenie",
+    emptyCategory: "Brak realizacji w tej kategorii.",
+    items: {
+      "koncert-michala-krola": {
+        title: "Koncert Michała Króla",
+        categoryLabel: "Koncerty",
+        summary:
+          "Wieczór muzyczny na scenie Sali Koncertowej — pełna widownia i klimat industrialnego wnętrza.",
+        fullDescription:
+          "Koncert Michała Króla w Sali Koncertowej Hali Radość. Scena, oświetlenie i nagłośnienie obiektu stworzyły ciepłą, kameralną atmosferę wieczoru muzycznego. Goście korzystali także ze strefy foyer i kawiarnianej w przerwie.",
+        format: "Koncert / widowisko",
+        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
+        scale: "średnia–duża",
+      },
+      "ukraine-recovery": {
+        title: "Event Ukraina / UkraineRecovery",
+        categoryLabel: "Konferencje",
+        summary:
+          "Duża konferencja z obsługą multimedialną, rejestracją w foyer i strefą networkingową.",
+        fullDescription:
+          "Wydarzenie UkraineRecovery zgromadziło gości w Sali Koncertowej z pełnym zapleczem scenicznym i multimedialnym. Foyer służyło rejestracji i networkingowi, a przestrzeń kawiarniana — przerwom kawowym między sesjami.",
+        format: "Konferencja / kongres",
+        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
+        scale: "duża / międzynarodowa",
+      },
+      "konferencja-psychologiczna": {
+        title: "Konferencja Psychologiczna",
+        categoryLabel: "Konferencje",
+        summary:
+          "Format konferencyjny z panelem w sali głównej i ścieżkami warsztatowymi w salach bocznych.",
+        fullDescription:
+          "Konferencja psychologiczna połączyła wykłady w Sali Koncertowej z kameralnymi sesjami w salach konferencyjnych. Uczestnicy korzystali z foyer przy rejestracji oraz z przestrzeni kawiarnianej podczas przerw.",
+        format: "Konferencja / warsztaty",
+        zones: [
+          "Sala Koncertowa",
+          "Sale Konferencyjne",
+          "Foyer",
+          "Kawiarnia",
+        ],
+        scale: "średnia–duża",
+      },
+      "koncert-tomasza-zoltko": {
+        title: "Koncert Tomasza Żółtko",
+        categoryLabel: "Koncerty",
+        summary:
+          "Koncert na żywo z pełnym zapleczem scenicznym Hali Radość i gościnną atmosferą foyer.",
+        fullDescription:
+          "Koncert Tomasza Żółtko wypełnił Salę Koncertową energią występu na żywo. Obiekt zapewnił scenę, nagłośnienie i oświetlenie, a foyer i przestrzeń kawiarniana dopełniły wieczór przed i po występie.",
+        format: "Koncert / widowisko",
+        zones: ["Sala Koncertowa", "Foyer", "Kawiarnia"],
+        scale: "średnia–duża",
+      },
+      "festyn-dzien-dziecka": {
+        title: "Festyn na Dzień Dziecka",
+        categoryLabel: "Kultura i Miasto",
+        summary:
+          "Otwarte wydarzenie rodzinne wpisane w życie Stoczni Cesarskiej i lokalnej społeczności.",
+        fullDescription:
+          "Festyn na Dzień Dziecka otworzył przestrzenie Hali Radość na rodziny i mieszkańców. Sala Koncertowa, foyer i sale boczne pracowały jako strefy atrakcji, spotkań i wspólnej zabawy w industrialnym klimacie obiektu.",
+        format: "Wydarzenie miejskie / rodzinne",
+        zones: ["Sala Koncertowa", "Foyer", "Sale Konferencyjne"],
+        scale: "otwarte / miejskie",
+      },
+      "kameralne-przyjecie-babyshower": {
+        title: "Kameralne przyjęcie / Babyshower",
+        categoryLabel: "Spotkania kameralne",
+        summary:
+          "Ciepłe, kameralne przyjęcie w salach bocznych i przestrzeni kawiarnianej — bez hotelowego chłodu.",
+        fullDescription:
+          "Babyshower w kameralnej aranżacji sal konferencyjnych i przestrzeni kawiarnianej. Elastyczny układ mebli, możliwość cateringu zewnętrznego lub własnego oraz przyjazna atmosfera wyróżniają Halę Radość na tle typowych sal hotelowych.",
+        format: "Spotkanie kameralne",
+        zones: ["Sale Konferencyjne", "Kawiarnia"],
+        scale: "kameralna",
+      },
+    },
+  },
+  inquiry: {
+    heading: "Konfigurator zapytania o event",
+    description:
+      "Trzy krótkie kroki — gotowy brief zamiast pustego maila. Zajmuje około 45 sekund.",
+    steps: { event: "Wydarzenie", spaces: "Przestrzenie", contact: "Kontakt" },
+    whatPlanning: "Co planujesz?",
+    guestCount: "Szacowana liczba gości",
+    whichSpaces: "Jakie strefy potrzebujesz?",
+    extraSupport: "Dodatkowe wsparcie",
+    preferredDate: "Preferowany termin",
+    flexibleDate: "Termin elastyczny",
+    preferredHours: "Preferowane godziny",
+    hoursPlaceholder: "np. 09:00 – 17:00",
+    flexibleHours: "Godziny elastyczne",
+    siteVisitLabel:
+      "Chcę umówić bezpłatną wizję lokalną przed rezerwacją",
+    siteVisitHint:
+      "Pokażemy obiekt i wspólnie dopasujemy układ stref.",
+    fields: {
+      fullName: "Imię i nazwisko",
+      organization: "Firma / Organizacja (opcjonalnie)",
+      email: "E-mail",
+      phone: "Telefon",
+      notes: "Uwagi (opcjonalnie)",
+      notesPlaceholder:
+        "Np. wizja lokalna, rider techniczny, catering...",
+    },
+    consentBefore: "Wyrażam zgodę na kontakt w sprawie tego zapytania. Szczegóły w ",
+    consentLink: "Polityce prywatności",
+    consentAfter: ".",
+    briefTitle: "Twój brief wydarzenia",
+    briefLabels: {
+      type: "Typ",
+      guests: "Goście",
+      zones: "Strefy",
+      extras: "Dodatki",
+      date: "Termin",
+      hours: "Godziny",
+      siteVisit: "Wizja lokalna",
+      contact: "Kontakt",
+      email: "E-mail",
+    },
+    briefHeader: "Zapytanie o wynajem — Hala Radość",
+    briefFlexibleDate: "termin elastyczny",
+    briefFlexibleHours: "Godziny elastyczne",
+    mailtoSubject: "Zapytanie o wynajem — Hala Radość",
+    responseTime: "Odpowiadamy zwykle w ciągu 24 godzin roboczych.",
+    successTitle: "Dziękujemy — brief jest gotowy",
+    successDemo:
+      "Tryb podglądu: skopiuj brief lub otwórz go w programie pocztowym. Na wersji produkcyjnej zapytanie trafia automatycznie na kontakt@halaradosc.pl.",
+    copied: "Skopiowano",
+    copyBrief: "Skopiuj treść zapytania",
+    openMailto: "Otwórz w programie pocztowym",
+    sendAnother: "Wyślij kolejne zapytanie",
+    back: "Wstecz",
+    next: "Dalej",
+    submit: "Wyślij zapytanie o dostępność",
+    submitting: "Wysyłanie…",
+    errors: {
+      eventType: "Wybierz typ wydarzenia.",
+      guestRange: "Wybierz liczbę gości.",
+      spaces: "Wybierz przynajmniej jedną strefę.",
+      preferredDate: "Podaj datę albo zaznacz termin elastyczny.",
+      preferredHours:
+        "Podaj preferowane godziny albo zaznacz godziny elastyczne.",
+      fullName: "Podaj imię i nazwisko.",
+      email: "Podaj poprawny adres e-mail.",
+      phone: "Podaj numer telefonu.",
+      consent: "Wymagana zgoda na kontakt.",
+      form: "Nie udało się wysłać zapytania.",
+      copyFailed: "Nie udało się skopiować — zaznacz tekst ręcznie.",
+    },
+    eventTypes: {
+      konferencja: {
+        label: "Konferencja / Kongres",
+        description: "Scena, multimedia, foyer na rejestrację",
+      },
+      koncert: {
+        label: "Koncert / Widowisko",
+        description: "Scena, światło, akustyka na żywo",
+      },
+      szkolenie: {
+        label: "Szkolenie / Warsztat",
+        description: "Sale boczne, kawa, kameralny klimat",
+      },
+      gala: {
+        label: "Gala / Bankiet",
+        description: "Układ stołów, kawiarnia, atmosfera",
+      },
+      wystawa: {
+        label: "Wystawa / Inne",
+        description: "Foyer, Expo, formaty otwarte",
+      },
+    },
+    guestRanges: {
+      "do-50": "do 50",
+      "50-150": "50–150",
+      "150-300": "150–300",
+      "300-plus": "300+",
+    },
+    spaceOptions: {
+      "sala-glowna": "Sala Koncertowa",
+      "sale-konferencyjne": "Sale Konferencyjne",
+      foyer: "Foyer / Strefa Expo",
+      kawiarnia: "Kawiarnia / Przerwa kawowa",
+    },
+    extras: {
+      naglosnienie: "Nagłośnienie i oświetlenie",
+      obsluga: "Obsługa techniczna / realizator",
+      streaming: "Transmisja online / streaming",
+      catering: "Wsparcie cateringowe",
+    },
+  },
+  location: {
+    title: "Dojazd — Stocznia Cesarska",
+    lead: "Hala Radość, Stocznia Cesarska, Gdańsk",
+    driversLabel: "Dla kierowców i pieszych: ",
+    drivers:
+      "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 / ul. Odlewników (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS). Bezpośrednie wejście z poziomu ulicy — cały obiekt na parterze bez barier, z przystosowaną toaletą. Podjazd autem lub busem zarówno pod główne wejście do Foyer, jak i pod boczne wejście techniczne / ewakuacyjne prosto na Salę Główną.",
+    transitLabel: "Komunikacja: ",
+    transit:
+      "Ok. 8–10 min pieszo z przystanku SKM Gdańsk Stocznia oraz ok. 15 min z dworca Gdańsk Główny; blisko przystanków tramwajowych (Brama Oliwska / Jana z Kolna).",
+    parkingLabel: "Parking: ",
+    parking:
+      "Parkingi na terenie Stoczni Cesarskiej i w okolicach ECS — szczegóły chętnie podpowiemy przy rezerwacji.",
+    openMaps: "Otwórz nawigację Google Maps",
+    mapIframeTitle:
+      "Mapa dojazdu do Hali Radość — Stocznia Cesarska, Gdańsk",
+    faqTitle: "Najczęstsze pytania",
+  },
+  faq: {
+    "wynajem-stref": {
+      question:
+        "Czy muszę wynająć całą Halę, czy mogę wybrać pojedynczą strefę?",
+      answer:
+        "Nie trzeba brać całego obiektu. Możesz wynająć pojedynczą strefę albo dowolną kombinację: Salę Koncertową, Sale Konferencyjne, Foyer i Kawiarnię — dopasujemy układ do Twojego wydarzenia.",
+    },
+    "dostepnosc-profil": {
+      question: "W jakie dni i na jakie wydarzenia jest dostępna Hala?",
+      answer:
+        "Hala jest dostępna od poniedziałku do soboty oraz w wybrane niedzielne popołudnia (od ok. 15:00–16:00). Przyjmujemy koncerty, konferencje, szkolenia, targi, spotkania i kulturalne integracje firmowe. Nie organizujemy głośnych imprez alkoholowych ani tanecznych do późnej nocy — m.in. ze względu na wykładzinę w Sali Głównej i niedzielny rytm obiektu.",
+    },
+    technika: {
+      question: "Jak wygląda obsługa techniczna i zaplecze obiektu?",
+      answer:
+        "Możesz skorzystać z realizatora Hali (opcja dodatkowo płatna) albo przyjechać z własną ekipą — zawsze w obecności opiekuna technicznego Hali. Na miejscu są Wi-Fi i łącze kablowe, klimatyzacja, ogrzewanie oraz garderoba / green room dla artystów i prelegentów.",
+    },
+    "kawa-catering": {
+      question: "Jak wygląda kwestia kawiarni i cateringu?",
+      answer:
+        "Kawiarnia to przestrzeń kawiarniana z zapleczem sanitarnym. Możliwa jest obsługa baristyczna, organizacja przerw kawowych oraz współpraca z cateringiem zewnętrznym albo wniesienie własnego cateringu przez organizatora — szczegóły ustalamy indywidualnie.",
+    },
+    "wizja-lokalna": {
+      question: "Czy można obejrzeć Halę przed rezerwacją (wizja lokalna)?",
+      answer:
+        "Tak — wizja lokalna przed rezerwacją jest bezpłatna. Pokażemy obiekt, omówimy możliwości aranżacji i wspólnie dopasujemy układ stref do Twojego wydarzenia. Wystarczy zaznaczyć to w konfiguratorze albo napisać / zadzwonić.",
+    },
+    "wycena-terminy": {
+      question: "Dlaczego nie ma publicznego cennika ani kalendarza?",
+      answer:
+        "Każde wydarzenie wyceniamy indywidualnie — zależnie od wybranej strefy, czasu, techniki i zaplecza. Terminy też uzgadniamy elastycznie, dlatego nie publikujemy sztywnego cennika ani otwartego kalendarza. Najszybciej sprawdzisz dostępność przez konfigurator zapytania.",
+    },
+  },
+  kontakt: {
+    title: "Porozmawiajmy o Twoim wydarzeniu",
+    subtitle:
+      "Wypełnij konfigurator albo napisz / zadzwoń bezpośrednio. Chętnie umówimy wizję lokalną przy kawie.",
+    fillInquiry: "Wypełnij zapytanie",
+    callUs: "Zadzwoń",
+    email: "E-mail",
+    phone: "Telefon",
+    address: "Adres",
+    districtMeta: "Stocznia Cesarska · Gdańsk",
+  },
+  privacy: {
+    title: "Polityka prywatności",
+    // TODO: Ania/biuro — oficjalne dane administratora RODO (pełna nazwa podmiotu, NIP/KRS, adres siedziby)
+    intro:
+      "Administratorem danych przekazanych przez formularz zapytania na stronie halaradosc.pl jest Hala Radość, kontakt: kontakt@halaradosc.pl.",
+    whatDataTitle: "Jakie dane zbieramy?",
+    whatDataBody:
+      "Imię i nazwisko, adres e-mail, numer telefonu, nazwa organizacji (opcjonalnie) oraz treść zapytania o wynajem (typ wydarzenia, liczba gości, wybrane strefy, termin, uwagi).",
+    purposeTitle: "W jakim celu?",
+    purposeBody:
+      "Wyłącznie w celu odpowiedzi na zapytanie o dostępność i wycenę wynajmu Hali Radość oraz — jeśli wyrazisz zgodę — kontaktu związanego z organizacją wydarzenia.",
+    basisTitle: "Podstawa i okres",
+    basisBody:
+      "Przetwarzanie odbywa się na podstawie zgody oraz prawnie uzasadnionego interesu (obsługa zapytań B2B). Dane przechowujemy przez okres niezbędny do obsługi zapytania i ewentualnej współpracy, nie dłużej niż wymagają przepisy.",
+    rightsTitle: "Twoje prawa",
+    rightsBody:
+      "Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania oraz cofnięcia zgody. W sprawie realizacji praw napisz na",
+    disclaimer:
+      "Niniejsza polityka ma charakter uproszczony i może zostać uzupełniona po wdrożeniu produkcyjnym wspólnie z biurem Hali Radość.",
+  },
+  lightbox: {
+    close: "Zamknij",
+    previous: "Poprzednie zdjęcie",
+    next: "Następne zdjęcie",
+    dialogLabel: "Powiększone zdjęcie",
+  },
+};
+
+const enMessages: Messages = {
+  common: {
+    languageSwitch: "Choose language",
+    venueName: "Hala Radość",
+    districtLine: "Imperial Shipyard · Gdańsk",
+    districtLineLong:
+      "Hala Radość, Imperial Shipyard (Stocznia Cesarska), Gdańsk",
+    notSpecified: "not specified",
+    yes: "Yes",
+    no: "No",
+    flexible: "flexible",
+    none: "none",
+  },
+  nav: {
+    about: "About Us",
+    spaces: "Spaces",
+    events: "Our Events",
+    venueHire: "Venue Hire",
+    location: "Location",
+    contact: "Contact",
+    checkAvailability: "Check availability",
+    openMenu: "Open menu",
+    closeMenu: "Close menu",
+    mainNav: "Main navigation",
+    mobileNav: "Mobile menu",
+    homeAria: "Hala Radość — home",
+  },
+  footer: {
+    blurb:
+      "An industrial event venue in the heart of Gdańsk's Imperial Shipyard — for conferences, concerts, galas, and vibrant gatherings.",
+    navigation: "Navigation",
+    directContact: "Direct contact",
+    openMaps: "Open in Google Maps",
+    socialMedia: "Social Media",
+    privacy: "Privacy Policy",
+    copyright: "© 2026 Hala Radość · Gdańsk",
+    addressFull:
+      "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Imperial Shipyard (Stocznia Cesarska), 80-863 Gdańsk",
+  },
+  home: {
+    hero: {
+      badge: "Imperial Shipyard · Gdańsk",
+      title:
+        "An industrial event venue in the heart of Gdańsk's Imperial Shipyard.",
+      subtitle:
+        "A historic shipyard hall (~800 m²) with stage, conference, and café facilities — built for concerts, conferences, galas, and high-energy events.",
+      primaryCta: "Request a date & quote",
+      secondaryCta: "Explore spaces",
+    },
+    aboutIntro: {
+      title: "Get to know us",
+      p1: "Hala Radość is a modern, industrial event space in the heart of Gdańsk's Imperial Shipyard – ideal for concerts, conferences, workshops, as well as cultural, corporate, and community events.",
+      p2: "Inside a restored shipyard hall, we create a place full of life, passion, and joy – visit us and book the space for your next event!",
+      cta: "Learn more",
+      imageAlt:
+        "Hala Radość — brick building at the Imperial Shipyard in Gdańsk",
+    },
+    spacesGrid: {
+      title: "Spaces at Hala Radość",
+      description:
+        "Industrial architecture, modern equipment, and versatile interiors let us tailor Hala Radość to the character and needs of your event. Explore our spaces and find the ideal setting for your ideas.",
+      exploreCta: "Explore space",
+    },
+    realizationsPreview: {
+      title: "Events we have hosted",
+      description:
+        "Every event brings a new character to our space. See how diverse initiatives, ideas, and stage setups come to life at Hala Radość. Explore our past events and get inspired.",
+      cta: "See events hosted in our hall",
+    },
+  },
+  about: {
+    pageBadge: "Hala Radość",
+    pageTitle: "About Us",
+    pageLead:
+      "Industrial event venue in the heart of the Imperial Shipyard — a place connecting the building's history with city life.",
+    chapterTitle: "A new chapter of shipyard history",
+    chapterBody:
+      "In the very heart of Gdańsk's Imperial Shipyard, in a place shaped by decades of shipbuilding industry, Hala Radość was born — connecting past and present, industrial architecture with modernity, and above all people with their ideas.",
+    chapterImageAlt:
+      "Imperial Shipyard in Gdańsk — historical context of Hala Radość",
+    historyTitle: "A place with history",
+    historyParagraphs: [
+      "Hala Radość occupies a historic building of the former Gdańsk Shipyard, designated Building 40A. Once known as the Framing Hall (Wręgownia), later the Tooling Production and Toolroom hall, for many years it formed part of the shipyard's industrial infrastructure.",
+      "Its architecture, distinctive structure, and industrial interior recall the building's original purpose and its link to Gdańsk's history.",
+      "Today, as the post-shipyard area transforms, the hall has gained an entirely new function while keeping its authenticity and unique character.",
+    ],
+    visionTitle: "From vision to reality",
+    visionBody:
+      "The Hala Radość project began with a vision of a place that meets the contemporary needs of the city and its residents — where different communities, generations, initiatives, and ideas can meet. From the start we wanted to unlock the historic building's potential and give it a new role: a multifunctional community and cultural space for events, culture, business, and relationships.\n\nRealising that vision required a comprehensive adaptation — from documentation and architectural design, through renovation works, to fitting out and furnishing the interiors. One of the key principles was keeping the balance between the building's authentic industrial character and modern, functional space.\n\nHala Radość is the result of many months of work, shared commitment, passion, and attention to detail. Many people contributed their skills, experience, and labour to transform this place.\n\nIn 2025 the vision became reality. The former industrial hall gained new life as a modern, multifunctional venue for meetings and events — part of the changing landscape of post-shipyard Gdańsk.\n\nToday Hala Radość is open to business, culture, creativity, and community initiatives. A place for conferences, concerts, training sessions, workshops, exhibitions, and artistic projects. We want every next event to become part of this building's new story.\n\nFor us, revitalisation is more than restoring historic walls. It means giving them new meaning, bringing life back, and creating a space that will serve people for years to come.",
+    sundayNote:
+      "From Monday to Saturday, the hall hosts commercial and cultural events; on Sunday mornings, it is home to Kościół Radość gatherings.",
+    archiveTitle: "Transformation of the space",
+    archiveLead: "From industrial framing hall to a living event venue.",
+    highlightsTitle: "What sets Hala Radość apart?",
+    highlights: [
+      "Direct street-level entrance on the ground floor (no shopping gallery to pass through).",
+      "Everything on one level — full step-free access (drive-up) and a fully adapted accessible restroom.",
+      "Convenient car or bus access to both entrances (main Foyer entrance and the side entrance leading straight to the Main Hall).",
+      "High ceiling in the Main Hall — room to breathe and freedom for stage production.",
+      "Flexible hire of a single zone or any combination + complimentary site visit before booking.",
+    ],
+    ctaTitle: "Explore spaces and request a date",
+    ctaBody:
+      "Compare the venue's zones or send a hire inquiry straight away.",
+    ctaSpaces: "Spaces",
+    ctaInquiry: "Request a date",
+  },
+  spacesPage: {
+    heroTitle: "Four zones. One flexible event hall.",
+    heroSubtitle:
+      "Hire a single space, any combination, or the whole venue — we will tailor the layout to your event.",
+    heroMeta: "Hall · Foyer · Conferences · Café",
+    exploreDetails: "Explore details",
+  },
+  spacesUi: {
+    breadcrumbAria: "Breadcrumb",
+    breadcrumbSpaces: "Spaces",
+    spaceSwitcherAria: "Quick zone switcher",
+    photoGallery: "Space photos",
+    floorPlans: "Floor plans & layouts",
+    floorPlansLead:
+      "Selected layout scenarios — we will tailor the room setup to your event.",
+    layoutLabel: "Layout",
+    idealFor: "Ideal for hire",
+    viewPastEvents: "See our events",
+    technicalSpecs: "Technical information",
+    bookDatePrefix: "Book a date —",
+    bookDateBody:
+      "You can hire this zone alone or combine it with other spaces. We are happy to arrange a complimentary site visit before booking.",
+    inquireAboutSpace: "Inquire about this space",
+    zoom: "Zoom",
+    floorPlanAltSuffix: "floor plan",
+  },
+  spaceContent: enSpaceContent,
+  realizationsPage: {
+    heroTitle: "Events at Hala Radość",
+    heroSubtitle:
+      "From international conferences to live concerts and city events at the Imperial Shipyard — proof the venue is alive.",
+    heroMeta: "Conferences · Concerts · Culture · Workshops",
+  },
+  realizations: {
+    categories: {
+      wszystkie: "All",
+      konferencje: "Conferences",
+      koncerty: "Concerts",
+      kultura: "Culture & City",
+      warsztaty: "Workshops",
+      spotkania: "Intimate Gatherings",
+    },
+    categoryFilterAria: "Event category filter",
+    viewPhotos: "View photos",
+    closeGallery: "Close gallery",
+    inquireSimilar: "Inquire about a similar event",
+    emptyCategory: "No events in this category.",
+    items: {
+      "koncert-michala-krola": {
+        title: "Michał Król Concert",
+        categoryLabel: "Concerts",
+        summary:
+          "A musical evening on the Concert Hall stage — a full audience and the atmosphere of industrial interiors.",
+        fullDescription:
+          "Michał Król's concert in the Concert Hall at Hala Radość. The venue's stage, lighting, and sound created a warm, intimate musical atmosphere. Guests also used the foyer and café zones during the break.",
+        format: "Concert / live show",
+        zones: ["Concert Hall", "Foyer", "Café"],
+        scale: "medium–large",
+      },
+      "ukraine-recovery": {
+        title: "UkraineRecovery Event",
+        categoryLabel: "Conferences",
+        summary:
+          "A large conference with multimedia support, foyer registration, and a networking area.",
+        fullDescription:
+          "The UkraineRecovery event brought guests to the Concert Hall with full stage and multimedia infrastructure. The foyer hosted registration and networking; the café space served coffee breaks between sessions.",
+        format: "Conference / congress",
+        zones: ["Concert Hall", "Foyer", "Café"],
+        scale: "large / international",
+      },
+      "konferencja-psychologiczna": {
+        title: "Psychology Conference",
+        categoryLabel: "Conferences",
+        summary:
+          "Conference format with a main-hall panel and workshop tracks in side rooms.",
+        fullDescription:
+          "The psychology conference combined lectures in the Concert Hall with intimate sessions in the conference rooms. Participants used the foyer for registration and the café space during breaks.",
+        format: "Conference / workshops",
+        zones: ["Concert Hall", "Conference Rooms", "Foyer", "Café"],
+        scale: "medium–large",
+      },
+      "koncert-tomasza-zoltko": {
+        title: "Tomasz Żółtko Concert",
+        categoryLabel: "Concerts",
+        summary:
+          "A live concert with full stage infrastructure at Hala Radość and a welcoming foyer atmosphere.",
+        fullDescription:
+          "Tomasz Żółtko's concert filled the Concert Hall with live performance energy. The venue provided stage, sound, and lighting; foyer and café spaces rounded off the evening before and after the show.",
+        format: "Concert / live show",
+        zones: ["Concert Hall", "Foyer", "Café"],
+        scale: "medium–large",
+      },
+      "festyn-dzien-dziecka": {
+        title: "Children's Day Festival",
+        categoryLabel: "Culture & City",
+        summary:
+          "An open family event rooted in Imperial Shipyard life and the local community.",
+        fullDescription:
+          "The Children's Day festival opened Hala Radość to families and residents. The Concert Hall, foyer, and side rooms worked as zones for attractions, meetings, and shared fun in the venue's industrial setting.",
+        format: "City / family event",
+        zones: ["Concert Hall", "Foyer", "Conference Rooms"],
+        scale: "open / city-wide",
+      },
+      "kameralne-przyjecie-babyshower": {
+        title: "Intimate Gathering / Baby Shower",
+        categoryLabel: "Intimate Gatherings",
+        summary:
+          "A warm, intimate celebration in side rooms and the café space — without hotel formality.",
+        fullDescription:
+          "A baby shower in an intimate setup of conference rooms and the café space. Flexible furniture layout, external or own catering, and a friendly atmosphere set Hala Radość apart from typical hotel function rooms.",
+        format: "Intimate gathering",
+        zones: ["Conference Rooms", "Café"],
+        scale: "intimate",
+      },
+    },
+  },
+  inquiry: {
+    heading: "Event inquiry configurator",
+    description:
+      "Three quick steps — a ready brief instead of a blank email. Takes about 45 seconds.",
+    steps: { event: "Event", spaces: "Spaces", contact: "Contact" },
+    whatPlanning: "What are you planning?",
+    guestCount: "Estimated number of guests",
+    whichSpaces: "Which zones do you need?",
+    extraSupport: "Additional support",
+    preferredDate: "Preferred date",
+    flexibleDate: "Flexible date",
+    preferredHours: "Preferred hours",
+    hoursPlaceholder: "e.g. 09:00 – 17:00",
+    flexibleHours: "Flexible hours",
+    siteVisitLabel:
+      "I would like a complimentary site visit before booking",
+    siteVisitHint: "We will show you the venue and align zones to your event.",
+    fields: {
+      fullName: "Full name",
+      organization: "Company / organisation (optional)",
+      email: "Email",
+      phone: "Phone",
+      notes: "Notes (optional)",
+      notesPlaceholder:
+        "E.g. site visit, technical rider, catering...",
+    },
+    consentBefore:
+      "I agree to be contacted about this inquiry. Details in the ",
+    consentLink: "Privacy Policy",
+    consentAfter: ".",
+    briefTitle: "Your event brief",
+    briefLabels: {
+      type: "Type",
+      guests: "Guests",
+      zones: "Zones",
+      extras: "Extras",
+      date: "Date",
+      hours: "Hours",
+      siteVisit: "Site visit",
+      contact: "Contact",
+      email: "Email",
+    },
+    briefHeader: "Venue hire inquiry — Hala Radość",
+    briefFlexibleDate: "flexible date",
+    briefFlexibleHours: "Flexible hours",
+    mailtoSubject: "Venue hire inquiry — Hala Radość",
+    responseTime: "We usually reply within one business day.",
+    successTitle: "Thank you — your brief is ready",
+    successDemo:
+      "Preview mode: copy the brief or open it in your mail app. On the live site, inquiries are sent automatically to kontakt@halaradosc.pl.",
+    copied: "Copied",
+    copyBrief: "Copy inquiry text",
+    openMailto: "Open in mail app",
+    sendAnother: "Send another inquiry",
+    back: "Back",
+    next: "Next",
+    submit: "Submit availability request",
+    submitting: "Sending…",
+    errors: {
+      eventType: "Select an event type.",
+      guestRange: "Select a guest count.",
+      spaces: "Select at least one zone.",
+      preferredDate: "Enter a date or choose flexible date.",
+      preferredHours: "Enter preferred hours or choose flexible hours.",
+      fullName: "Enter your full name.",
+      email: "Enter a valid email address.",
+      phone: "Enter your phone number.",
+      consent: "Consent is required.",
+      form: "Could not send the inquiry.",
+      copyFailed: "Could not copy — please select the text manually.",
+    },
+    eventTypes: {
+      konferencja: {
+        label: "Conference / Congress",
+        description: "Stage, multimedia, foyer for registration",
+      },
+      koncert: {
+        label: "Concert / Live show",
+        description: "Stage, lighting, live sound",
+      },
+      szkolenie: {
+        label: "Training / Workshop",
+        description: "Side rooms, coffee, intimate setting",
+      },
+      gala: {
+        label: "Gala / Banquet",
+        description: "Table layout, café, atmosphere",
+      },
+      wystawa: {
+        label: "Exhibition / Other",
+        description: "Foyer, expo, open formats",
+      },
+    },
+    guestRanges: {
+      "do-50": "Up to 50",
+      "50-150": "50–150",
+      "150-300": "150–300",
+      "300-plus": "300+",
+    },
+    spaceOptions: {
+      "sala-glowna": "Concert Hall",
+      "sale-konferencyjne": "Conference Rooms",
+      foyer: "Foyer / Expo zone",
+      kawiarnia: "Café / Coffee break",
+    },
+    extras: {
+      naglosnienie: "Sound and lighting",
+      obsluga: "Technical support / engineer",
+      streaming: "Online stream / broadcast",
+      catering: "Catering support",
+    },
+  },
+  location: {
+    title: "Getting here — Imperial Shipyard",
+    lead: "Hala Radość, Imperial Shipyard (Stocznia Cesarska), Gdańsk",
+    driversLabel: "By car or on foot: ",
+    drivers:
+      "Enter the Imperial Shipyard from ul. Dokowa 1 / ul. Odlewników (near ul. Ks. Jerzego Popiełuszki and the European Solidarity Centre). Street-level access — the entire venue is on the ground floor with step-free access and an adapted restroom. Drive-up for cars or buses to the main Foyer entrance and to the side technical / evacuation entrance directly to the Main Hall.",
+    transitLabel: "Public transport: ",
+    transit:
+      "About 8–10 minutes on foot from SKM Gdańsk Stocznia and about 15 minutes from Gdańsk Główny station; close to tram stops (Brama Oliwska / Jana z Kolna).",
+    parkingLabel: "Parking: ",
+    parking:
+      "Parking on the Imperial Shipyard site and near the ESC — we will gladly advise when you book.",
+    openMaps: "Open Google Maps navigation",
+    mapIframeTitle:
+      "Directions to Hala Radość — Imperial Shipyard, Gdańsk",
+    faqTitle: "Frequently Asked Questions",
+  },
+  faq: {
+    "wynajem-stref": {
+      question: "Do I need to hire the whole hall, or can I book one zone?",
+      answer:
+        "You do not need the entire venue. You can hire a single zone or any combination: Concert Hall, Conference Rooms, Foyer, and Café — we will align the layout to your event.",
+    },
+    "dostepnosc-profil": {
+      question: "When is the hall available and what events do you host?",
+      answer:
+        "The hall is available Monday to Saturday and on selected Sunday afternoons (from around 3:00–4:00 p.m.). We host concerts, conferences, training, fairs, meetings, and cultural corporate gatherings. We do not host loud alcohol-focused or late-night dance parties — including due to Main Hall flooring and the venue's Sunday rhythm.",
+    },
+    technika: {
+      question: "How does technical support and back-of-house work?",
+      answer:
+        "You can use Hala's engineer (paid extra) or bring your own crew — always with a Hala technical supervisor on site. Wi-Fi and wired connectivity, air conditioning, heating, and a dressing room / green room for artists and speakers are available.",
+    },
+    "kawa-catering": {
+      question: "What about the café and catering?",
+      answer:
+        "The café is a café space with sanitary back-of-house facilities. Optional barista service, coffee breaks, and external or client-provided catering are available — details are agreed individually.",
+    },
+    "wizja-lokalna": {
+      question: "Can I visit the hall before booking (site visit)?",
+      answer:
+        "Yes — a site visit before booking is complimentary. We will show the venue, discuss layout options, and align zones to your event. Tick this in the configurator or email / call us.",
+    },
+    "wycena-terminy": {
+      question: "Why is there no public price list or calendar?",
+      answer:
+        "Every event is quoted individually — depending on zone, time, technical needs, and support. Dates are also agreed flexibly, so we do not publish a fixed price list or open calendar. Fastest way to check availability is the inquiry configurator.",
+    },
+  },
+  kontakt: {
+    title: "Let's talk about your event",
+    subtitle:
+      "Use the configurator or write / call us directly. We are happy to arrange a site visit over coffee.",
+    fillInquiry: "Fill in inquiry",
+    callUs: "Call us",
+    email: "Email",
+    phone: "Phone",
+    address: "Address",
+    districtMeta: "Imperial Shipyard · Gdańsk",
+  },
+  privacy: {
+    title: "Privacy Policy",
+    // TODO: Ania/office — official GDPR controller details (legal entity name, NIP/KRS, registered address)
+    intro:
+      "The data controller for information submitted through the inquiry form on halaradosc.pl is Hala Radość, contact: kontakt@halaradosc.pl.",
+    whatDataTitle: "What data do we collect?",
+    whatDataBody:
+      "Full name, email address, phone number, organisation name (optional), and hire inquiry details (event type, guest count, selected zones, date, notes).",
+    purposeTitle: "Why do we process it?",
+    purposeBody:
+      "Solely to respond to availability and hire quotes for Hala Radość and — if you agree — contact related to organising your event.",
+    basisTitle: "Legal basis and retention",
+    basisBody:
+      "Processing is based on consent and legitimate interest (B2B inquiry handling). We keep data only as long as needed to handle the inquiry and any cooperation, and no longer than required by law.",
+    rightsTitle: "Your rights",
+    rightsBody:
+      "You have the right to access, rectify, erase, restrict processing, and withdraw consent. To exercise your rights, email",
+    disclaimer:
+      "This policy is simplified and may be updated for production launch together with the Hala Radość office.",
+  },
+  lightbox: {
+    close: "Close",
+    previous: "Previous image",
+    next: "Next image",
+    dialogLabel: "Enlarged image",
+  },
+};
+
+export const messages: Record<Locale, Messages> = {
+  pl: plMessages,
+  en: enMessages,
+};

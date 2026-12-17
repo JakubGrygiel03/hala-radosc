@@ -1,16 +1,63 @@
 "use client";
 
-import { useState } from "react";
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { ChevronDown, ExternalLink, MapPin } from "lucide-react";
-import { contact } from "@/data/contact";
-import { locationContent } from "@/data/content";
-import { faqItems } from "@/data/faq";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { cn } from "@/lib/utils";
 
+const emptySubscribe = () => () => {};
+
 export function LocationFaq() {
-  const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
+  const { t } = useLanguage();
+  const { content } = useCmsContent();
+  const mapRef = useRef<HTMLDivElement>(null);
+  const isClient = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [mapVisible, setMapVisible] = useState(false);
+  const faqIds = useMemo(
+    () =>
+      [...content.faq]
+        .sort((a, b) => a.order - b.order)
+        .map((item) => item.id),
+    [content.faq],
+  );
+  const [openId, setOpenId] = useState<string | null>(() => faqIds[0] ?? null);
+  const activeId = openId && faqIds.includes(openId) ? openId : null;
+
+  useEffect(() => {
+    if (!isClient || mapVisible) return;
+    if (typeof IntersectionObserver === "undefined") {
+      const id = window.setTimeout(() => setMapVisible(true), 0);
+      return () => window.clearTimeout(id);
+    }
+    const node = mapRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMapVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [isClient, mapVisible]);
+
+  const showMap = isClient && mapVisible;
 
   return (
     <section
@@ -21,8 +68,8 @@ export function LocationFaq() {
       <div className="container-site">
         <SectionHeading
           id="dojazd-title"
-          title={locationContent.title}
-          description={locationContent.lead}
+          title={t.location.title}
+          description={t.location.lead}
         />
 
         <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-12">
@@ -34,8 +81,8 @@ export function LocationFaq() {
                   aria-hidden
                 />
                 <span>
-                  <strong className="text-ink">Dla kierowców i pieszych: </strong>
-                  {locationContent.drivers}
+                  <strong className="text-ink">{t.location.driversLabel}</strong>
+                  {t.location.drivers}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -44,8 +91,8 @@ export function LocationFaq() {
                   aria-hidden
                 />
                 <span>
-                  <strong className="text-ink">Komunikacja: </strong>
-                  {locationContent.transit}
+                  <strong className="text-ink">{t.location.transitLabel}</strong>
+                  {t.location.transit}
                 </span>
               </li>
               <li className="flex gap-3">
@@ -54,54 +101,66 @@ export function LocationFaq() {
                   aria-hidden
                 />
                 <span>
-                  <strong className="text-ink">Parking: </strong>
-                  {locationContent.parking}
+                  <strong className="text-ink">{t.location.parkingLabel}</strong>
+                  {t.location.parking}
                 </span>
               </li>
             </ul>
 
             <div className="mt-5">
               <Button
-                href={contact.maps.googleMapsUrl}
+                href={content.contact.maps.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="secondary"
               >
-                Otwórz nawigację Google Maps
+                {t.location.openMaps}
                 <ExternalLink className="size-4" aria-hidden />
               </Button>
             </div>
 
-            <div className="mt-6 overflow-hidden rounded-[2px] border border-border-light bg-warm-white">
-              <iframe
-                title="Mapa dojazdu do Hali Radość — Stocznia Cesarska, Gdańsk"
-                src={contact.maps.embedUrl}
-                className="aspect-[4/3] w-full border-0"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
+            <div
+              ref={mapRef}
+              className="mt-6 overflow-hidden rounded-[2px] border border-border-light bg-warm-white"
+            >
+              {showMap ? (
+                <iframe
+                  title={t.location.mapIframeTitle}
+                  src={content.contact.maps.embedUrl}
+                  className="aspect-[4/3] w-full border-0"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+              ) : (
+                <div
+                  className="aspect-[4/3] w-full animate-pulse bg-border-light/40"
+                  aria-hidden
+                />
+              )}
             </div>
           </div>
 
           <div>
             <h3 className="font-display text-2xl font-semibold text-ink">
-              Najczęstsze pytania
+              {t.location.faqTitle}
             </h3>
             <div className="mt-4 divide-y divide-border-light border-y border-border-light">
-              {faqItems.map((item) => {
-                const open = openId === item.id;
+              {faqIds.map((id) => {
+                const item = t.faq[id];
+                if (!item) return null;
+                const open = activeId === id;
                 return (
-                  <div key={item.id}>
+                  <div key={id}>
                     <h4>
                       <button
                         type="button"
                         className="flex w-full items-center justify-between gap-4 py-4 text-left text-sm font-semibold text-ink md:text-base"
                         aria-expanded={open}
-                        aria-controls={`faq-${item.id}`}
+                        aria-controls={`faq-${id}`}
                         onClick={() =>
                           setOpenId((current) =>
-                            current === item.id ? null : item.id,
+                            current === id ? null : id,
                           )
                         }
                       >
@@ -116,7 +175,7 @@ export function LocationFaq() {
                       </button>
                     </h4>
                     <div
-                      id={`faq-${item.id}`}
+                      id={`faq-${id}`}
                       role="region"
                       hidden={!open}
                       className={cn(!open && "hidden")}

@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# PHPMailer (instalowany w CI / lokalnie przez composer)
+/public/api/vendor/
+
 # production
 /build
 

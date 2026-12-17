@@ -1,0 +1,214 @@
+"use client";
+
+import Link from "next/link";
+import {
+  Building2,
+  Camera,
+  Clapperboard,
+  GraduationCap,
+  Handshake,
+  HeartHandshake,
+  Mic2,
+  Presentation,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { SpaceId } from "@/data/spaces";
+import {
+  cmsSpaceToSpace,
+  getCmsSpaceById,
+  getVisibleCmsSpaces,
+} from "@/lib/cms-adapters";
+import { SpaceDetailMedia } from "@/components/spaces/SpaceDetailMedia";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/utils";
+
+const idealIcons: LucideIcon[] = [
+  Mic2,
+  Presentation,
+  Handshake,
+  GraduationCap,
+  Sparkles,
+  HeartHandshake,
+  Clapperboard,
+  Camera,
+  Building2,
+];
+
+type Props = {
+  spaceId: SpaceId;
+};
+
+export function SpaceDetailView({ spaceId }: Props) {
+  const { t, locale } = useLanguage();
+  const { content } = useCmsContent();
+  const cmsSpace = getCmsSpaceById(content, spaceId);
+  const visibleSpaces = getVisibleCmsSpaces(content);
+  const space = cmsSpace
+    ? cmsSpaceToSpace(cmsSpace, locale)
+    : null;
+  const copy = t.spaceContent[spaceId];
+  const ui = t.spacesUi;
+
+  if (!space || !copy) {
+    return null;
+  }
+
+  return (
+    <>
+      <section className="border-b border-border-light bg-paper pt-8 pb-10 md:pt-12 md:pb-14">
+        <div className="container-site">
+          <nav aria-label={ui.breadcrumbAria} className="text-sm text-muted">
+            <ol className="flex flex-wrap items-center gap-2">
+              <li>
+                <Link
+                  href="/przestrzenie"
+                  className="transition-colors hover:text-ink"
+                >
+                  {ui.breadcrumbSpaces}
+                </Link>
+              </li>
+              <li aria-hidden className="text-border-light">
+                /
+              </li>
+              <li className="font-medium text-ink">{copy.name}</li>
+            </ol>
+          </nav>
+
+          <div
+            className="mt-5 flex flex-wrap gap-1.5 border-b border-border-light pb-5"
+            role="navigation"
+            aria-label={ui.spaceSwitcherAria}
+          >
+            {visibleSpaces.map((item) => {
+              const active = item.id === spaceId;
+              const label = t.spaceContent[item.id]?.shortName ?? item.id;
+              return (
+                <Link
+                  key={item.id}
+                  href={`/przestrzenie/${item.id}`}
+                  className={cn(
+                    "rounded-[2px] px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-anthracite text-paper"
+                      : "text-ink/70 hover:bg-ink/5 hover:text-ink",
+                  )}
+                  aria-current={active ? "page" : undefined}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </div>
+
+          <div className="mt-8 max-w-3xl md:mt-10">
+            <p className="text-xs font-semibold tracking-[0.12em] text-brick uppercase">
+              {copy.subtitle}
+            </p>
+            <h1 className="font-display mt-2 text-[clamp(2rem,4.2vw,3.1rem)] font-semibold leading-[1.08] text-ink">
+              {copy.name}
+            </h1>
+            <div className="mt-5 space-y-4 text-base leading-relaxed text-muted md:mt-6 md:space-y-5 md:text-[1.05rem]">
+              {copy.overview.map((paragraph, index) => (
+                <p key={`${spaceId}-overview-${index}`}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <SpaceDetailMedia
+        spaceId={space.id}
+        gallery={space.gallery}
+        floorPlans={space.floorPlans}
+        spaceName={copy.name}
+      />
+
+      <section
+        className="bg-warm-white py-12 md:py-16"
+        aria-labelledby="ideal-for-title"
+      >
+        <div className="container-site">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2
+              id="ideal-for-title"
+              className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
+            >
+              {ui.idealFor}
+            </h2>
+            <Button href="/realizacje" variant="secondary" className="shrink-0">
+              {ui.viewPastEvents}
+            </Button>
+          </div>
+
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {copy.idealFor.map((item, index) => {
+              const Icon = idealIcons[index % idealIcons.length];
+              return (
+                <li
+                  key={`${spaceId}-ideal-${index}`}
+                  className="border border-border-light/90 bg-paper px-4 py-4 transition-colors hover:border-brick/35"
+                >
+                  <Icon
+                    className="size-5 text-brick"
+                    aria-hidden
+                    strokeWidth={1.75}
+                  />
+                  <p className="mt-3 text-sm font-medium leading-snug text-ink">
+                    {item}
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section
+        className="bg-paper py-12 md:py-16"
+        aria-labelledby="tech-specs-title"
+      >
+        <div className="container-site">
+          <h2
+            id="tech-specs-title"
+            className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
+          >
+            {ui.technicalSpecs}
+          </h2>
+          <ul className="mt-7 grid gap-0 border-t border-border-light md:grid-cols-2">
+            {copy.technicalSpecs.map((spec, index) => (
+              <li
+                key={`${spaceId}-spec-${index}`}
+                className="border-b border-border-light px-0 py-3.5 text-sm leading-relaxed text-muted md:px-4 md:py-4 md:odd:border-r md:odd:pr-8 md:even:pl-8 md:text-[0.95rem]"
+              >
+                {spec}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-border-light bg-anthracite text-paper">
+        <div className="container-site flex flex-col gap-6 py-14 md:flex-row md:items-center md:justify-between md:py-16">
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl font-semibold md:text-3xl">
+              {ui.bookDatePrefix} {copy.name}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-dark md:text-base">
+              {ui.bookDateBody}
+            </p>
+          </div>
+          <Button
+            href={`/?strefa=${space.id}#konfigurator`}
+            variant="primary"
+            className="shrink-0"
+          >
+            {ui.inquireAboutSpace}
+          </Button>
+        </div>
+      </section>
+    </>
+  );
+}

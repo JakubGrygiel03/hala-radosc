@@ -1,58 +1,58 @@
+"use client";
+
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { church } from "@/data/church";
-import { contact } from "@/data/contact";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { navigation } from "@/data/content";
 
 export function Footer() {
+  const { t } = useLanguage();
+  const { content } = useCmsContent();
+  const contact = content.contact;
+
   return (
     <footer className="no-print bg-anthracite text-paper">
       <div className="container-site grid gap-10 py-12 md:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2.2fr)] lg:gap-14">
         <div>
-          <p className="font-display text-xl font-semibold">Hala Radość</p>
+          <p className="font-display text-xl font-semibold">
+            {t.common.venueName}
+          </p>
           <p className="mt-2 text-xs tracking-wide text-muted-dark">
-            {contact.hallCode} · Stocznia Cesarska
+            {t.common.districtLine}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted-dark">
-            Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni —
-            konferencje, koncerty, gale i wydarzenia z energią.
+            {t.footer.blurb}
           </p>
           <p className="mt-4 flex items-start gap-2 text-sm text-muted-dark">
             <MapPin className="mt-0.5 size-4 shrink-0 text-brick" aria-hidden />
-            <span>{contact.address.full}</span>
+            <span>{t.footer.addressFull}</span>
           </p>
         </div>
 
         <div className="grid gap-10 sm:grid-cols-3 sm:gap-8">
           <div>
             <p className="text-xs font-semibold tracking-[0.08em] text-brick uppercase">
-              Nawigacja
+              {t.footer.navigation}
             </p>
             <ul className="mt-4 space-y-2">
               {navigation.map((item) => (
-                <li key={item.label}>
+                <li key={item.key}>
                   <Link
                     href={item.href}
                     className="text-sm text-paper/90 transition-colors hover:text-amarant"
                   >
-                    {item.label}
+                    {t.nav[item.key]}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link
-                  href="/kontakt"
-                  className="text-sm text-paper/90 transition-colors hover:text-amarant"
-                >
-                  Kontakt
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/polityka-prywatnosci"
                   className="text-sm text-paper/90 transition-colors hover:text-amarant"
                 >
-                  Polityka prywatności
+                  {t.footer.privacy}
                 </Link>
               </li>
             </ul>
@@ -60,7 +60,7 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-semibold tracking-[0.08em] text-brick uppercase">
-              Kontakt bezpośredni
+              {t.footer.directContact}
             </p>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
@@ -89,7 +89,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 text-paper/90 hover:text-amarant"
                 >
                   <MapPin className="size-4 text-brick" aria-hidden />
-                  Otwórz w Google Maps
+                  {t.footer.openMaps}
                 </a>
               </li>
             </ul>
@@ -97,47 +97,27 @@ export function Footer() {
 
           <div>
             <p className="text-xs font-semibold tracking-[0.08em] text-brick uppercase">
-              Gospodarz & Social
+              {t.footer.socialMedia}
             </p>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <a
-                  href={church.website}
+                  href={contact.social.facebook.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-paper/90 hover:text-amarant"
                 >
-                  {church.name} — {church.website.replace("https://", "")}
+                  {contact.social.facebook.label}
                 </a>
               </li>
               <li>
                 <a
-                  href={church.social.youtube.url}
+                  href={contact.social.instagram.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-paper/90 hover:text-amarant"
                 >
-                  YouTube {church.social.youtube.handle}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={church.social.instagram.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-paper/90 hover:text-amarant"
-                >
-                  Instagram {church.social.instagram.handle}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={church.social.facebook.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-paper/90 hover:text-amarant"
-                >
-                  Facebook {church.social.facebook.handle}
+                  {contact.social.instagram.label}
                 </a>
               </li>
             </ul>
@@ -146,13 +126,13 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs text-muted-dark sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Hala Radość · Gdańsk</p>
+        <div className="container-site flex flex-col gap-3 py-6 text-xs text-muted-dark sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-3">
+            <p>{t.footer.copyright}</p>
+            <LanguageSwitch variant="dark" />
+          </div>
           <p>
-            <a
-              href={`mailto:${contact.email}`}
-              className="hover:text-paper"
-            >
+            <a href={`mailto:${contact.email}`} className="hover:text-paper">
               {contact.email}
             </a>
           </p>

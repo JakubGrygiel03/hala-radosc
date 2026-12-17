@@ -1,40 +1,68 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { Images } from "lucide-react";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
-  realizationCategories,
-  realizations,
+  type Realization,
   type RealizationCategory,
 } from "@/data/realizations";
+import { cmsRealizationToRealization } from "@/lib/cms-adapters";
+import { RealizationGalleryModal } from "@/components/realizations/RealizationGalleryModal";
 import { cn } from "@/lib/utils";
 
+type CategoryId = "wszystkie" | RealizationCategory;
+
+const categoryOrder: CategoryId[] = [
+  "wszystkie",
+  "konferencje",
+  "koncerty",
+  "kultura",
+  "warsztaty",
+  "spotkania",
+];
+
 export function RealizationsGrid() {
-  const [filter, setFilter] = useState<"wszystkie" | RealizationCategory>(
-    "wszystkie",
+  const { t, locale } = useLanguage();
+  const { content } = useCmsContent();
+  const realizations = useMemo(
+    () =>
+      content.realizations.map((item) =>
+        cmsRealizationToRealization(item, locale),
+      ),
+    [content.realizations, locale],
   );
+  const [filter, setFilter] = useState<CategoryId>("wszystkie");
+  const [activeItem, setActiveItem] = useState<Realization | null>(null);
+
+  const visibleCategories = useMemo(() => {
+    const used = new Set(realizations.map((item) => item.category));
+    return categoryOrder.filter(
+      (category) => category === "wszystkie" || used.has(category),
+    );
+  }, [realizations]);
 
   const items = useMemo(() => {
     if (filter === "wszystkie") return realizations;
     return realizations.filter((item) => item.category === filter);
-  }, [filter]);
+  }, [filter, realizations]);
 
   return (
     <div>
       <div
         className="flex flex-wrap gap-x-5 gap-y-2 border-b border-border-light"
         role="group"
-        aria-label="Filtr kategorii realizacji"
+        aria-label={t.realizations.categoryFilterAria}
       >
-        {realizationCategories.map((category) => {
-          const active = filter === category.id;
+        {visibleCategories.map((category) => {
+          const active = filter === category;
           return (
             <button
-              key={category.id}
+              key={category}
               type="button"
-              onClick={() => setFilter(category.id)}
+              onClick={() => setFilter(category)}
               className={cn(
                 "border-b-2 pb-3 text-sm font-medium transition-colors",
                 active
@@ -43,69 +71,69 @@ export function RealizationsGrid() {
               )}
               aria-pressed={active}
             >
-              {category.label}
+              {t.realizations.categories[category]}
             </button>
           );
         })}
       </div>
 
-      <div className="mt-10 grid gap-10 sm:grid-cols-2">
-        {items.map((item, index) => (
-          <article
-            key={item.id}
-            className={cn(index === 0 && filter === "wszystkie" && "sm:col-span-2")}
-          >
-            <div
-              className={cn(
-                "relative overflow-hidden rounded-[2px]",
-                index === 0 && filter === "wszystkie"
-                  ? "aspect-[16/9]"
-                  : "aspect-[4/3]",
-              )}
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => {
+          const copy = t.realizations.items[item.id] ?? {
+            categoryLabel: item.categoryLabel,
+            title: item.title,
+            summary: item.summary,
+          };
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setActiveItem(item)}
+              className="group block w-full rounded-[2px] text-left focus-visible:outline-offset-4"
             >
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="mt-4">
-              <p className="text-xs tracking-[0.08em] text-brick uppercase">
-                {item.categoryLabel} · {item.scale}
-              </p>
-              <h2 className="font-display mt-2 text-xl font-semibold text-ink md:text-2xl">
-                {item.title}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-muted">
-                {item.summary}
-              </p>
-              <p className="mt-4 text-xs text-muted">
-                <span className="font-semibold text-ink">Format: </span>
-                {item.format}
-              </p>
-              <p className="mt-1 text-xs text-muted">
-                <span className="font-semibold text-ink">Strefy: </span>
-                {item.zones.join(", ")}
-              </p>
-              <Link
-                href={`/kontakt?typ=${item.inquiryEventType}#konfigurator`}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-amarant hover:text-amarant-hover"
-              >
-                Zorganizuj podobne wydarzenie
-                <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            </div>
-          </article>
-        ))}
+              <article>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-iron">
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    unoptimized={item.image.src.startsWith("data:")}
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="mt-3">
+                  <p className="text-xs tracking-[0.08em] text-brick uppercase">
+                    {copy.categoryLabel}
+                  </p>
+                  <h2 className="font-display mt-1.5 text-lg font-semibold text-ink md:text-xl">
+                    {copy.title}
+                  </h2>
+                  <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
+                    {copy.summary}
+                  </p>
+                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
+                    <Images className="size-4" aria-hidden />
+                    {t.realizations.viewPhotos}
+                  </span>
+                </div>
+              </article>
+            </button>
+          );
+        })}
       </div>
 
       {items.length === 0 ? (
         <p className="mt-10 text-center text-muted">
-          Brak realizacji w tej kategorii.
+          {t.realizations.emptyCategory}
         </p>
       ) : null}
+
+      <RealizationGalleryModal
+        item={activeItem}
+        isOpen={Boolean(activeItem)}
+        onClose={() => setActiveItem(null)}
+      />
     </div>
   );
 }

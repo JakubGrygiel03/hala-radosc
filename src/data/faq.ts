@@ -6,40 +6,40 @@ export type FaqItem = {
 
 export const faqItems: FaqItem[] = [
   {
-    id: "wynajem-komercyjny",
+    id: "wynajem-stref",
     question:
-      "Czy Halę Radość można wynająć na komercyjny event firmowy lub koncert?",
+      "Czy muszę wynająć całą Halę, czy mogę wybrać pojedynczą strefę?",
     answer:
-      "Tak — od poniedziałku do soboty (oraz w uzgodnione terminy) obiekt jest dostępny na wydarzenia biznesowe, kulturalne i społeczne.",
+      "Nie trzeba brać całego obiektu. Możesz wynająć pojedynczą strefę albo dowolną kombinację: Salę Koncertową, Sale Konferencyjne, Foyer i Kawiarnię — dopasujemy układ do Twojego wydarzenia.",
+  },
+  {
+    id: "dostepnosc-profil",
+    question: "W jakie dni i na jakie wydarzenia jest dostępna Hala?",
+    answer:
+      "Hala jest dostępna od poniedziałku do soboty oraz w wybrane niedzielne popołudnia (od ok. 15:00–16:00). Przyjmujemy koncerty, konferencje, szkolenia, targi, spotkania i kulturalne integracje firmowe. Nie organizujemy głośnych imprez alkoholowych ani tanecznych do późnej nocy — m.in. ze względu na wykładzinę w Sali Głównej i niedzielny rytm obiektu.",
   },
   {
     id: "technika",
-    question: "Czy obiekt posiada własne nagłośnienie, scenę i oświetlenie?",
+    question: "Jak wygląda obsługa techniczna i zaplecze obiektu?",
     answer:
-      "Tak. Hala jest wyposażona w stałą infrastrukturę sceniczną i konferencyjną, co znacząco obniża koszty produkcji wydarzenia.",
+      "Możesz skorzystać z realizatora Hali (opcja dodatkowo płatna) albo przyjechać z własną ekipą — zawsze w obecności opiekuna technicznego Hali. Na miejscu są Wi-Fi i łącze kablowe, klimatyzacja, ogrzewanie oraz garderoba / green room dla artystów i prelegentów.",
   },
   {
     id: "kawa-catering",
-    question: "Jak wygląda kwestia kawy i cateringu?",
+    question: "Jak wygląda kwestia kawiarni i cateringu?",
     answer:
-      "Na miejscu działa strefa kawiarniana; współpracujemy też z zewnętrznymi firmami cateringowymi zgodnie z potrzebami wydarzenia.",
+      "Kawiarnia to przestrzeń kawiarniana z zapleczem sanitarnym. Możliwa jest obsługa baristyczna, organizacja przerw kawowych oraz współpraca z cateringiem zewnętrznym albo wniesienie własnego cateringu przez organizatora — szczegóły ustalamy indywidualnie.",
   },
   {
     id: "wizja-lokalna",
     question: "Czy można obejrzeć Halę przed rezerwacją (wizja lokalna)?",
     answer:
-      "Oczywiście! Wystarczy zaznaczyć to w formularzu lub zadzwonić — chętnie oprowadzimy po Hali 40A przy dobrej kawie.",
+      "Tak — wizja lokalna przed rezerwacją jest bezpłatna. Pokażemy obiekt, omówimy możliwości aranżacji i wspólnie dopasujemy układ stref do Twojego wydarzenia. Wystarczy zaznaczyć to w konfiguratorze albo napisać / zadzwonić.",
   },
   {
-    id: "dojazd-parking",
-    question: "Jak dojechać i gdzie zaparkować?",
+    id: "wycena-terminy",
+    question: "Dlaczego nie ma publicznego cennika ani kalendarza?",
     answer:
-      "Wejście od ul. Dokowej / Odlewników (Stocznia Cesarska). Ok. 8–10 min pieszo z SKM Gdańsk Stocznia oraz ok. 15 min z dworca Gdańsk Główny. Parkingi na terenie Stoczni Cesarskiej i w okolicach ECS.",
-  },
-  {
-    id: "niedziela",
-    question: "Czy w niedziele Hala jest dostępna?",
-    answer:
-      "W niedziele rano Hala Radość gości cotygodniowe nabożeństwa Kościoła Radość (godz. 10:30). W sprawie nietypowych terminów prosimy o kontakt indywidualny.",
+      "Każde wydarzenie wyceniamy indywidualnie — zależnie od wybranej strefy, czasu, techniki i zaplecza. Terminy też uzgadniamy elastycznie, dlatego nie publikujemy sztywnego cennika ani otwartego kalendarza. Najszybciej sprawdzisz dostępność przez konfigurator zapytania.",
   },
 ];

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
   Check,
@@ -10,31 +11,43 @@ import {
   Copy,
   Mail,
 } from "lucide-react";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 import {
   buildBriefText,
   emptyInquiry,
   eventTypeOptions,
-  extraNeedOptions,
-  guestRangeOptions,
   labelEventType,
   labelGuestRange,
-  spaceNeedOptions,
+  resolveSpacePrefill,
   type ExtraNeed,
   type GuestRange,
   type InquiryEventType,
   type InquiryFormData,
 } from "@/data/inquiry";
 import type { SpaceId } from "@/data/spaces";
-import { contact } from "@/data/contact";
+import { addInquiryFromForm } from "@/lib/cms-storage";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { buildMailto, cn } from "@/lib/utils";
 
-const steps = [
-  { id: 1, label: "Wydarzenie" },
-  { id: 2, label: "Przestrzenie" },
-  { id: 3, label: "Kontakt" },
-] as const;
+const INQUIRY_ENDPOINT =
+  process.env.NEXT_PUBLIC_INQUIRY_ENDPOINT || "/api/inquiry";
+
+type InquiryErrorKey =
+  | "eventType"
+  | "guestRange"
+  | "spaces"
+  | "preferredDate"
+  | "preferredHours"
+  | "fullName"
+  | "email"
+  | "phone"
+  | "consent"
+  | "form"
+  | "copyFailed";
+
+type FieldErrors = Partial<Record<string, InquiryErrorKey>>;
 
 type Props = {
   className?: string;
@@ -54,20 +67,67 @@ export function InquiryConfigurator({
   className,
   showHeading = true,
 }: Props) {
+  const { t, locale } = useLanguage();
+  const { content } = useCmsContent();
+  const contact = content.contact;
+  const i = t.inquiry;
+  const steps = [
+    { id: 1, label: i.steps.event },
+    { id: 2, label: i.steps.spaces },
+    { id: 3, label: i.steps.contact },
+  ] as const;
   const searchParams = useSearchParams();
   const prefillType = resolveEventTypePrefill(searchParams.get("typ"));
+  const prefillSpace = resolveSpacePrefill(searchParams.get("strefa"));
   const [step, setStep] = useState(1);
   const [data, setData] = useState<InquiryFormData>(() => ({
     ...emptyInquiry,
     eventType: prefillType,
+    spaces: prefillSpace ? [prefillSpace] : [],
   }));
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [serverFormMessage, setServerFormMessage] = useState<string | null>(
+    null,
+  );
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [demoMode, setDemoMode] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [website, setWebsite] = useState("");
+  const formStartedAt = useRef(0);
 
-  const brief = useMemo(() => buildBriefText(data), [data]);
+  const brief = useMemo(() => buildBriefText(data, locale), [data, locale]);
+  const errorMessage = (key: InquiryErrorKey | undefined) =>
+    key ? i.errors[key] : undefined;
+  const formErrorMessage =
+    serverFormMessage ?? errorMessage(errors.form);
+
+  const prefillKey = `${prefillType ?? ""}|${prefillSpace ?? ""}`;
+  const [prevPrefillKey, setPrevPrefillKey] = useState(prefillKey);
+
+  if (prefillKey !== prevPrefillKey) {
+    setPrevPrefillKey(prefillKey);
+    const nextEventType = prefillType ?? data.eventType;
+    const nextSpaces =
+      prefillSpace && !data.spaces.includes(prefillSpace)
+        ? [...data.spaces, prefillSpace]
+        : data.spaces;
+    if (nextEventType !== data.eventType || nextSpaces !== data.spaces) {
+      setData((prev) => ({
+        ...prev,
+        eventType: nextEventType,
+        spaces: nextSpaces,
+      }));
+    }
+  }
+
+  useEffect(() => {
+    formStartedAt.current = Date.now();
+  }, []);
+
+  useEffect(() => {
+    setServerFormMessage(null);
+  }, [locale]);
 
   function update<K extends keyof InquiryFormData>(
     key: K,
@@ -77,8 +137,24 @@ export function InquiryConfigurator({
     setErrors((prev) => {
       const next = { ...prev };
       delete next[key];
+      if (
+        key === "consent" ||
+        key === "fullName" ||
+        key === "email" ||
+        key === "phone"
+      ) {
+        delete next.form;
+      }
       return next;
     });
+    if (
+      key === "consent" ||
+      key === "fullName" ||
+      key === "email" ||
+      key === "phone"
+    ) {
+      setServerFormMessage(null);
+    }
   }
 
   function toggleSpace(id: SpaceId) {
@@ -88,6 +164,12 @@ export function InquiryConfigurator({
         ? prev.spaces.filter((s) => s !== id)
         : [...prev.spaces, id],
     }));
+    setErrors((prev) => {
+      if (!prev.spaces) return prev;
+      const next = { ...prev };
+      delete next.spaces;
+      return next;
+    });
   }
 
   function toggleExtra(id: ExtraNeed) {
@@ -100,32 +182,35 @@ export function InquiryConfigurator({
   }
 
   function validateStep(current: number) {
-    const nextErrors: Record<string, string> = {};
+    const nextErrors: FieldErrors = {};
     if (current === 1) {
-      if (!data.eventType) nextErrors.eventType = "Wybierz typ wydarzenia.";
-      if (!data.guestRange) nextErrors.guestRange = "Wybierz liczbę gości.";
+      if (!data.eventType) nextErrors.eventType = "eventType";
+      if (!data.guestRange) nextErrors.guestRange = "guestRange";
     }
     if (current === 2) {
       if (data.spaces.length === 0) {
-        nextErrors.spaces = "Wybierz przynajmniej jedną strefę.";
+        nextErrors.spaces = "spaces";
       }
       if (!data.flexibleDate && !data.preferredDate) {
-        nextErrors.preferredDate =
-          "Podaj datę albo zaznacz termin elastyczny.";
+        nextErrors.preferredDate = "preferredDate";
+      }
+      if (!data.flexibleHours && !data.preferredHours.trim()) {
+        nextErrors.preferredHours = "preferredHours";
       }
     }
     if (current === 3) {
-      if (!data.fullName.trim()) nextErrors.fullName = "Podaj imię i nazwisko.";
+      if (!data.fullName.trim()) nextErrors.fullName = "fullName";
       if (!data.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-        nextErrors.email = "Podaj poprawny adres e-mail.";
+        nextErrors.email = "email";
       }
       if (!data.phone.trim() || data.phone.replace(/\D/g, "").length < 9) {
-        nextErrors.phone = "Podaj numer telefonu.";
+        nextErrors.phone = "phone";
       }
       if (!data.consent) {
-        nextErrors.consent = "Wymagana zgoda na kontakt.";
+        nextErrors.consent = "consent";
       }
     }
+    setServerFormMessage(null);
     setErrors(nextErrors);
     return Object.keys(nextErrors).length === 0;
   }
@@ -144,10 +229,15 @@ export function InquiryConfigurator({
     if (!validateStep(3)) return;
     setSubmitting(true);
     try {
-      const response = await fetch("/api/inquiry", {
+      const response = await fetch(INQUIRY_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          locale,
+          website,
+          formStartedAt: formStartedAt.current,
+        }),
       });
       const payload = (await response.json()) as {
         ok: boolean;
@@ -155,13 +245,20 @@ export function InquiryConfigurator({
         message?: string;
       };
       if (!response.ok) {
-        setErrors({ form: payload.message ?? "Nie udało się wysłać zapytania." });
+        setServerFormMessage(payload.message ?? null);
+        setErrors({ form: "form" });
         return;
+      }
+      try {
+        addInquiryFromForm(data, locale);
+      } catch {
+        /* CMS storage is best-effort alongside the API submit */
       }
       setDemoMode(Boolean(payload.demo));
       setSuccess(true);
     } catch {
-      setErrors({ form: "Błąd połączenia. Spróbuj ponownie lub użyj e-maila." });
+      setServerFormMessage(null);
+      setErrors({ form: "form" });
     } finally {
       setSubmitting(false);
     }
@@ -173,7 +270,8 @@ export function InquiryConfigurator({
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setErrors({ form: "Nie udało się skopiować — zaznacz tekst ręcznie." });
+      setServerFormMessage(null);
+      setErrors({ form: "copyFailed" });
     }
   }
 
@@ -187,12 +285,10 @@ export function InquiryConfigurator({
           <div className="rounded-[2px] border border-border-light bg-paper p-8 text-center md:p-12">
             <CheckCircle2 className="mx-auto size-12 text-amarant" aria-hidden />
             <h2 className="font-display mt-4 text-2xl font-semibold text-ink md:text-3xl">
-              Dziękujemy — brief jest gotowy
+              {i.successTitle}
             </h2>
             <p className="mt-3 text-muted">
-              {demoMode
-                ? "Tryb demonstracyjny: skopiuj brief lub otwórz go w programie pocztowym. Po wdrożeniu Resend/Web3Forms zapytania trafią prosto na kontakt@halaradosc.pl."
-                : contact.responseTime}
+              {demoMode ? i.successDemo : i.responseTime}
             </p>
             <pre className="mt-6 max-h-64 overflow-auto rounded-[2px] border border-border-light bg-warm-white p-4 text-left text-xs leading-relaxed text-ink whitespace-pre-wrap">
               {brief}
@@ -201,24 +297,20 @@ export function InquiryConfigurator({
               <Button type="button" onClick={copyBrief} variant="primary">
                 {copied ? (
                   <>
-                    <Check className="size-4" aria-hidden /> Skopiowano
+                    <Check className="size-4" aria-hidden /> {i.copied}
                   </>
                 ) : (
                   <>
-                    <Copy className="size-4" aria-hidden /> Skopiuj treść zapytania
+                    <Copy className="size-4" aria-hidden /> {i.copyBrief}
                   </>
                 )}
               </Button>
               <Button
-                href={buildMailto(
-                  contact.email,
-                  "Zapytanie o wynajem — Hala Radość",
-                  brief,
-                )}
+                href={buildMailto(contact.email, i.mailtoSubject, brief)}
                 variant="secondary"
               >
                 <Mail className="size-4" aria-hidden />
-                Otwórz w programie pocztowym
+                {i.openMailto}
               </Button>
             </div>
             <button
@@ -229,9 +321,10 @@ export function InquiryConfigurator({
                 setDemoMode(false);
                 setStep(1);
                 setData(emptyInquiry);
+                formStartedAt.current = Date.now();
               }}
             >
-              Wyślij kolejne zapytanie
+              {i.sendAnother}
             </button>
           </div>
         </div>
@@ -243,15 +336,15 @@ export function InquiryConfigurator({
     <section
       id="konfigurator"
       className={cn("section-anchor bg-warm-white", className)}
-      aria-labelledby="konfigurator-title"
+      aria-labelledby={showHeading ? "konfigurator-title" : undefined}
     >
       <div className="container-site">
         {showHeading ? (
           <>
             <SectionHeading
               id="konfigurator-title"
-              title="Konfigurator zapytania o event"
-              description="Trzy krótkie kroki — gotowy brief zamiast pustego maila. Zajmuje około 45 sekund."
+              title={i.heading}
+              description={i.description}
             />
           </>
         ) : null}
@@ -285,28 +378,30 @@ export function InquiryConfigurator({
               <div className="space-y-8">
                 <fieldset>
                   <legend className="text-sm font-semibold text-ink">
-                    Co planujesz?
+                    {i.whatPlanning}
                   </legend>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
                     {eventTypeOptions.map((option) => {
                       const selected = data.eventType === option.id;
+                      const copy = i.eventTypes[option.id];
                       return (
                         <button
                           key={option.id}
                           type="button"
+                          aria-pressed={selected}
                           onClick={() => update("eventType", option.id)}
                           className={cn(
-                            "rounded-[2px] border p-4 text-left transition-colors",
+                            "rounded-[2px] border p-4 text-left transition-colors duration-200",
                             selected
-                              ? "border-amarant bg-amarant/5"
-                              : "border-border-light bg-warm-white hover:border-ink/20",
+                              ? "border-amarant bg-amarant/10 ring-1 ring-amarant"
+                              : "border-border-light bg-warm-white hover:border-amarant/50 hover:bg-amarant/[0.06]",
                           )}
                         >
                           <span className="block text-sm font-semibold text-ink">
-                            {option.label}
+                            {copy.label}
                           </span>
                           <span className="mt-1 block text-xs text-muted">
-                            {option.description}
+                            {copy.description}
                           </span>
                         </button>
                       );
@@ -314,40 +409,41 @@ export function InquiryConfigurator({
                   </div>
                   {errors.eventType ? (
                     <p className="mt-2 text-sm text-amarant" role="alert">
-                      {errors.eventType}
+                      {errorMessage(errors.eventType)}
                     </p>
                   ) : null}
                 </fieldset>
 
                 <fieldset>
                   <legend className="text-sm font-semibold text-ink">
-                    Szacowana liczba gości
+                    {i.guestCount}
                   </legend>
                   <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                    {guestRangeOptions.map((option) => {
-                      const selected = data.guestRange === option.id;
+                    {(Object.keys(i.guestRanges) as GuestRange[]).map(
+                      (rangeId) => {
+                      const selected = data.guestRange === rangeId;
                       return (
                         <button
-                          key={option.id}
+                          key={rangeId}
                           type="button"
-                          onClick={() =>
-                            update("guestRange", option.id as GuestRange)
-                          }
+                          aria-pressed={selected}
+                          onClick={() => update("guestRange", rangeId)}
                           className={cn(
-                            "rounded-[2px] border px-3 py-3 text-sm font-semibold",
+                            "rounded-[2px] border px-3 py-3 text-sm font-semibold transition-colors duration-200",
                             selected
-                              ? "border-amarant bg-amarant text-white"
-                              : "border-border-light bg-warm-white text-ink hover:border-ink/20",
+                              ? "border-amarant bg-amarant text-white ring-1 ring-amarant"
+                              : "border-border-light bg-warm-white text-ink hover:border-amarant/50 hover:bg-amarant/[0.06]",
                           )}
                         >
-                          {option.label}
+                          {i.guestRanges[rangeId]}
                         </button>
                       );
-                    })}
+                    },
+                    )}
                   </div>
                   {errors.guestRange ? (
                     <p className="mt-2 text-sm text-amarant" role="alert">
-                      {errors.guestRange}
+                      {errorMessage(errors.guestRange)}
                     </p>
                   ) : null}
                 </fieldset>
@@ -358,63 +454,65 @@ export function InquiryConfigurator({
               <div className="space-y-8">
                 <fieldset>
                   <legend className="text-sm font-semibold text-ink">
-                    Jakie strefy potrzebujesz?
+                    {i.whichSpaces}
                   </legend>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {spaceNeedOptions.map((option) => {
-                      const selected = data.spaces.includes(option.id);
+                    {(Object.keys(i.spaceOptions) as SpaceId[]).map(
+                      (spaceId) => {
+                      const selected = data.spaces.includes(spaceId);
                       return (
                         <label
-                          key={option.id}
+                          key={spaceId}
                           className={cn(
-                            "flex cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-sm font-medium",
+                            "flex cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-sm font-medium transition-colors duration-200",
                             selected
-                              ? "border-amarant bg-amarant/5"
-                              : "border-border-light bg-warm-white",
+                              ? "border-amarant bg-amarant/10 ring-1 ring-amarant"
+                              : "border-border-light bg-warm-white hover:border-amarant/50 hover:bg-amarant/[0.06]",
                           )}
-                        >
+                          >
                           <input
                             type="checkbox"
                             className="size-4 accent-[var(--color-amarant)]"
                             checked={selected}
-                            onChange={() => toggleSpace(option.id)}
+                            onChange={() => toggleSpace(spaceId)}
                           />
-                          {option.label}
+                          {i.spaceOptions[spaceId]}
                         </label>
                       );
-                    })}
+                    },
+                    )}
                   </div>
                   {errors.spaces ? (
                     <p className="mt-2 text-sm text-amarant" role="alert">
-                      {errors.spaces}
+                      {errorMessage(errors.spaces)}
                     </p>
                   ) : null}
                 </fieldset>
 
                 <fieldset>
                   <legend className="text-sm font-semibold text-ink">
-                    Dodatkowe wsparcie
+                    {i.extraSupport}
                   </legend>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                    {extraNeedOptions.map((option) => {
-                      const selected = data.extras.includes(option.id);
+                    {(Object.keys(i.extras) as ExtraNeed[]).map((extraId) => {
+                      const selected = data.extras.includes(extraId);
                       return (
                         <label
-                          key={option.id}
+                          key={extraId}
                           className={cn(
-                            "flex cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-sm font-medium",
+                            "flex cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-sm font-medium transition-colors duration-200",
                             selected
-                              ? "border-amarant bg-amarant/5"
-                              : "border-border-light bg-warm-white",
+                              ? "border-amarant bg-amarant/10 ring-1 ring-amarant"
+                              : "border-border-light bg-warm-white hover:border-amarant/50 hover:bg-amarant/[0.06]",
                           )}
                         >
                           <input
                             type="checkbox"
                             className="size-4 accent-[var(--color-amarant)]"
                             checked={selected}
-                            onChange={() => toggleExtra(option.id)}
+                            onChange={() => toggleExtra(extraId)}
                           />
-                          {option.label}
+                          {i.extras[extraId]}
                         </label>
                       );
                     })}
@@ -427,7 +525,7 @@ export function InquiryConfigurator({
                       htmlFor="preferredDate"
                       className="text-sm font-semibold text-ink"
                     >
-                      Preferowany termin
+                      {i.preferredDate}
                     </label>
                     <input
                       id="preferredDate"
@@ -439,11 +537,11 @@ export function InquiryConfigurator({
                     />
                     {errors.preferredDate ? (
                       <p className="mt-2 text-sm text-amarant" role="alert">
-                        {errors.preferredDate}
+                        {errorMessage(errors.preferredDate)}
                       </p>
                     ) : null}
                   </div>
-                  <label className="mt-7 flex items-center gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-3 text-sm font-medium">
+                  <label className="mt-7 flex cursor-pointer items-center gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-3 text-sm font-medium transition-colors duration-200 hover:border-amarant/50 hover:bg-amarant/[0.06]">
                     <input
                       type="checkbox"
                       className="size-4 accent-[var(--color-amarant)]"
@@ -453,45 +551,117 @@ export function InquiryConfigurator({
                         if (e.target.checked) update("preferredDate", "");
                       }}
                     />
-                    Termin elastyczny
+                    {i.flexibleDate}
                   </label>
                 </div>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="preferredHours"
+                      className="text-sm font-semibold text-ink"
+                    >
+                      {i.preferredHours}
+                    </label>
+                    <input
+                      id="preferredHours"
+                      type="text"
+                      disabled={data.flexibleHours}
+                      value={data.preferredHours}
+                      maxLength={60}
+                      onChange={(e) => update("preferredHours", e.target.value)}
+                      placeholder={i.hoursPlaceholder}
+                      className="mt-2 w-full rounded-[2px] border border-border-light bg-warm-white px-3 py-2.5 text-sm disabled:opacity-50"
+                    />
+                    {errors.preferredHours ? (
+                      <p className="mt-2 text-sm text-amarant" role="alert">
+                        {errorMessage(errors.preferredHours)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <label className="mt-7 flex cursor-pointer items-center gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-3 text-sm font-medium transition-colors duration-200 hover:border-amarant/50 hover:bg-amarant/[0.06]">
+                    <input
+                      type="checkbox"
+                      className="size-4 accent-[var(--color-amarant)]"
+                      checked={data.flexibleHours}
+                      onChange={(e) => {
+                        update("flexibleHours", e.target.checked);
+                        if (e.target.checked) update("preferredHours", "");
+                      }}
+                    />
+                    {i.flexibleHours}
+                  </label>
+                </div>
+
+                <label className="flex cursor-pointer items-start gap-3 rounded-[2px] border border-border-light bg-warm-white px-4 py-4 transition-colors duration-200 hover:border-amarant/50 hover:bg-amarant/[0.06]">
+                  <input
+                    type="checkbox"
+                    className="mt-1 size-4 accent-[var(--color-amarant)]"
+                    checked={data.siteVisitRequested}
+                    onChange={(e) =>
+                      update("siteVisitRequested", e.target.checked)
+                    }
+                  />
+                  <span>
+                    <span className="block text-sm font-semibold text-ink">
+                      {i.siteVisitLabel}
+                    </span>
+                    <span className="mt-1 block text-xs leading-relaxed text-muted">
+                      {i.siteVisitHint}
+                    </span>
+                  </span>
+                </label>
               </div>
             ) : null}
 
             {step === 3 ? (
               <div className="space-y-4">
+                <input
+                  id="website"
+                  name="website"
+                  type="text"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  className="sr-only"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field
                     id="fullName"
-                    label="Imię i nazwisko"
+                    label={i.fields.fullName}
                     value={data.fullName}
-                    error={errors.fullName}
+                    error={errorMessage(errors.fullName)}
                     onChange={(v) => update("fullName", v)}
+                    maxLength={120}
                     required
                   />
                   <Field
                     id="organization"
-                    label="Firma / organizacja"
+                    label={i.fields.organization}
                     value={data.organization}
                     onChange={(v) => update("organization", v)}
+                    maxLength={150}
                   />
                   <Field
                     id="email"
-                    label="E-mail"
+                    label={i.fields.email}
                     type="email"
                     value={data.email}
-                    error={errors.email}
+                    error={errorMessage(errors.email)}
                     onChange={(v) => update("email", v)}
+                    maxLength={254}
                     required
                   />
                   <Field
                     id="phone"
-                    label="Telefon"
+                    label={i.fields.phone}
                     type="tel"
                     value={data.phone}
-                    error={errors.phone}
+                    error={errorMessage(errors.phone)}
                     onChange={(v) => update("phone", v)}
+                    maxLength={30}
                     required
                   />
                 </div>
@@ -500,15 +670,16 @@ export function InquiryConfigurator({
                     htmlFor="notes"
                     className="text-sm font-semibold text-ink"
                   >
-                    Uwagi (opcjonalnie)
+                    {i.fields.notes}
                   </label>
                   <textarea
                     id="notes"
                     rows={4}
                     value={data.notes}
+                    maxLength={2000}
                     onChange={(e) => update("notes", e.target.value)}
                     className="mt-2 w-full rounded-[2px] border border-border-light bg-warm-white px-3 py-2.5 text-sm"
-                    placeholder="Np. wizja lokalna, rider techniczny, catering..."
+                    placeholder={i.fields.notesPlaceholder}
                   />
                 </div>
                 <label className="flex items-start gap-3 text-sm text-muted">
@@ -519,25 +690,24 @@ export function InquiryConfigurator({
                     onChange={(e) => update("consent", e.target.checked)}
                   />
                   <span>
-                    Wyrażam zgodę na kontakt w sprawie tego zapytania. Szczegóły
-                    w{" "}
-                    <a
+                    {i.consentBefore}
+                    <Link
                       href="/polityka-prywatnosci"
                       className="font-medium text-amarant hover:text-amarant-hover"
                     >
-                      Polityce prywatności
-                    </a>
-                    .
+                      {i.consentLink}
+                    </Link>
+                    {i.consentAfter}
                   </span>
                 </label>
                 {errors.consent ? (
                   <p className="text-sm text-amarant" role="alert">
-                    {errors.consent}
+                    {errorMessage(errors.consent)}
                   </p>
                 ) : null}
-                {errors.form ? (
+                {formErrorMessage ? (
                   <p className="text-sm text-amarant" role="alert">
-                    {errors.form}
+                    {formErrorMessage}
                   </p>
                 ) : null}
               </div>
@@ -552,16 +722,16 @@ export function InquiryConfigurator({
                 className={step === 1 ? "invisible" : undefined}
               >
                 <ChevronLeft className="size-4" aria-hidden />
-                Wstecz
+                {i.back}
               </Button>
               {step < 3 ? (
                 <Button type="button" onClick={goNext}>
-                  Dalej
+                  {i.next}
                   <ChevronRight className="size-4" aria-hidden />
                 </Button>
               ) : (
                 <Button type="submit" disabled={submitting}>
-                  {submitting ? "Wysyłanie…" : "Wyślij zapytanie o dostępność"}
+                  {submitting ? i.submitting : i.submit}
                 </Button>
               )}
             </div>
@@ -569,56 +739,67 @@ export function InquiryConfigurator({
 
           <aside className="h-fit rounded-[2px] border border-border-light bg-anthracite p-6 text-paper lg:sticky lg:top-24">
             <p className="font-mono-label text-xs tracking-wide text-brick">
-              Twój brief wydarzenia
+              {i.briefTitle}
             </p>
             <dl className="mt-5 space-y-4 text-sm">
-              <BriefRow label="Typ" value={labelEventType(data.eventType)} />
               <BriefRow
-                label="Goście"
-                value={labelGuestRange(data.guestRange)}
+                label={i.briefLabels.type}
+                value={labelEventType(data.eventType, locale)}
               />
               <BriefRow
-                label="Strefy"
+                label={i.briefLabels.guests}
+                value={labelGuestRange(data.guestRange, locale)}
+              />
+              <BriefRow
+                label={i.briefLabels.zones}
                 value={
                   data.spaces.length
                     ? data.spaces
-                        .map(
-                          (id) =>
-                            spaceNeedOptions.find((s) => s.id === id)?.label ??
-                            id,
-                        )
+                        .map((id) => i.spaceOptions[id] ?? id)
                         .join(", ")
                     : "—"
                 }
               />
               <BriefRow
-                label="Dodatki"
+                label={i.briefLabels.extras}
                 value={
                   data.extras.length
-                    ? data.extras
-                        .map(
-                          (id) =>
-                            extraNeedOptions.find((s) => s.id === id)?.label ??
-                            id,
-                        )
-                        .join(", ")
+                    ? data.extras.map((id) => i.extras[id] ?? id).join(", ")
                     : "—"
                 }
               />
               <BriefRow
-                label="Termin"
+                label={i.briefLabels.date}
                 value={
                   data.flexibleDate
-                    ? "elastyczny"
+                    ? t.common.flexible
                     : data.preferredDate || "—"
                 }
               />
-              <BriefRow label="Kontakt" value={data.fullName || "—"} />
-              <BriefRow label="E-mail" value={data.email || "—"} />
+              <BriefRow
+                label={i.briefLabels.hours}
+                value={
+                  data.flexibleHours
+                    ? t.common.flexible
+                    : data.preferredHours || "—"
+                }
+              />
+              <BriefRow
+                label={i.briefLabels.siteVisit}
+                value={
+                  data.siteVisitRequested ? t.common.yes : t.common.no
+                }
+              />
+              <BriefRow
+                label={i.briefLabels.contact}
+                value={data.fullName || "—"}
+              />
+              <BriefRow
+                label={i.briefLabels.email}
+                value={data.email || "—"}
+              />
             </dl>
-            <p className="mt-6 text-xs text-muted-dark">
-              {contact.responseTime}
-            </p>
+            <p className="mt-6 text-xs text-muted-dark">{i.responseTime}</p>
           </aside>
         </div>
       </div>
@@ -643,6 +824,7 @@ function Field({
   error,
   type = "text",
   required,
+  maxLength,
 }: {
   id: string;
   label: string;
@@ -651,6 +833,7 @@ function Field({
   error?: string;
   type?: string;
   required?: boolean;
+  maxLength?: number;
 }) {
   return (
     <div>
@@ -663,6 +846,7 @@ function Field({
         type={type}
         value={value}
         required={required}
+        maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
         className="mt-2 w-full rounded-[2px] border border-border-light bg-warm-white px-3 py-2.5 text-sm"
       />

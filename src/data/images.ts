@@ -24,7 +24,7 @@ export const images = {
   },
   heroExterior: {
     src: "/images/hero-stocznia.webp",
-    alt: "Hala Radość (Hala 40A) na terenie Stoczni Cesarskiej w Gdańsku — ujęcie z drona o złotej godzinie",
+    alt: "Hala Radość na terenie Stoczni Cesarskiej w Gdańsku — ujęcie z drona o złotej godzinie",
   },
   pageHeroes: {
     spaces: {
@@ -33,11 +33,11 @@ export const images = {
     },
     contact: {
       src: "/images/konferencja-ukraine.webp",
-      alt: "Wejście do Hali Radość z gośćmi — ceglana fasada Hali 40A",
+      alt: "Wejście do Hali Radość z gośćmi — ceglana fasada",
     },
     realizations: {
       src: "/images/konferencja-ukraine.webp",
-      alt: "Wejście do Hali Radość z gośćmi konferencji — ceglana fasada Hali 40A",
+      alt: "Wejście do Hali Radość z gośćmi konferencji — ceglana fasada",
     },
   },
   spaces: {
@@ -74,16 +74,12 @@ export const images = {
     },
     openDay: {
       src: "/images/hero-event.webp",
-      alt: "Wydarzenie w Hali Radość — goście w industrialnej przestrzeni Hali 40A",
+      alt: "Wydarzenie w Hali Radość — goście w industrialnej przestrzeni",
     },
     workshop: {
       src: "/images/sala-warsztaty.webp",
       alt: "Warsztat firmowy w Hali Radość — spotkanie przy stole w sali bocznej",
     },
-  },
-  host: {
-    src: "/images/hero-stocznia.webp",
-    alt: "Stocznia Cesarska o złotej godzinie — kontekst historyczny Hali Radość",
   },
 } as const;
 

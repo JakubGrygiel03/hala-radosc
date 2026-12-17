@@ -1,18 +1,26 @@
-import { contact } from "./contact";
+export type NavKey =
+  | "about"
+  | "spaces"
+  | "events"
+  | "venueHire"
+  | "location"
+  | "contact";
 
-export const navigation = [
-  { href: "/przestrzenie", label: "Przestrzenie", match: "/przestrzenie" },
-  { href: "/realizacje", label: "Realizacje", match: "/realizacje" },
-  {
-    href: "/przestrzenie#specyfikacja",
-    label: "Specyfikacja",
-    match: "/przestrzenie",
-  },
-  { href: "/#dojazd", label: "Dojazd i FAQ", match: "/#dojazd" },
-] as const;
+export const navigation: Array<{
+  href: string;
+  key: NavKey;
+  match: string;
+}> = [
+  { href: "/o-nas", key: "about", match: "/o-nas" },
+  { href: "/przestrzenie", key: "spaces", match: "/przestrzenie" },
+  { href: "/realizacje", key: "events", match: "/realizacje" },
+  { href: "/#konfigurator", key: "venueHire", match: "/#konfigurator" },
+  { href: "/#dojazd", key: "location", match: "/#dojazd" },
+  { href: "/kontakt", key: "contact", match: "/kontakt" },
+];
 
 export const heroContent = {
-  badge: "Stocznia Cesarska · Hala 40A · Gdańsk",
+  badge: "Stocznia Cesarska · Gdańsk",
   title: "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni.",
   subtitle:
     "Historyczna wręgownia (~800 m²) z zapleczem scenicznym, konferencyjnym i kawiarnianym — na koncerty, konferencje, gale i eventy z energią.",
@@ -49,14 +57,14 @@ export const eventFormats = [
 
 export const hostContent = {
   title: "Od zabytkowej wręgowni po tętniącą życiem Halę Radość.",
-  body: "Hala 40A to jeden z unikalnych poprzemysłowych budynków Stoczni Cesarskiej, któremu daliśmy nowe życie. Gospodarzem obiektu jest Kościół Radość — współczesna gdańska wspólnota, która od lat angażuje się w życie miasta, kulturę i budowanie relacji. Wynajmując Halę Radość na swoje wydarzenie, zyskujesz nie tylko wyjątkową architekturę i życzliwą obsługę, ale też wspierasz rozwój otwartej przestrzeni społeczno-kulturalnej w Gdańsku.",
+  body: "Hala Radość to jeden z unikalnych poprzemysłowych budynków Stoczni Cesarskiej, któremu daliśmy nowe życie. Wynajmując Halę Radość na swoje wydarzenie, zyskujesz nie tylko wyjątkową architekturę i życzliwą obsługę, ale też wspierasz rozwój otwartej przestrzeni społeczno-kulturalnej w Gdańsku.",
 };
 
 export const locationContent = {
   title: "Dojazd — Stocznia Cesarska",
-  lead: `${contact.hallCode}, ${contact.address.district}, ${contact.address.city}`,
+  lead: "Hala Radość, Stocznia Cesarska, Gdańsk",
   drivers:
-    "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 / ul. Odlewników (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS).",
+    "Wejście na teren Stoczni Cesarskiej od strony ul. Dokowej 1 / ul. Odlewników (w pobliżu ul. Ks. Jerzego Popiełuszki i ECS). Bezpośrednie wejście z poziomu ulicy — cały obiekt na parterze bez barier, z przystosowaną toaletą. Podjazd autem lub busem zarówno pod główne wejście do Foyer, jak i pod boczne wejście techniczne / ewakuacyjne prosto na Salę Główną.",
   transit:
     "Ok. 8–10 min pieszo z przystanku SKM Gdańsk Stocznia oraz ok. 15 min z dworca Gdańsk Główny; blisko przystanków tramwajowych (Brama Oliwska / Jana z Kolna).",
   parking:
@@ -68,14 +76,13 @@ export const siteMeta = {
   defaultTitle:
     "Hala Radość — industrialna przestrzeń eventowa | Stocznia Cesarska, Gdańsk",
   defaultDescription:
-    "Hala Radość (Hala 40A) w Stoczni Cesarskiej w Gdańsku — ~800 m² na konferencje, koncerty, gale i wydarzenia. Zapytaj o termin i wycenę.",
+    "Hala Radość w Stoczni Cesarskiej w Gdańsku — ~800 m² na konferencje, koncerty, gale i wydarzenia. Zapytaj o termin i wycenę.",
   locale: "pl_PL",
   keywords: [
     "wynajem sali Gdańsk Stocznia",
     "hala eventowa Gdańsk",
     "sala konferencyjna Stocznia Cesarska",
     "Hala Radość",
-    "Hala 40A",
     "sala koncertowa Gdańsk",
   ],
 };

@@ -3,26 +3,43 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { navigation } from "@/data/content";
 import { images } from "@/data/images";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
-const cinematicRoutes = new Set(["/", "/przestrzenie", "/realizacje", "/kontakt"]);
+const cinematicRoutes = new Set([
+  "/",
+  "/przestrzenie",
+  "/realizacje",
+  "/kontakt",
+]);
 
 export function Header() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
+  const normalizedPath =
+    pathname.length > 1 && pathname.endsWith("/")
+      ? pathname.slice(0, -1)
+      : pathname;
+
   const overCinematic =
-    cinematicRoutes.has(pathname) && !scrolled && !open;
+    cinematicRoutes.has(normalizedPath) && !scrolled && !open;
+
+  // Sync scroll before paint — avoids cinematic↔solid header flash on reload
+  useLayoutEffect(() => {
+    setScrolled(window.scrollY > 4);
+  }, [normalizedPath]);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
+    const onScroll = () => setScrolled(window.scrollY > 4);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -35,21 +52,22 @@ export function Header() {
   }, [open]);
 
   const logo = overCinematic ? images.logo.white : images.logo.black;
+  const langVariant = overCinematic ? "cinematic" : "light";
 
   return (
     <header
       className={cn(
-        "no-print sticky top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter,color] duration-300",
+        "no-print sticky top-0 z-[60] border-b transition-[background-color,border-color,color] duration-200",
         overCinematic
           ? "border-white/20 bg-anthracite/40 text-paper backdrop-blur-xl supports-[backdrop-filter]:bg-anthracite/35"
           : "border-border-light/80 bg-paper/95 text-ink shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur-md",
       )}
     >
-      <div className="container-site flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
+      <div className="container-site flex h-16 items-center justify-between gap-3 md:h-[4.5rem] lg:gap-4">
         <Link
           href="/"
-          className="relative flex h-9 w-[148px] items-center sm:h-10 sm:w-[170px]"
-          aria-label="Hala Radość — strona główna"
+          className="relative flex h-8 w-[120px] min-w-0 shrink items-center sm:h-10 sm:w-[170px] sm:shrink-0"
+          aria-label={t.nav.homeAria}
           onClick={() => setOpen(false)}
         >
           <Image
@@ -63,20 +81,20 @@ export function Header() {
         </Link>
 
         <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Główna nawigacja"
+          className="hidden items-center gap-0.5 xl:gap-1 lg:flex"
+          aria-label={t.nav.mainNav}
         >
           {navigation.map((item) => {
             const active =
-              item.match.startsWith("/") &&
-              !item.match.includes("#") &&
-              pathname === item.match;
+              normalizedPath === item.match ||
+              (item.match === "/przestrzenie" &&
+                normalizedPath.startsWith("/przestrzenie/"));
             return (
               <Link
-                key={item.label}
+                key={item.key}
                 href={item.href}
                 className={cn(
-                  "rounded-[2px] px-3 py-2 text-sm font-medium transition-colors",
+                  "rounded-[2px] px-2 py-2 text-[13px] font-medium whitespace-nowrap transition-colors xl:px-2.5 xl:text-sm",
                   overCinematic
                     ? active
                       ? "text-white"
@@ -86,31 +104,34 @@ export function Header() {
                       : "text-ink/80 hover:bg-ink/5 hover:text-ink",
                 )}
               >
-                {item.label}
+                {t.nav[item.key]}
               </Link>
             );
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
+          <div className="hidden lg:block">
+            <LanguageSwitch variant={langVariant} />
+          </div>
           <Button
             href="/#konfigurator"
-            className="inline-flex shrink-0 whitespace-nowrap px-3 text-xs sm:px-5 sm:text-sm"
+            className="inline-flex max-w-[11.5rem] shrink truncate px-2.5 text-xs sm:max-w-none sm:px-4 sm:text-sm lg:px-3 xl:px-5"
             variant="primary"
           >
-            Zapytaj o termin
+            {t.nav.checkAvailability}
           </Button>
           <button
             type="button"
             className={cn(
-              "inline-flex h-11 w-11 items-center justify-center rounded-[2px] lg:hidden",
+              "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] lg:hidden",
               overCinematic
                 ? "border border-white/25 bg-white/10 text-paper"
                 : "border border-border-light bg-warm-white text-ink",
             )}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Zamknij menu" : "Otwórz menu"}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={20} /> : <Menu size={20} />}
@@ -125,16 +146,19 @@ export function Header() {
         >
           <nav
             className="container-site flex flex-col gap-1 py-4"
-            aria-label="Menu mobilne"
+            aria-label={t.nav.mobileNav}
           >
+            <div className="mb-3">
+              <LanguageSwitch variant="light" />
+            </div>
             {navigation.map((item) => (
               <Link
-                key={item.label}
+                key={item.key}
                 href={item.href}
                 className="rounded-[2px] px-3 py-3 text-base font-medium text-ink hover:bg-ink/5"
                 onClick={() => setOpen(false)}
               >
-                {item.label}
+                {t.nav[item.key]}
               </Link>
             ))}
             <Button
@@ -142,7 +166,7 @@ export function Header() {
               className="mt-2 w-full"
               onClick={() => setOpen(false)}
             >
-              Zapytaj o termin
+              {t.nav.checkAvailability}
             </Button>
           </nav>
         </div>

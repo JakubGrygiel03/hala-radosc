@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces, IBM_Plex_Mono } from "next/font/google";
-import { Footer } from "@/components/layout/Footer";
-import { Header } from "@/components/layout/Header";
+import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { CmsContentProvider } from "@/components/cms/CmsContentProvider";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { localeBootScript } from "@/components/i18n/locale-boot-script";
+import { SiteChrome } from "@/components/layout/SiteChrome";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { contact } from "@/data/contact";
 import { siteMeta } from "@/data/content";
@@ -21,7 +23,7 @@ const body = DM_Sans({
   display: "swap",
 });
 
-const mono = IBM_Plex_Mono({
+const mono = JetBrains_Mono({
   variable: "--font-mono",
   subsets: ["latin", "latin-ext"],
   weight: ["400", "500"],
@@ -29,9 +31,11 @@ const mono = IBM_Plex_Mono({
 });
 
 const metadataBase = new URL(
-  process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://hala-radosc.vercel.app",
+  process.env.NEXT_PUBLIC_SITE_URL
+    ? process.env.NEXT_PUBLIC_SITE_URL
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : contact.siteUrl,
 );
 
 export const metadata: Metadata = {
@@ -82,13 +86,20 @@ export default function RootLayout({
   return (
     <html
       lang="pl"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
       className={`${display.variable} ${body.variable} ${mono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: localeBootScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-paper text-ink">
-        <JsonLd />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <CmsContentProvider>
+          <LanguageProvider>
+            <JsonLd />
+            <SiteChrome>{children}</SiteChrome>
+          </LanguageProvider>
+        </CmsContentProvider>
       </body>
     </html>
   );

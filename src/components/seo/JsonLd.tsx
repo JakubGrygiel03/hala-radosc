@@ -1,12 +1,25 @@
 import { contact } from "@/data/contact";
 import { siteMeta } from "@/data/content";
 
+function isConcreteProfileUrl(raw: string): boolean {
+  try {
+    const parsed = new URL(raw);
+    return parsed.pathname.replace(/\//g, "").length > 0;
+  } catch {
+    return false;
+  }
+}
+
 export function JsonLd() {
+  const sameAs = [
+    contact.social.facebook.url,
+    contact.social.instagram.url,
+  ].filter(isConcreteProfileUrl);
+
   const data = {
     "@context": "https://schema.org",
     "@type": "EventVenue",
     name: contact.venueName,
-    alternateName: contact.hallCode,
     description: siteMeta.defaultDescription,
     url: contact.siteUrl,
     telephone: contact.phoneDisplay,
@@ -25,18 +38,15 @@ export function JsonLd() {
       longitude: contact.maps.lng,
     },
     isAccessibleForFree: false,
-    sameAs: [
-      "https://radosckosciol.org",
-      "https://www.facebook.com/radosckosciol",
-      "https://www.instagram.com/radosckosciol/",
-      "https://www.youtube.com/@radosckosciol",
-    ],
+    ...(sameAs.length > 0 ? { sameAs } : {}),
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

@@ -1,8 +1,25 @@
 import type { NextConfig } from "next";
 
+const isStaticExport = process.env.BUILD_TARGET === "static";
+const isProd = process.env.NODE_ENV === "production";
+
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isProd ? "" : " 'unsafe-eval'"}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "frame-src https://www.google.com https://maps.google.com",
+  // ws/wss: Turbopack HMR in dev; keeps connect-src from blocking live reload
+  `connect-src 'self'${isProd ? "" : " ws: wss:"}`,
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  poweredByHeader: false,
   turbopack: {
     rules: {
       "*.css": {
@@ -11,73 +28,99 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  images: {
-    formats: ["image/avif", "image/webp"],
-  },
-  async redirects() {
-    return [
-      {
-        source: "/o-nas",
-        destination: "/#gospodarz",
-        permanent: true,
-      },
-      {
-        source: "/o-nas/",
-        destination: "/#gospodarz",
-        permanent: true,
-      },
-      {
-        source: "/sala-koncertowa",
-        destination: "/przestrzenie#sala-glowna",
-        permanent: true,
-      },
-      {
-        source: "/sala-koncertowa/",
-        destination: "/przestrzenie#sala-glowna",
-        permanent: true,
-      },
-      {
-        source: "/sala-konferencyjne",
-        destination: "/przestrzenie#sale-konferencyjne",
-        permanent: true,
-      },
-      {
-        source: "/sala-konferencyjne/",
-        destination: "/przestrzenie#sale-konferencyjne",
-        permanent: true,
-      },
-      {
-        source: "/foyer",
-        destination: "/przestrzenie#foyer",
-        permanent: true,
-      },
-      {
-        source: "/foyer/",
-        destination: "/przestrzenie#foyer",
-        permanent: true,
-      },
-      {
-        source: "/kawiarnia",
-        destination: "/przestrzenie#kawiarnia",
-        permanent: true,
-      },
-      {
-        source: "/kawiarnia/",
-        destination: "/przestrzenie#kawiarnia",
-        permanent: true,
-      },
-      {
-        source: "/nasze-realizacje",
-        destination: "/realizacje",
-        permanent: true,
-      },
-      {
-        source: "/nasze-realizacje/",
-        destination: "/realizacje",
-        permanent: true,
-      },
-    ];
-  },
+  ...(isStaticExport
+    ? {
+        output: "export" as const,
+        trailingSlash: true,
+        images: { unoptimized: true },
+      }
+    : {
+        images: {
+          formats: ["image/avif", "image/webp"] as ("image/avif" | "image/webp")[],
+          qualities: [75, 85],
+        },
+        async redirects() {
+          return [
+            {
+              source: "/sala-koncertowa",
+              destination: "/przestrzenie/sala-glowna",
+              permanent: true,
+            },
+            {
+              source: "/sala-koncertowa/",
+              destination: "/przestrzenie/sala-glowna",
+              permanent: true,
+            },
+            {
+              source: "/sala-konferencyjne",
+              destination: "/przestrzenie/sale-konferencyjne",
+              permanent: true,
+            },
+            {
+              source: "/sala-konferencyjne/",
+              destination: "/przestrzenie/sale-konferencyjne",
+              permanent: true,
+            },
+            {
+              source: "/foyer",
+              destination: "/przestrzenie/foyer",
+              permanent: true,
+            },
+            {
+              source: "/foyer/",
+              destination: "/przestrzenie/foyer",
+              permanent: true,
+            },
+            {
+              source: "/kawiarnia",
+              destination: "/przestrzenie/kawiarnia",
+              permanent: true,
+            },
+            {
+              source: "/kawiarnia/",
+              destination: "/przestrzenie/kawiarnia",
+              permanent: true,
+            },
+            {
+              source: "/nasze-realizacje",
+              destination: "/realizacje",
+              permanent: true,
+            },
+            {
+              source: "/nasze-realizacje/",
+              destination: "/realizacje",
+              permanent: true,
+            },
+          ];
+        },
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: [
+                { key: "X-Content-Type-Options", value: "nosniff" },
+                { key: "X-Frame-Options", value: "DENY" },
+                {
+                  key: "Referrer-Policy",
+                  value: "strict-origin-when-cross-origin",
+                },
+                {
+                  key: "Permissions-Policy",
+                  value: "camera=(), microphone=(), geolocation=()",
+                },
+                {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=31536000; includeSubDomains",
+                },
+                {
+                  key: "Content-Security-Policy",
+                  value: contentSecurityPolicy,
+                },
+              ],
+            },
+          ];
+        },
+      }),
 };
 
 export default nextConfig;

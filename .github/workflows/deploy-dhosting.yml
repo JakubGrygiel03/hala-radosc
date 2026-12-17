@@ -1,0 +1,86 @@
+name: Deploy to dhosting.pl
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment"
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
+        default: staging
+
+jobs:
+  deploy:
+    name: Static export → dhosting.pl (${{ inputs.environment }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Setup PHP 8.3 + Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          tools: composer
+          coverage: none
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Install PHPMailer (public/api)
+        run: composer install --no-dev --optimize-autoloader -d public/api
+
+      - name: Remove Next.js API routes for static export
+        run: rm -rf src/app/api
+
+      - name: Build static export
+        env:
+          BUILD_TARGET: static
+          NEXT_PUBLIC_INQUIRY_ENDPOINT: /api/inquiry.php
+        run: npm run build
+
+      - name: Resolve deploy path
+        id: target
+        run: |
+          if [ "${{ inputs.environment }}" = "production" ]; then
+            echo "path=${{ secrets.DHOSTING_PROD_PATH }}" >> "$GITHUB_OUTPUT"
+            echo "label=production (halaradosc.pl)" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=${{ secrets.DHOSTING_STAGING_PATH }}" >> "$GITHUB_OUTPUT"
+            echo "label=staging (nowa.halaradosc.pl)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy via SSH + rsync
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.DHOSTING_SSH_KEY }}
+          SSH_HOST: ${{ secrets.DHOSTING_SSH_HOST }}
+          SSH_USER: ${{ secrets.DHOSTING_SSH_USER }}
+          DEPLOY_PATH: ${{ steps.target.outputs.path }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SSH_PRIVATE_KEY}" ] || [ -z "${SSH_HOST}" ] || [ -z "${SSH_USER}" ] || [ -z "${DEPLOY_PATH}" ]; then
+            echo "Missing DHOSTING_* secrets (SSH key/host/user or deploy path)."
+            exit 1
+          fi
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+          echo "Deploying to ${{ steps.target.outputs.label }} → ${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}"
+          rsync -avz --delete \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new" \
+            out/ "${SSH_USER}@${SSH_HOST}:${DEPLOY_PATH}/"

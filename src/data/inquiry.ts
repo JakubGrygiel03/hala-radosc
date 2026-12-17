@@ -1,4 +1,6 @@
+import { getMessages, type Locale } from "./i18n";
 import type { SpaceId } from "./spaces";
+import { isSpaceId } from "./spaces";
 
 export type InquiryEventType =
   | "konferencja"
@@ -22,6 +24,9 @@ export type InquiryFormData = {
   extras: ExtraNeed[];
   preferredDate: string;
   flexibleDate: boolean;
+  preferredHours: string;
+  flexibleHours: boolean;
+  siteVisitRequested: boolean;
   fullName: string;
   organization: string;
   email: string;
@@ -70,7 +75,7 @@ export const guestRangeOptions: Array<{ id: GuestRange; label: string }> = [
 ];
 
 export const spaceNeedOptions: Array<{ id: SpaceId; label: string }> = [
-  { id: "sala-glowna", label: "Sala Główna" },
+  { id: "sala-glowna", label: "Sala Koncertowa" },
   { id: "sale-konferencyjne", label: "Sale Konferencyjne" },
   { id: "foyer", label: "Foyer / Strefa Expo" },
   { id: "kawiarnia", label: "Kawiarnia / Przerwa kawowa" },
@@ -90,6 +95,9 @@ export const emptyInquiry: InquiryFormData = {
   extras: [],
   preferredDate: "",
   flexibleDate: false,
+  preferredHours: "",
+  flexibleHours: false,
+  siteVisitRequested: false,
   fullName: "",
   organization: "",
   email: "",
@@ -98,44 +106,64 @@ export const emptyInquiry: InquiryFormData = {
   consent: false,
 };
 
-export function labelEventType(type: InquiryEventType | null) {
-  return eventTypeOptions.find((o) => o.id === type)?.label ?? "—";
+export function labelEventType(
+  type: InquiryEventType | null,
+  locale: Locale = "pl",
+) {
+  if (!type) return "—";
+  return getMessages(locale).inquiry.eventTypes[type]?.label ?? "—";
 }
 
-export function labelGuestRange(range: GuestRange | null) {
-  return guestRangeOptions.find((o) => o.id === range)?.label ?? "—";
+export function labelGuestRange(
+  range: GuestRange | null,
+  locale: Locale = "pl",
+) {
+  if (!range) return "—";
+  return getMessages(locale).inquiry.guestRanges[range] ?? "—";
 }
 
-export function buildBriefText(data: InquiryFormData): string {
+export function resolveSpacePrefill(value: string | null): SpaceId | null {
+  if (!value) return null;
+  return isSpaceId(value) ? value : null;
+}
+
+export function buildBriefText(
+  data: InquiryFormData,
+  locale: Locale = "pl",
+): string {
+  const m = getMessages(locale).inquiry;
+  const c = getMessages(locale).common;
+
   const spaces =
     data.spaces.length > 0
-      ? data.spaces
-          .map((id) => spaceNeedOptions.find((s) => s.id === id)?.label ?? id)
-          .join(", ")
-      : "nie wskazano";
+      ? data.spaces.map((id) => m.spaceOptions[id] ?? id).join(", ")
+      : c.notSpecified;
   const extras =
     data.extras.length > 0
-      ? data.extras
-          .map((id) => extraNeedOptions.find((s) => s.id === id)?.label ?? id)
-          .join(", ")
-      : "brak";
+      ? data.extras.map((id) => m.extras[id] ?? id).join(", ")
+      : c.none;
   const date = data.flexibleDate
-    ? "termin elastyczny"
-    : data.preferredDate || "nie wskazano";
+    ? m.briefFlexibleDate
+    : data.preferredDate || c.notSpecified;
+  const hours = data.flexibleHours
+    ? m.briefFlexibleHours
+    : data.preferredHours || c.notSpecified;
 
   return [
-    "Zapytanie o wynajem — Hala Radość (Hala 40A)",
+    m.briefHeader,
     "============================================",
-    `Typ wydarzenia: ${labelEventType(data.eventType)}`,
-    `Liczba gości: ${labelGuestRange(data.guestRange)}`,
-    `Wybrane strefy: ${spaces}`,
-    `Dodatkowe potrzeby: ${extras}`,
-    `Preferowany termin: ${date}`,
+    `${m.briefLabels.type}: ${labelEventType(data.eventType, locale)}`,
+    `${m.briefLabels.guests}: ${labelGuestRange(data.guestRange, locale)}`,
+    `${m.briefLabels.zones}: ${spaces}`,
+    `${m.briefLabels.extras}: ${extras}`,
+    `${m.briefLabels.date}: ${date}`,
+    `${m.briefLabels.hours}: ${hours}`,
+    `${m.briefLabels.siteVisit}: ${data.siteVisitRequested ? c.yes : c.no}`,
     "",
-    `Imię i nazwisko: ${data.fullName || "—"}`,
-    `Firma / organizacja: ${data.organization || "—"}`,
-    `E-mail: ${data.email || "—"}`,
-    `Telefon: ${data.phone || "—"}`,
-    `Uwagi: ${data.notes || "—"}`,
+    `${m.briefLabels.contact}: ${data.fullName || "—"}`,
+    `${m.fields.organization}: ${data.organization || "—"}`,
+    `${m.briefLabels.email}: ${data.email || "—"}`,
+    `${m.fields.phone}: ${data.phone || "—"}`,
+    `${m.fields.notes}: ${data.notes || "—"}`,
   ].join("\n");
 }

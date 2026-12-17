@@ -2,15 +2,11 @@
  * KONFIGURACJA KONTAKTOWA HALI RADOŚĆ
  * =====================================
  * Po spotkaniu z biurem Hali podmień wyłącznie wartości w tym pliku.
- *
- * UWAGA (komentarz roboczy — NIE pokazywać w UI):
- * Na starej stronie WP występowały dwa numery: +48 698 757 929 (kontakt)
- * oraz +48 698 797 929 (stopka). Poniżej używamy wariantu 757 z sekcji kontaktowej.
  */
 
 export const contact = {
   venueName: "Hala Radość",
-  hallCode: "Hala 40A",
+  districtLine: "Stocznia Cesarska · Gdańsk",
   email: "kontakt@halaradosc.pl",
   phone: "+48698757929",
   phoneDisplay: "+48 698 757 929",
@@ -20,7 +16,17 @@ export const contact = {
     postalCode: "80-863",
     city: "Gdańsk",
     country: "Polska",
-    full: "Hala Radość (Hala 40A), ul. Dokowa 1 / ul. Odlewników, Stocznia Cesarska, 80-863 Gdańsk",
+    full: "Hala Radość, ul. Dokowa 1 / ul. Odlewników, Stocznia Cesarska, 80-863 Gdańsk",
+  },
+  social: {
+    facebook: {
+      label: "Facebook — Hala Radość",
+      url: "https://www.facebook.com/profile.php?id=61574322111569",
+    },
+    instagram: {
+      label: "Instagram — Hala Radość",
+      url: "https://www.instagram.com/halaradosc",
+    },
   },
   maps: {
     lat: 54.3708,

@@ -1,0 +1,88 @@
+"use client";
+
+import { Mail, MapPin, Phone } from "lucide-react";
+import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { InquiryConfiguratorLazy } from "@/components/inquiry/InquiryConfiguratorLazy";
+import { LocationFaq } from "@/components/home/LocationFaq";
+import { Button } from "@/components/ui/Button";
+import { CinematicHero } from "@/components/ui/CinematicHero";
+import { images } from "@/data/images";
+
+export function KontaktPageView() {
+  const { t } = useLanguage();
+  const { content } = useCmsContent();
+  const contact = content.contact;
+  const copy = t.kontakt;
+
+  return (
+    <>
+      <CinematicHero
+        title={copy.title}
+        subtitle={copy.subtitle}
+        image={images.pageHeroes.contact}
+        meta={copy.districtMeta}
+        actions={
+          <>
+            <Button href="#konfigurator" variant="primary">
+              {copy.fillInquiry}
+            </Button>
+            <Button href={`tel:${contact.phone}`} variant="outline-light">
+              {copy.callUs}
+            </Button>
+          </>
+        }
+      />
+
+      <section className="border-b border-border-light bg-paper">
+        <div className="container-site py-10 md:py-12">
+          <ul className="grid gap-8 sm:grid-cols-3">
+            <li>
+              <Mail className="size-5 text-brick" aria-hidden />
+              <p className="mt-3 text-xs tracking-[0.06em] text-muted">
+                {copy.email}
+              </p>
+              <a
+                href={`mailto:${contact.email}`}
+                className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+              >
+                {contact.email}
+              </a>
+            </li>
+            <li>
+              <Phone className="size-5 text-brick" aria-hidden />
+              <p className="mt-3 text-xs tracking-[0.06em] text-muted">
+                {copy.phone}
+              </p>
+              <a
+                href={`tel:${contact.phone}`}
+                className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+              >
+                {contact.phoneDisplay}
+              </a>
+            </li>
+            <li>
+              <MapPin className="size-5 text-brick" aria-hidden />
+              <p className="mt-3 text-xs tracking-[0.06em] text-muted">
+                {copy.address}
+              </p>
+              <a
+                href={contact.maps.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+              >
+                {contact.address.streetPrimary}, {contact.address.district},{" "}
+                {contact.address.city}
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <InquiryConfiguratorLazy />
+
+      <LocationFaq />
+    </>
+  );
+}

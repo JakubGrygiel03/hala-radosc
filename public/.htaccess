@@ -1,0 +1,34 @@
+# Hala Radość — LiteSpeed / Apache (dhosting.pl)
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Blokada wrażliwych ścieżek
+  RewriteRule (^|/)\.git - [F,L]
+  RewriteRule (^|/)\.env - [F,L]
+  RewriteRule ^api/composer\.(json|lock)$ - [F,L]
+  RewriteRule ^api/vendor/ - [F,L]
+
+  # Wymuszenie HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Stare URL-e WordPress → nowe ścieżki Next.js (trailingSlash)
+  RewriteRule ^sala-koncertowa/?$ /przestrzenie/sala-glowna/ [R=301,L]
+  RewriteRule ^sala-konferencyjne/?$ /przestrzenie/sale-konferencyjne/ [R=301,L]
+  RewriteRule ^foyer/?$ /przestrzenie/foyer/ [R=301,L]
+  RewriteRule ^kawiarnia/?$ /przestrzenie/kawiarnia/ [R=301,L]
+  RewriteRule ^nasze-realizacje/?$ /realizacje/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; frame-src https://www.google.com https://maps.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+</IfModule>
+
+ErrorDocument 404 /404.html

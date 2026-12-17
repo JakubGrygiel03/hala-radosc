@@ -7,9 +7,5 @@ export function formatPhoneDisplay(phone: string) {
 }
 
 export function buildMailto(email: string, subject: string, body: string) {
-  const params = new URLSearchParams({
-    subject,
-    body,
-  });
-  return `mailto:${email}?${params.toString()}`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
