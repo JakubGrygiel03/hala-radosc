@@ -1,15 +1,65 @@
 "use client";
 
 import Image from "next/image";
+import { useMemo, useState } from "react";
+import {
+  Accessibility,
+  ArrowUpDown,
+  Car,
+  DoorOpen,
+  LayoutGrid,
+} from "lucide-react";
+import {
+  aboutBeforeAfter,
+  aboutFinishedHall,
+  archivePhotos,
+} from "@/data/about";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localize } from "@/lib/cms-messages";
 import { Button } from "@/components/ui/Button";
+import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export function AboutPageView() {
   const { t, locale } = useLanguage();
   const { content } = useCmsContent();
   const copy = t.about;
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState(0);
+
+  const lightboxImages = useMemo(() => {
+    const renovation = (
+      content.archivePhotos.length > 0 ? content.archivePhotos : archivePhotos
+    ).map((photo) => ({
+      src: photo.src,
+      alt:
+        "alt" in photo && typeof photo.alt === "object"
+          ? localize(photo.alt, locale)
+          : locale === "en"
+            ? ((photo as { altEn?: string }).altEn ??
+              (photo as { alt: string }).alt)
+            : (photo as { alt: string }).alt,
+    }));
+    return [
+      ...renovation,
+      {
+        src: aboutFinishedHall.src,
+        alt:
+          locale === "en"
+            ? aboutFinishedHall.altEn
+            : aboutFinishedHall.alt,
+      },
+    ];
+  }, [content.archivePhotos, locale]);
+
+  const gridPhotos = (
+    content.archivePhotos.length > 0 ? content.archivePhotos : [...archivePhotos]
+  ).slice(1);
+
+  function openLightbox(index: number) {
+    setLightboxIndex(index);
+    setLightboxOpen(true);
+  }
 
   return (
     <>
@@ -134,22 +184,77 @@ export function AboutPageView() {
             </h2>
             <p className="max-w-sm text-sm text-muted-dark">{copy.archiveLead}</p>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 md:gap-3">
-            {content.archivePhotos.map((photo, index) => (
-              <div
-                key={`${photo.src}-${index}`}
-                className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron"
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-4">
+            {(
+              [
+                {
+                  src: aboutBeforeAfter.before.src,
+                  alt:
+                    locale === "en"
+                      ? aboutBeforeAfter.before.altEn
+                      : aboutBeforeAfter.before.alt,
+                  label: locale === "en" ? "Before" : "Przed",
+                  lightboxIndex: 0,
+                },
+                {
+                  src: aboutBeforeAfter.after.src,
+                  alt:
+                    locale === "en"
+                      ? aboutBeforeAfter.after.altEn
+                      : aboutBeforeAfter.after.alt,
+                  label: locale === "en" ? "Today" : "Dziś",
+                  lightboxIndex: lightboxImages.length - 1,
+                },
+              ] as const
+            ).map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                onClick={() => openLightbox(item.lightboxIndex)}
+                className="group relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4"
               >
                 <Image
-                  src={photo.src}
-                  alt={localize(photo.alt, locale)}
+                  src={item.src}
+                  alt={item.alt}
                   fill
-                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                  unoptimized={photo.src.startsWith("data:")}
-                  className="object-cover transition-transform duration-700 hover:scale-[1.04]"
+                  sizes="(max-width: 767px) 100vw, 50vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
-              </div>
+                <span className="absolute top-3 left-3 rounded-[2px] bg-anthracite/80 px-2.5 py-1 text-xs font-semibold tracking-wide text-paper">
+                  {item.label}
+                </span>
+              </button>
             ))}
+          </div>
+
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+            {gridPhotos.map((photo, index) => {
+              const alt =
+                "alt" in photo && typeof photo.alt === "object"
+                  ? localize(photo.alt, locale)
+                  : locale === "en"
+                    ? ((photo as { altEn?: string }).altEn ??
+                      (photo as { alt: string }).alt)
+                    : (photo as { alt: string }).alt;
+              return (
+                <button
+                  key={`${photo.src}-${index}`}
+                  type="button"
+                  onClick={() => openLightbox(index + 1)}
+                  className="group relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4"
+                >
+                  <Image
+                    src={photo.src}
+                    alt={alt}
+                    fill
+                    sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 25vw"
+                    unoptimized={photo.src.startsWith("data:")}
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -158,51 +263,83 @@ export function AboutPageView() {
         className="bg-paper py-10 md:py-12"
         aria-labelledby="about-highlights-title"
       >
-        <div className="container-site">
-          <h2
-            id="about-highlights-title"
-            className="font-display max-w-2xl text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink"
-          >
-            {copy.highlightsTitle}
-          </h2>
-          <ol className="mt-8 divide-y divide-border-light border-y border-border-light">
-            {copy.highlights.map((item, index) => (
+        <div className="container-site grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
+          <div>
+            <h2
+              id="about-highlights-title"
+              className="font-display text-[clamp(1.65rem,3vw,2.35rem)] font-semibold leading-[1.15] text-ink"
+            >
+              {copy.highlightsTitle}
+            </h2>
+            <div className="relative mt-6 aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
+              <Image
+                src="/images/przestrzenie/foyer/foyer-1.webp"
+                alt={
+                  locale === "en"
+                    ? "Hala Radość foyer — spacious entrance area"
+                    : "Foyer Hali Radość — przestronna strefa wejściowa"
+                }
+                fill
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+          <ul className="divide-y divide-border-light border-y border-border-light">
+            {(
+              [
+                DoorOpen,
+                Accessibility,
+                Car,
+                ArrowUpDown,
+                LayoutGrid,
+              ] as const
+            ).map((Icon, index) => (
               <li
                 key={`highlight-${index}`}
-                className="grid gap-3 py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-6 sm:py-6"
+                className="flex gap-4 py-5 md:gap-5 md:py-6"
               >
-                <span className="font-mono-label text-sm text-brick">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <p className="text-base leading-relaxed text-muted md:text-[1.05rem]">
-                  {item}
+                <Icon
+                  className="mt-0.5 size-5 shrink-0 text-brick"
+                  aria-hidden
+                  strokeWidth={1.5}
+                />
+                <p className="text-base leading-relaxed text-ink">
+                  {copy.highlights[index]}
                 </p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </section>
 
-      <section className="bg-warm-white">
-        <div className="container-site flex flex-col gap-6 border-t border-border-light py-12 md:flex-row md:items-center md:justify-between md:py-14">
+      <section className="border-b border-white/15 bg-anthracite text-paper">
+        <div className="container-site flex flex-col gap-6 py-12 md:flex-row md:items-center md:justify-between md:py-14">
           <div className="max-w-xl">
-            <h2 className="font-display text-2xl font-semibold text-ink md:text-[1.75rem]">
+            <h2 className="font-display text-2xl font-semibold md:text-[1.75rem]">
               {copy.ctaTitle}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-muted-dark md:text-base">
               {copy.ctaBody}
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button href="/przestrzenie" variant="primary">
-              {copy.ctaSpaces}
-            </Button>
-            <Button href="/wynajem" variant="secondary">
+            <Button href="/wynajem" variant="primary">
               {copy.ctaInquiry}
+            </Button>
+            <Button href="/przestrzenie" variant="outline-light">
+              {copy.ctaSpaces}
             </Button>
           </div>
         </div>
       </section>
+
+      <ImageLightbox
+        images={lightboxImages}
+        initialIndex={lightboxIndex}
+        isOpen={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+      />
     </>
   );
 }

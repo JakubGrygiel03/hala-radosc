@@ -10,71 +10,92 @@ export const aboutChapter = {
   },
 } as const;
 
-/** Galeria przemiany: od ruiny do gotowej sceny (remont-01 … remont-13). */
+/** Para „Przed / Dziś” — ta sama perspektywa w stronę sceny. */
+export const aboutBeforeAfter = {
+  before: {
+    src: "/images/archiwum/remont-01.webp",
+    alt: "Hala przed remontem — puste wnętrze w stronę przyszłej sceny",
+    altEn: "Hall before renovation — empty interior looking toward the future stage",
+  },
+  after: {
+    src: "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp",
+    alt: "Sala koncertowa dziś — widok na scenę i rzędy krzeseł",
+    altEn: "Concert hall today — view of the stage and seating",
+  },
+} as const;
+
+/** Galeria przemiany: remont-01 … remont-13 (CMS + lightbox). */
 export const archivePhotos = [
   {
     src: "/images/archiwum/remont-01.webp",
-    alt: "Remont Hali Radość — wczesny etap prac w pustym wnętrzu",
-    altEn: "Hala Radość renovation — early works in the empty interior",
+    alt: "Hala przed remontem — puste wnętrze w stronę przyszłej sceny",
+    altEn: "Hall before renovation — empty interior looking toward the future stage",
   },
   {
     src: "/images/archiwum/remont-02.webp",
-    alt: "Remont Hali Radość — odsłonięta konstrukcja i prace budowlane",
-    altEn: "Hala Radość renovation — exposed structure and construction works",
+    alt: "Remont — odsłonięta konstrukcja i prace budowlane",
+    altEn: "Renovation — exposed structure and construction works",
   },
   {
     src: "/images/archiwum/remont-03.webp",
-    alt: "Remont Hali Radość — porządkowanie przestrzeni hali",
-    altEn: "Hala Radość renovation — clearing the hall space",
+    alt: "Remont — porządkowanie przestrzeni hali",
+    altEn: "Renovation — clearing the hall space",
   },
   {
     src: "/images/archiwum/remont-04.webp",
-    alt: "Remont Hali Radość — prace przy ścianach i instalacji",
-    altEn: "Hala Radość renovation — wall and installation works",
+    alt: "Remont — prace przy ścianach i instalacji",
+    altEn: "Renovation — wall and installation works",
   },
   {
     src: "/images/archiwum/remont-05.webp",
-    alt: "Remont Hali Radość — postęp prac w środkowej części hali",
-    altEn: "Hala Radość renovation — progress in the middle of the hall",
+    alt: "Remont — postęp w środkowej części hali",
+    altEn: "Renovation — progress in the middle of the hall",
   },
   {
     src: "/images/archiwum/remont-06.webp",
-    alt: "Remont Hali Radość — przygotowanie strefy scenicznej",
-    altEn: "Hala Radość renovation — preparing the stage area",
+    alt: "Remont — przygotowanie strefy scenicznej",
+    altEn: "Renovation — preparing the stage area",
   },
   {
     src: "/images/archiwum/remont-07.webp",
-    alt: "Remont Hali Radość — montaż elementów wykończeniowych",
-    altEn: "Hala Radość renovation — installing finishing elements",
+    alt: "Remont — montaż elementów wykończeniowych",
+    altEn: "Renovation — installing finishing elements",
   },
   {
     src: "/images/archiwum/remont-08.webp",
-    alt: "Remont Hali Radość — coraz bardziej uporządkowane wnętrze",
-    altEn: "Hala Radość renovation — increasingly ordered interior",
+    alt: "Remont — coraz bardziej uporządkowane wnętrze",
+    altEn: "Renovation — increasingly ordered interior",
   },
   {
     src: "/images/archiwum/remont-09.webp",
-    alt: "Remont Hali Radość — zaawansowane prace wykończeniowe",
-    altEn: "Hala Radość renovation — advanced finishing works",
+    alt: "Remont — zaawansowane prace wykończeniowe",
+    altEn: "Renovation — advanced finishing works",
   },
   {
     src: "/images/archiwum/remont-10.webp",
-    alt: "Remont Hali Radość — przestrzeń zbliża się do finalnego kształtu",
-    altEn: "Hala Radość renovation — space nearing its final form",
+    alt: "Remont — przestrzeń zbliża się do finalnego kształtu",
+    altEn: "Renovation — space nearing its final form",
   },
   {
     src: "/images/archiwum/remont-11.webp",
-    alt: "Remont Hali Radość — ostatnie prace przed otwarciem",
-    altEn: "Hala Radość renovation — final works before opening",
+    alt: "Remont — prace w końcowej fazie adaptacji",
+    altEn: "Renovation — late-stage adaptation works",
   },
   {
     src: "/images/archiwum/remont-12.webp",
-    alt: "Remont Hali Radość — niemal gotowa sala z oświetleniem",
-    altEn: "Hala Radość renovation — nearly finished hall with lighting",
+    alt: "Remont — niemal gotowa sala z oświetleniem",
+    altEn: "Renovation — nearly finished hall with lighting",
   },
   {
     src: "/images/archiwum/remont-13.webp",
-    alt: "Gotowa scena Hali Radość po remoncie",
-    altEn: "Finished stage of Hala Radość after renovation",
+    alt: "Remont — prace przy scenie z rusztowaniem",
+    altEn: "Renovation — stage area works with scaffolding still in place",
   },
 ];
+
+/** Gotowa sala — zamyka lightbox przemiany. */
+export const aboutFinishedHall = {
+  src: "/images/przestrzenie/sala-glowna/sala-koncertowa-1.webp",
+  alt: "Sala koncertowa dziś — widok na scenę i rzędy krzeseł",
+  altEn: "Concert hall today — view of the stage and seating",
+} as const;
