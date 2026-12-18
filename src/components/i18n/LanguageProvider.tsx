@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
+import { resolveClientLocale } from "@/components/i18n/locale-resolve";
 import {
   LANG_STORAGE_KEY,
   type Locale,
@@ -26,23 +27,8 @@ type LanguageContextValue = {
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 const LANG_CHANGE_EVENT = "hala-lang-change";
 
-function isLocale(value: string | null | undefined): value is Locale {
-  return value === "pl" || value === "en";
-}
-
 function readClientLocale(): Locale {
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const fromQuery = params.get("lang");
-    if (isLocale(fromQuery)) return fromQuery;
-    const fromDom = document.documentElement.getAttribute("data-locale");
-    if (isLocale(fromDom)) return fromDom;
-    const stored = window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (isLocale(stored)) return stored;
-  } catch {
-    /* ignore */
-  }
-  return "pl";
+  return resolveClientLocale();
 }
 
 function applyDocumentLocale(next: Locale) {
