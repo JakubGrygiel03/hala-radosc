@@ -4,9 +4,11 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { cn } from "@/lib/utils";
 
 type Variant = "cinematic" | "light" | "dark";
+type Mode = "full" | "compact";
 
 type Props = {
   variant?: Variant;
+  mode?: Mode;
   className?: string;
 };
 
@@ -22,19 +24,49 @@ const inactiveStyles: Record<Variant, string> = {
   dark: "text-muted-dark",
 };
 
-export function LanguageSwitch({ variant = "light", className }: Props) {
+const compactTextStyles: Record<Variant, string> = {
+  cinematic: "text-paper",
+  light: "text-ink",
+  dark: "text-paper",
+};
+
+export function LanguageSwitch({
+  variant = "light",
+  mode = "full",
+  className,
+}: Props) {
   const { locale, localeReady, toggleLocale, t } = useLanguage();
   const nextLocale = locale === "pl" ? "EN" : "PL";
+  const ariaLabel = `${t.common.languageSwitch} (${nextLocale})`;
+
+  if (mode === "compact") {
+    return (
+      <button
+        type="button"
+        onClick={toggleLocale}
+        aria-label={ariaLabel}
+        className={cn(
+          "inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[2px] text-xs font-semibold tracking-wide uppercase transition-[transform,opacity,box-shadow] duration-200 ease-out hover:opacity-95 hover:shadow-[0_0_0_1px_rgba(183,73,45,0.35)] active:scale-[0.97] focus-visible:outline-offset-2",
+          shellStyles[variant],
+          compactTextStyles[variant],
+          !localeReady && "pointer-events-none",
+          className,
+        )}
+      >
+        {nextLocale}
+      </button>
+    );
+  }
 
   return (
     <button
       type="button"
       onClick={toggleLocale}
-      aria-label={`${t.common.languageSwitch} (${nextLocale})`}
+      aria-label={ariaLabel}
       className={cn(
         "relative inline-grid h-9 shrink-0 cursor-pointer grid-cols-2 items-center rounded-[2px] p-0.5 transition-[transform,opacity,box-shadow] duration-200 ease-out hover:opacity-95 hover:shadow-[0_0_0_1px_rgba(183,73,45,0.35)] active:scale-[0.97] focus-visible:outline-offset-2",
         shellStyles[variant],
-        !localeReady && "pointer-events-none opacity-0",
+        !localeReady && "pointer-events-none",
         className,
       )}
     >

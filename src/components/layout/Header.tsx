@@ -33,7 +33,7 @@ function getScrollScrolled() {
 }
 
 export function Header() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const pathname = usePathname();
   const scrolled = useSyncExternalStore(
     subscribeScroll,
@@ -59,6 +59,7 @@ export function Header() {
 
   const logo = overCinematic ? images.logo.white : images.logo.black;
   const langVariant = overCinematic ? "cinematic" : "light";
+  const ctaShort = locale === "en" ? "Enquire" : "Zapytaj";
 
   return (
     <header
@@ -69,10 +70,10 @@ export function Header() {
           : "border-border-light/80 bg-paper/95 text-ink shadow-[0_1px_0_rgba(0,0,0,0.04)] backdrop-blur-md",
       )}
     >
-      <div className="container-site flex h-16 items-center justify-between gap-3 md:h-[4.5rem] lg:gap-4">
+      <div className="container-site flex h-16 items-center justify-between gap-2 min-[380px]:gap-3 md:h-[4.5rem] lg:gap-4">
         <Link
           href="/"
-          className="relative flex h-8 w-[120px] min-w-0 shrink items-center sm:h-10 sm:w-[170px] sm:shrink-0"
+          className="relative flex h-8 w-[96px] min-w-0 shrink items-center min-[380px]:w-[110px] sm:h-10 sm:w-[170px] sm:shrink-0"
           aria-label={t.nav.homeAria}
           onClick={() => setOpen(false)}
         >
@@ -115,16 +116,23 @@ export function Header() {
           })}
         </nav>
 
-        <div className="flex shrink-0 items-center gap-2">
-          <div className="hidden lg:block">
-            <LanguageSwitch variant={langVariant} />
-          </div>
+        <div className="flex shrink-0 items-center gap-1.5 min-[380px]:gap-2">
+          <LanguageSwitch
+            variant={langVariant}
+            className="h-11 min-h-11 lg:h-9"
+          />
           <Button
             href="/wynajem"
-            className="inline-flex max-w-[11.5rem] shrink truncate px-2.5 text-xs sm:max-w-none sm:px-4 sm:text-sm lg:px-3 xl:px-5"
+            className="inline-flex shrink px-2 py-2.5 text-xs min-[380px]:px-2.5 sm:px-4 sm:py-3 sm:text-sm lg:px-3 xl:px-5"
             variant="primary"
           >
-            {t.nav.checkAvailability}
+            <span className="sr-only">{t.nav.checkAvailability}</span>
+            <span aria-hidden className="max-[379px]:hidden">
+              {t.nav.checkAvailability}
+            </span>
+            <span aria-hidden className="hidden max-[379px]:inline">
+              {ctaShort}
+            </span>
           </Button>
           <button
             type="button"
@@ -153,9 +161,6 @@ export function Header() {
             className="container-site flex flex-col gap-1 py-4"
             aria-label={t.nav.mobileNav}
           >
-            <div className="mb-3">
-              <LanguageSwitch variant="light" />
-            </div>
             {navigation.map((item) => (
               <Link
                 key={item.key}
