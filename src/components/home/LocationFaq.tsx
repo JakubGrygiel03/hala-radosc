@@ -10,6 +10,7 @@ import {
 import { Car, ExternalLink, MapPin, TrainFront } from "lucide-react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { AddressText } from "@/components/ui/AddressText";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images } from "@/data/images";
@@ -138,7 +139,7 @@ export function LocationFaq() {
               {t.location.parkingLabel.trim()}
             </p>
             <p className="text-sm leading-relaxed text-muted md:text-base">
-              {t.location.parking}
+              <AddressText text={t.location.parking} />
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
               <Button

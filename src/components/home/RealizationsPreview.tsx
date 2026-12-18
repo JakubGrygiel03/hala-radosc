@@ -8,6 +8,7 @@ import { cmsRealizationToRealization } from "@/lib/cms-adapters";
 import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
+import { firstSentence } from "@/lib/utils";
 
 export function RealizationsPreview() {
   const { t, locale } = useLanguage();
@@ -76,8 +77,8 @@ export function RealizationsPreview() {
                   <h3 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h3>
-                  <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted md:text-sm">
-                    {copy.summary}
+                  <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
+                    {firstSentence(copy.summary)}
                   </p>
                 </article>
               </Link>

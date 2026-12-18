@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import { Maximize2 } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { SpaceFloorPlan, SpaceGalleryImage, SpaceId } from "@/data/spaces";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/utils";
 
@@ -27,8 +28,14 @@ export function SpaceDetailMedia({
   floorPlansLead,
   spaceName,
 }: Props) {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const ui = t.spacesUi;
+  const sanitaryPhrases =
+    locale === "pl"
+      ? [
+          "toaleta w pełni przystosowana do potrzeb osób z niepełnosprawnościami",
+        ]
+      : ["fully accessible restroom"];
   const localizedPlans = t.spaceContent[spaceId].floorPlans;
   const plansWithImages = floorPlans.filter((plan) => plan.imageSrc);
 
@@ -145,7 +152,12 @@ export function SpaceDetailMedia({
             {sanitaryIntro && sanitaryIntro.length > 0 ? (
               <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted md:text-base">
                 {sanitaryIntro.map((paragraph, index) => (
-                  <p key={`sanitary-intro-${index}`}>{paragraph}</p>
+                  <p key={`sanitary-intro-${index}`}>
+                    <EmphasizedText
+                      text={paragraph}
+                      phrases={sanitaryPhrases}
+                    />
+                  </p>
                 ))}
               </div>
             ) : null}

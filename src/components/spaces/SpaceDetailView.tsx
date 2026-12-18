@@ -23,7 +23,47 @@ import {
 } from "@/lib/cms-adapters";
 import { SpaceDetailMedia } from "@/components/spaces/SpaceDetailMedia";
 import { Button } from "@/components/ui/Button";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { cn } from "@/lib/utils";
+
+const overviewPhrasesBySpace: Record<
+  SpaceId,
+  { pl: string[]; en: string[] }
+> = {
+  "sala-glowna": {
+    pl: ["250 osób", "ekran LED, nagłośnienie", "oświetlenie sceniczne"],
+    en: ["250 guests", "LED screen, sound system", "stage lighting"],
+  },
+  "sale-konferencyjne": {
+    pl: [
+      "czterema salami o powierzchni ok. 40 m² każda",
+      "Elastyczne możliwości ustawienia stołów i krzeseł",
+      "wyposażenie multimedialne",
+    ],
+    en: [
+      "four rooms of about 40 m² each",
+      "Flexible table and chair layouts",
+      "multimedia equipment",
+    ],
+  },
+  foyer: {
+    pl: ["ok. 120 m²", "system nagłośnienia, telewizor oraz wygodne kanapy."],
+    en: [
+      "about 120 m²",
+      "a sound system, a TV, and comfortable sofas",
+    ],
+  },
+  kawiarnia: {
+    pl: [
+      "profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio",
+      "obsługę strefy kawiarnianej",
+    ],
+    en: [
+      "professional dual-group Rancilio espresso machine",
+      "staff the café zone",
+    ],
+  },
+};
 
 const idealIcons: LucideIcon[] = [
   Mic2,
@@ -51,6 +91,8 @@ export function SpaceDetailView({ spaceId }: Props) {
     : null;
   const copy = t.spaceContent[spaceId];
   const ui = t.spacesUi;
+  const overviewPhrases =
+    overviewPhrasesBySpace[spaceId]?.[locale === "en" ? "en" : "pl"] ?? [];
 
   if (!space || !copy) {
     return null;
@@ -112,7 +154,12 @@ export function SpaceDetailView({ spaceId }: Props) {
             </h1>
             <div className="mt-5 space-y-4 text-base leading-relaxed text-muted md:mt-6 md:space-y-5 md:text-[1.05rem]">
               {copy.overview.map((paragraph, index) => (
-                <p key={`${spaceId}-overview-${index}`}>{paragraph}</p>
+                <p key={`${spaceId}-overview-${index}`}>
+                  <EmphasizedText
+                    text={paragraph}
+                    phrases={overviewPhrases}
+                  />
+                </p>
               ))}
             </div>
           </div>

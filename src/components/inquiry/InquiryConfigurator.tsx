@@ -790,81 +790,112 @@ export function InquiryConfigurator({
             </div>
           </form>
 
-          <aside className="h-fit rounded-[2px] bg-olive-dark p-6 text-white lg:sticky lg:top-24">
-            <p className="font-mono-label text-xs tracking-wide text-white/80">
-              {i.briefTitle}
-            </p>
-            <dl className="mt-5 space-y-4 text-sm">
-              <BriefRow
-                label={i.briefLabels.type}
-                value={labelEventType(data.eventType, locale)}
-              />
-              <BriefRow
-                label={i.briefLabels.guests}
-                value={labelGuestRange(data.guestRange, locale)}
-              />
-              <BriefRow
-                label={i.briefLabels.zones}
-                value={
-                  data.spaces.length
-                    ? data.spaces
-                        .map((id) => i.spaceOptions[id] ?? id)
-                        .join(", ")
-                    : "—"
-                }
-              />
-              <BriefRow
-                label={i.briefLabels.extras}
-                value={
-                  data.extras.length
-                    ? data.extras.map((id) => i.extras[id] ?? id).join(", ")
-                    : "—"
-                }
-              />
-              <BriefRow
-                label={i.briefLabels.date}
-                value={
-                  data.flexibleDate
-                    ? t.common.flexible
-                    : data.preferredDate || "—"
-                }
-              />
-              <BriefRow
-                label={i.briefLabels.hours}
-                value={
-                  submitData.flexibleHours
-                    ? t.common.flexible
-                    : submitData.preferredHours || "—"
-                }
-              />
-              <BriefRow
-                label={i.briefLabels.siteVisit}
-                value={
-                  data.siteVisitRequested ? t.common.yes : t.common.no
-                }
-              />
-              <BriefRow
-                label={i.briefLabels.contact}
-                value={data.fullName || "—"}
-              />
-              <BriefRow
-                label={i.briefLabels.email}
-                value={data.email || "—"}
-              />
-            </dl>
-            {i.responseTime ? (
-              <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
-            ) : null}
-          </aside>
+          {(() => {
+            const briefRows = [
+              {
+                label: i.briefLabels.type,
+                value: labelEventType(data.eventType, locale),
+                filled: Boolean(data.eventType),
+              },
+              {
+                label: i.briefLabels.guests,
+                value: labelGuestRange(data.guestRange, locale),
+                filled: Boolean(data.guestRange),
+              },
+              {
+                label: i.briefLabels.zones,
+                value: data.spaces.length
+                  ? data.spaces
+                      .map((id) => i.spaceOptions[id] ?? id)
+                      .join(", ")
+                  : "—",
+                filled: data.spaces.length > 0,
+              },
+              {
+                label: i.briefLabels.extras,
+                value: data.extras.length
+                  ? data.extras.map((id) => i.extras[id] ?? id).join(", ")
+                  : "—",
+                filled: data.extras.length > 0,
+              },
+              {
+                label: i.briefLabels.date,
+                value: data.flexibleDate
+                  ? t.common.flexible
+                  : data.preferredDate || "—",
+                filled: data.flexibleDate || Boolean(data.preferredDate),
+              },
+              {
+                label: i.briefLabels.hours,
+                value: submitData.flexibleHours
+                  ? t.common.flexible
+                  : submitData.preferredHours || "—",
+                filled:
+                  submitData.flexibleHours ||
+                  Boolean(submitData.preferredHours) ||
+                  hoursMode === "allDay",
+              },
+              {
+                label: i.briefLabels.siteVisit,
+                value: data.siteVisitRequested ? t.common.yes : t.common.no,
+                filled: data.siteVisitRequested,
+              },
+              {
+                label: i.briefLabels.contact,
+                value: data.fullName || "—",
+                filled: Boolean(data.fullName.trim()),
+              },
+              {
+                label: i.briefLabels.email,
+                value: data.email || "—",
+                filled: Boolean(data.email.trim()),
+              },
+            ];
+            const hasFilledBrief = briefRows.some((row) => row.filled);
+
+            return (
+              <aside
+                className={cn(
+                  "h-fit rounded-[2px] bg-olive-dark p-6 text-white lg:sticky lg:top-24",
+                  !hasFilledBrief && "hidden lg:block",
+                )}
+              >
+                <p className="font-mono-label text-xs tracking-wide text-white/80">
+                  {i.briefTitle}
+                </p>
+                <dl className="mt-5 space-y-4 text-sm">
+                  {briefRows.map((row) => (
+                    <BriefRow
+                      key={row.label}
+                      label={row.label}
+                      value={row.value}
+                      className={row.filled ? undefined : "hidden lg:block"}
+                    />
+                  ))}
+                </dl>
+                {i.responseTime ? (
+                  <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
+                ) : null}
+              </aside>
+            );
+          })()}
         </div>
       </div>
     </section>
   );
 }
 
-function BriefRow({ label, value }: { label: string; value: string }) {
+function BriefRow({
+  label,
+  value,
+  className,
+}: {
+  label: string;
+  value: string;
+  className?: string;
+}) {
   return (
-    <div className="border-b border-white/15 pb-3">
+    <div className={cn("border-b border-white/15 pb-3", className)}>
       <dt className="text-xs text-white/75">{label}</dt>
       <dd className="mt-1 font-medium text-white">{value}</dd>
     </div>

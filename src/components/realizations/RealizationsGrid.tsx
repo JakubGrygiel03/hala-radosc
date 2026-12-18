@@ -11,7 +11,7 @@ import {
 } from "@/data/realizations";
 import { cmsRealizationToRealization } from "@/lib/cms-adapters";
 import { RealizationGalleryModal } from "@/components/realizations/RealizationGalleryModal";
-import { cn } from "@/lib/utils";
+import { cn, firstSentence } from "@/lib/utils";
 
 type CategoryId = "wszystkie" | RealizationCategory;
 
@@ -24,13 +24,6 @@ const categoryOrder: CategoryId[] = [
   "okolicznosciowe",
   "kultura",
 ];
-
-/** Krótki opis na kafelku: pełne pierwsze zdanie, bez urywania wielokropkiem. */
-function cardSummary(text: string) {
-  const trimmed = text.trim();
-  const match = trimmed.match(/^[\s\S]*?[.!?…](?=\s|$)/);
-  return (match?.[0] ?? trimmed).trim();
-}
 
 export function RealizationsGrid() {
   const { t, locale } = useLanguage();
@@ -118,7 +111,7 @@ export function RealizationsGrid() {
                     {copy.title}
                   </h2>
                   <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
-                    {cardSummary(copy.summary)}
+                    {firstSentence(copy.summary)}
                   </p>
                   <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
                     <Images className="size-3.5" aria-hidden />

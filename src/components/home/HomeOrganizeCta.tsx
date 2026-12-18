@@ -39,11 +39,11 @@ export function HomeOrganizeCta() {
       className="section-anchor bg-paper py-6 md:py-8"
       aria-labelledby="home-organize-title"
     >
-      <div className="container-site grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+      <div className="container-site grid items-center gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-12">
         <div>
           <h2
             id="home-organize-title"
-            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-balance text-ink"
+            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-balance text-ink lg:text-[clamp(1.7rem,2.2vw,2.35rem)] lg:leading-[1.15]"
           >
             {title}
           </h2>

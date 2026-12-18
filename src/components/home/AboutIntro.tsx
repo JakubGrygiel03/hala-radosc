@@ -35,11 +35,8 @@ export function AboutIntro() {
             </p>
             <p>{polishOrphans(copy.p2)}</p>
           </div>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/wynajem" variant="primary">
-              {t.nav.checkAvailability}
-            </Button>
-            <Button href="/o-nas" variant="secondary">
+          <div className="mt-8">
+            <Button href="/o-nas" variant="primary">
               {copy.cta}
             </Button>
           </div>

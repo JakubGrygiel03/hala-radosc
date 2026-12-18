@@ -18,12 +18,37 @@ import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import { localize } from "@/lib/cms-messages";
 import { Button } from "@/components/ui/Button";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 
 export function AboutPageView() {
   const { t, locale } = useLanguage();
   const { content } = useCmsContent();
   const copy = t.about;
+  const chapterPhrases =
+    locale === "pl"
+      ? [
+          "Stoczni Cesarskiej w Gdańsku",
+          "miejsce, które łączy przeszłość z teraźniejszością",
+        ]
+      : [
+          "Gdańsk's Imperial Shipyard",
+          "connecting past and present",
+        ];
+  const visionPhrases =
+    locale === "pl"
+      ? [
+          "współczesne potrzeby miasta i jego mieszkańców",
+          "wielofunkcyjną przestrzeń społeczno-kulturalną",
+          "W 2025 roku wizja stała się rzeczywistością",
+          "Chcemy, aby każde kolejne wydarzenie było częścią nowej historii tego budynku.",
+        ]
+      : [
+          "contemporary needs of the city and its residents",
+          "multifunctional community and cultural space",
+          "In 2025 the vision became reality",
+          "We want every next event to become part of this building's new story.",
+        ];
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -86,7 +111,7 @@ export function AboutPageView() {
               {copy.chapterTitle}
             </h2>
             <p className="mt-3 text-base leading-relaxed text-muted md:text-[1.05rem]">
-              {copy.chapterBody}
+              <EmphasizedText text={copy.chapterBody} phrases={chapterPhrases} />
             </p>
           </div>
 
@@ -155,12 +180,17 @@ export function AboutPageView() {
                 <>
                   <div className="space-y-5 text-base leading-relaxed text-muted md:text-[1.05rem] lg:columns-2 lg:gap-10 [&>p]:break-inside-avoid">
                     {columns.map((paragraph, index) => (
-                      <p key={`vision-${index}`}>{paragraph}</p>
+                      <p key={`vision-${index}`}>
+                        <EmphasizedText
+                          text={paragraph}
+                          phrases={visionPhrases}
+                        />
+                      </p>
                     ))}
                   </div>
                   {closing ? (
                     <p className="font-display mt-8 text-[clamp(1.35rem,2.2vw,1.6rem)] leading-snug text-ink">
-                      {closing}
+                      <EmphasizedText text={closing} phrases={visionPhrases} />
                     </p>
                   ) : null}
                 </>

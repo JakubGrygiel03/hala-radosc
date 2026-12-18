@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
+import { AddressText } from "@/components/ui/AddressText";
 import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { navigation } from "@/data/content";
 
@@ -27,7 +28,9 @@ export function Footer() {
           </p>
           <p className="mt-4 flex items-start gap-2 text-sm text-muted-dark">
             <MapPin className="mt-0.5 size-4 shrink-0 text-brick" aria-hidden />
-            <span>{t.footer.addressFull}</span>
+            <span>
+              <AddressText text={t.footer.addressFull} />
+            </span>
           </p>
         </div>
 
