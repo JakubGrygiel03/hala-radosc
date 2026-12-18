@@ -29,11 +29,11 @@ export const contact = {
     },
   },
   maps: {
-    lat: 54.3708,
-    lng: 18.6542,
+    lat: 54.3613677,
+    lng: 18.6559937,
     googleMapsUrl: "https://maps.app.goo.gl/CSA3PT7fzDJhe8Cu6",
     embedUrl:
-      "https://www.google.com/maps?q=Hala+Rado%C5%9B%C4%87+Stocznia+Cesarska+Gda%C5%84sk+Dokowa&z=16&output=embed",
+      "https://www.google.com/maps?q=Hala%20Rado%C5%9B%C4%87%2C%20Dokowa%201%2C%2080-863%20Gda%C5%84sk&z=16&output=embed",
   },
   responseTime: "",
   siteUrl: "https://halaradosc.pl",
