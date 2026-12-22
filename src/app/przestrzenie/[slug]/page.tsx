@@ -22,7 +22,10 @@ export async function generateMetadata({
   const space = spacesById[slug];
   return {
     title: space.name,
-    description: space.overview[0] ?? space.description,
+    description:
+      space.id === "sale-konferencyjne"
+        ? space.description
+        : (space.overview[0] ?? space.description),
     alternates: { canonical: `/przestrzenie/${space.id}` },
   };
 }

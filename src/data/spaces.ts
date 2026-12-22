@@ -95,6 +95,9 @@ export const spaces: Space[] = [
     ],
     technicalSpecs: [
       "Pojemność sali: do 250 osób",
+      "Powierzchnia sali ze sceną: ok. 323 m²",
+      "Powierzchnia sali bez sceny: ok. 263 m² (18,5 × 14,2 m)",
+      "Wymiary sceny: 12 × 5 m (60 m²)",
       "Ekran LED o wymiarach 6 × 3 m",
       "System nagłośnienia scenicznego",
       "System oświetlenia scenicznego",
@@ -176,10 +179,10 @@ export const spaces: Space[] = [
     subtitle: "Kameralne sale warsztatowe i breakout",
     order: 2,
     description:
-      "Cztery kameralne sale (ok. 40 m², do 40 osób) na szkolenia, warsztaty i spotkania — z możliwością połączenia dwóch sal w ok. 70 m².",
+      "Cztery kameralne sale (29-39 m², do 40 osób) na szkolenia, warsztaty i spotkania, z możliwością połączenia dwóch sal w ok. 58 m².",
     overview: [
       "Sale konferencyjne Hali Radość to kameralne, funkcjonalne przestrzenie, łączące industrialny charakter wnętrz z nowoczesnym wyposażeniem i komfortowymi warunkami do pracy, nauki oraz spotkań biznesowych.",
-      "Dysponujemy czterema salami o powierzchni ok. 40 m² każda, mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 70 m².",
+      "Dysponujemy czterema salami o powierzchni od ok. 29 do ok. 39 m², mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 58 m².",
       "Elastyczne możliwości ustawienia stołów i krzeseł oraz dostępne wyposażenie multimedialne pozwalają dostosować wnętrza do charakteru wydarzenia i indywidualnych potrzeb organizatora.",
       "Przestrzenie doskonale sprawdzają się podczas szkoleń, warsztatów, prezentacji, spotkań biznesowych i kameralnych konferencji, a także jako dodatkowe sale podczas większych wydarzeń organizowanych w Hali Radość.",
     ],
@@ -226,9 +229,11 @@ export const spaces: Space[] = [
     ],
     technicalSpecs: [
       "Liczba sal konferencyjnych: 4",
-      "Powierzchnia każdej sali: ok. 40 m²",
+      "Sala 1: ok. 39 m² (6,6 × 5,9 m)",
+      "Sala 2: ok. 31 m² (5,2 × 5,9 m)",
+      "Sale 3 i 4: łączona przestrzeń, ok. 29 m² każda (sala 3: 5,2 × 5,6 m; sala 4: 5,1 × 5,6 m)",
       "Pojemność sali: do 40 osób, w zależności od konfiguracji",
-      "Możliwość połączenia dwóch sal w przestrzeń o powierzchni ok. 70 m²",
+      "Możliwość połączenia sal 3 i 4 w przestrzeń o powierzchni ok. 58 m²",
       "Duże monitory interaktywne 86\" w salach nr 1 i 2",
       "System nagłośnienia – głośniki i mikrofony",
       "Możliwość indywidualnej aranżacji stołów i krzeseł",

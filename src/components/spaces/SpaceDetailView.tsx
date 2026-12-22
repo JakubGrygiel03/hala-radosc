@@ -36,12 +36,12 @@ const overviewPhrasesBySpace: Record<
   },
   "sale-konferencyjne": {
     pl: [
-      "czterema salami o powierzchni ok. 40 m² każda",
+      "czterema salami o powierzchni od ok. 29 do ok. 39 m²",
       "Elastyczne możliwości ustawienia stołów i krzeseł",
       "wyposażenie multimedialne",
     ],
     en: [
-      "four rooms of about 40 m² each",
+      "four rooms ranging from approx. 29 to approx. 39 m²",
       "Flexible table and chair layouts",
       "multimedia equipment",
     ],

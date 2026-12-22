@@ -341,6 +341,9 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     technicalSpecs: [
       "Pojemność sali: do 250 osób",
+      "Powierzchnia sali ze sceną: ok. 323 m²",
+      "Powierzchnia sali bez sceny: ok. 263 m² (18,5 × 14,2 m)",
+      "Wymiary sceny: 12 × 5 m (60 m²)",
       "Ekran LED o wymiarach 6 × 3 m",
       "System nagłośnienia scenicznego",
       "System oświetlenia scenicznego",
@@ -383,10 +386,10 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Sale Konferencyjne",
     subtitle: "Kameralne sale warsztatowe i breakout",
     description:
-      "Cztery kameralne sale (ok. 40 m², do 40 osób) na szkolenia, warsztaty i spotkania — z możliwością połączenia dwóch sal w ok. 70 m².",
+      "Cztery kameralne sale (29-39 m², do 40 osób) na szkolenia, warsztaty i spotkania, z możliwością połączenia dwóch sal w ok. 58 m².",
     overview: [
       "Sale konferencyjne Hali Radość to kameralne, funkcjonalne przestrzenie, łączące industrialny charakter wnętrz z nowoczesnym wyposażeniem i komfortowymi warunkami do pracy, nauki oraz spotkań biznesowych.",
-      "Dysponujemy czterema salami o powierzchni ok. 40 m² każda, mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 70 m².",
+      "Dysponujemy czterema salami o powierzchni od ok. 29 do ok. 39 m², mieszczącymi do 40 osób w zależności od konfiguracji. Dwie z sal można ze sobą połączyć, tworząc większą przestrzeń o powierzchni ok. 58 m².",
       "Elastyczne możliwości ustawienia stołów i krzeseł oraz dostępne wyposażenie multimedialne pozwalają dostosować wnętrza do charakteru wydarzenia i indywidualnych potrzeb organizatora.",
       "Przestrzenie doskonale sprawdzają się podczas szkoleń, warsztatów, prezentacji, spotkań biznesowych i kameralnych konferencji, a także jako dodatkowe sale podczas większych wydarzeń organizowanych w Hali Radość.",
     ],
@@ -405,9 +408,11 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     technicalSpecs: [
       "Liczba sal konferencyjnych: 4",
-      "Powierzchnia każdej sali: ok. 40 m²",
+      "Sala 1: ok. 39 m² (6,6 × 5,9 m)",
+      "Sala 2: ok. 31 m² (5,2 × 5,9 m)",
+      "Sale 3 i 4: łączona przestrzeń, ok. 29 m² każda (sala 3: 5,2 × 5,6 m; sala 4: 5,1 × 5,6 m)",
       "Pojemność sali: do 40 osób, w zależności od konfiguracji",
-      "Możliwość połączenia dwóch sal w przestrzeń o powierzchni ok. 70 m²",
+      "Możliwość połączenia sal 3 i 4 w przestrzeń o powierzchni ok. 58 m²",
       "Duże monitory interaktywne 86\" w salach nr 1 i 2",
       "System nagłośnienia – głośniki i mikrofony",
       "Możliwość indywidualnej aranżacji stołów i krzeseł",
@@ -569,6 +574,9 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     technicalSpecs: [
       "Hall capacity: up to 250 guests",
+      "Hall area including stage: approx. 323 m²",
+      "Hall area excluding stage: approx. 263 m² (18.5 × 14.2 m)",
+      "Stage dimensions: 12 × 5 m (60 m²)",
       "LED screen measuring 6 × 3 m",
       "Stage sound system",
       "Stage lighting system",
@@ -611,10 +619,10 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     shortName: "Conference Rooms",
     subtitle: "Intimate workshop & breakout rooms",
     description:
-      "Four intimate rooms (approx. 40 m², up to 40 guests) for training, workshops, and meetings — with two rooms combinable into approx. 70 m².",
+      "Four intimate rooms (29-39 m², up to 40 guests) for training, workshops, and meetings, with the option to combine two rooms into approx. 58 m².",
     overview: [
       "The conference rooms at Hala Radość are intimate, functional spaces combining an industrial interior with modern equipment and comfortable conditions for work, learning, and business meetings.",
-      "We have four rooms of about 40 m² each, seating up to 40 guests depending on configuration. Two rooms can be combined into a larger space of about 70 m².",
+      "We have four rooms ranging from approx. 29 to approx. 39 m², seating up to 40 guests depending on configuration. Two of the rooms can be combined to create a larger space of approx. 58 m².",
       "Flexible table and chair layouts plus multimedia equipment make it easy to adapt the rooms to the event and organiser needs.",
       "The rooms work especially well for training, workshops, presentations, business meetings and intimate conferences, and as breakout rooms during larger events at Hala Radość.",
     ],
@@ -633,9 +641,11 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     ],
     technicalSpecs: [
       "Number of conference rooms: 4",
-      "Area of each room: approx. 40 m²",
+      "Room 1: approx. 39 m² (6.6 × 5.9 m)",
+      "Room 2: approx. 31 m² (5.2 × 5.9 m)",
+      "Rooms 3 and 4: combined space, approx. 29 m² each (room 3: 5.2 × 5.6 m; room 4: 5.1 × 5.6 m)",
       "Capacity: up to 40 guests, depending on configuration",
-      "Two rooms can be combined into approx. 70 m²",
+      "Rooms 3 and 4 can be combined into a space of approx. 58 m²",
       "Large 86\" interactive monitors in rooms 1 and 2",
       "Sound system — speakers and microphones",
       "Flexible table and chair layouts",
