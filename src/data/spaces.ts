@@ -452,7 +452,7 @@ export const spaces: Space[] = [
     overview: [
       "Kawiarnia Hali Radość to przestrzeń kawiarniana stanowiąca integralną część obiektu eventowego. W połączeniu z foyer tworzy komfortowe warunki do organizacji przerw kawowych, poczęstunków i spotkań towarzyszących wydarzeniom.",
       "Sercem kawiarni jest profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio, dzięki któremu uczestnicy wydarzeń mogą delektować się świeżo przygotowaną kawą. Zapewniamy również obsługę baristyczną, dostosowaną do charakteru i skali wydarzenia.",
-      "W zależności od charakteru wydarzenia oraz liczby uczestników możemy zapewnić obsługę strefy kawiarnianej, przygotować przerwy kawowe lub udostępnić zaplecze na potrzeby cateringu zewnętrznego albo wniesionego przez organizatora.",
+      "Podczas wydarzeń istnieje możliwość organizacji przerw kawowych, poczęstunku oraz pełnych posiłków. Preferowaną formą obsługi gastronomicznej jest catering zewnętrzny, który organizator może zapewnić we własnym zakresie lub przy naszym wsparciu. Dysponujemy również zapleczem kuchennym umożliwiającym przygotowanie i serwowanie poczęstunku w określonym zakresie. Szczegóły oraz dostępne możliwości ustalamy indywidualnie, w zależności od charakteru i potrzeb wydarzenia.",
     ],
     uses: [
       "Przerwy kawowe",

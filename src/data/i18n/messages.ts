@@ -510,7 +510,7 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     overview: [
       "Kawiarnia Hali Radość to przestrzeń kawiarniana stanowiąca integralną część obiektu eventowego. W połączeniu z foyer tworzy komfortowe warunki do organizacji przerw kawowych, poczęstunków i spotkań towarzyszących wydarzeniom.",
       "Sercem kawiarni jest profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio, dzięki któremu uczestnicy wydarzeń mogą delektować się świeżo przygotowaną kawą. Zapewniamy również obsługę baristyczną, dostosowaną do charakteru i skali wydarzenia.",
-      "W zależności od charakteru wydarzenia oraz liczby uczestników możemy zapewnić obsługę strefy kawiarnianej, przygotować przerwy kawowe lub udostępnić zaplecze na potrzeby cateringu zewnętrznego albo wniesionego przez organizatora.",
+      "Podczas wydarzeń istnieje możliwość organizacji przerw kawowych, poczęstunku oraz pełnych posiłków. Preferowaną formą obsługi gastronomicznej jest catering zewnętrzny, który organizator może zapewnić we własnym zakresie lub przy naszym wsparciu. Dysponujemy również zapleczem kuchennym umożliwiającym przygotowanie i serwowanie poczęstunku w określonym zakresie. Szczegóły oraz dostępne możliwości ustalamy indywidualnie, w zależności od charakteru i potrzeb wydarzenia.",
     ],
     idealForTitle: "Dopełnienie Twojego wydarzenia",
     idealForLead:
@@ -743,7 +743,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
     overview: [
       "The café at Hala Radość is a café space that forms an integral part of the event venue. Combined with the foyer, it creates comfortable conditions for coffee breaks, light refreshments, and gatherings that accompany events.",
       "At its heart is a professional dual-group Rancilio espresso machine, so guests can enjoy freshly prepared coffee. We also offer barista service tailored to the character and scale of your event.",
-      "Depending on the event and guest count, we can staff the café zone, prepare coffee breaks, or make the back-of-house available for external catering or catering brought by the organiser.",
+      "During events it is possible to organise coffee breaks, refreshments, and full meals. The preferred form of catering is external catering, which the organiser can arrange independently or with our support. We also have kitchen facilities that make it possible to prepare and serve refreshments to a certain extent. Details and available options are agreed individually, depending on the character and needs of the event.",
     ],
     idealForTitle: "The finishing touch for your event",
     idealForLead:
@@ -1093,7 +1093,8 @@ const plMessages: Messages = {
     briefFlexibleDate: "termin elastyczny",
     briefFlexibleHours: "Godziny elastyczne",
     mailtoSubject: "Zapytanie o wynajem — Hala Radość",
-    responseTime: "",
+    // TODO: na produkcję dopiero, gdy zapytania z formularza trafiają także na pocztę Mateusza. Adresu nie zgadywać.
+    responseTime: "W dni robocze odpowiadamy w ciągu kilku godzin.",
     successTitle: "Dziękujemy — brief jest gotowy",
     successDemo:
       "Tryb podglądu: skopiuj brief lub otwórz go w programie pocztowym. Na wersji produkcyjnej zapytanie trafia automatycznie na kontakt@halaradosc.pl.",
@@ -1216,7 +1217,7 @@ const plMessages: Messages = {
     "catering-kawiarnia": {
       question: "Czy istnieje możliwość organizacji cateringu i przerw kawowych?",
       answer:
-        "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Catering na wydarzenie organizują firmy zewnętrzne lub sami organizatorzy — szczegóły i możliwości ustalamy indywidualnie. Skontaktuj się z nami, aby omówić potrzeby Twojego wydarzenia.",
+        "Podczas wydarzeń istnieje możliwość organizacji przerw kawowych, poczęstunku oraz pełnych posiłków. Preferowaną formą obsługi gastronomicznej jest catering zewnętrzny, który organizator może zapewnić we własnym zakresie lub przy naszym wsparciu. Dysponujemy również zapleczem kuchennym umożliwiającym przygotowanie i serwowanie poczęstunku w określonym zakresie. Szczegóły oraz dostępne możliwości ustalamy indywidualnie, w zależności od charakteru i potrzeb wydarzenia.",
     },
     "wizja-lokalna": {
       question: "Czy można obejrzeć przestrzenie przed dokonaniem rezerwacji?",
@@ -1584,7 +1585,8 @@ const enMessages: Messages = {
     briefFlexibleDate: "flexible date",
     briefFlexibleHours: "Flexible hours",
     mailtoSubject: "Venue hire inquiry — Hala Radość",
-    responseTime: "",
+    // TODO: go live only once inquiries also reach Mateusz’s mailbox. Do not guess the address.
+    responseTime: "On business days we reply within a few hours.",
     successTitle: "Thank you — your brief is ready",
     successDemo:
       "Preview mode: copy the brief or open it in your mail app. On the live site, inquiries are sent automatically to kontakt@halaradosc.pl.",
@@ -1705,7 +1707,7 @@ const enMessages: Messages = {
     "catering-kawiarnia": {
       question: "Is catering and coffee-break service available?",
       answer:
-        "Yes. Hala Radość has a café zone that works well for coffee breaks, light refreshments, and networking. Event catering is arranged by external companies or by organisers themselves — we agree details and options individually. Get in touch to discuss what your event needs.",
+        "During events it is possible to organise coffee breaks, refreshments, and full meals. The preferred form of catering is external catering, which the organiser can arrange independently or with our support. We also have kitchen facilities that make it possible to prepare and serve refreshments to a certain extent. Details and available options are agreed individually, depending on the character and needs of the event.",
     },
     "wizja-lokalna": {
       question: "Can I visit the spaces before booking?",

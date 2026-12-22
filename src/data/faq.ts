@@ -53,7 +53,7 @@ export const faqItems: FaqItem[] = [
     id: "catering-kawiarnia",
     question: "Czy istnieje możliwość organizacji cateringu i przerw kawowych?",
     answer:
-      "Tak. Na terenie Hali Radość znajduje się strefa kawiarniana, która doskonale sprawdza się podczas przerw kawowych, poczęstunków i spotkań networkingowych. Catering na wydarzenie organizują firmy zewnętrzne lub sami organizatorzy — szczegóły i możliwości ustalamy indywidualnie. Skontaktuj się z nami, aby omówić potrzeby Twojego wydarzenia.",
+      "Podczas wydarzeń istnieje możliwość organizacji przerw kawowych, poczęstunku oraz pełnych posiłków. Preferowaną formą obsługi gastronomicznej jest catering zewnętrzny, który organizator może zapewnić we własnym zakresie lub przy naszym wsparciu. Dysponujemy również zapleczem kuchennym umożliwiającym przygotowanie i serwowanie poczęstunku w określonym zakresie. Szczegóły oraz dostępne możliwości ustalamy indywidualnie, w zależności od charakteru i potrzeb wydarzenia.",
   },
   {
     id: "wizja-lokalna",
