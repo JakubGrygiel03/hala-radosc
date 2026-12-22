@@ -857,7 +857,7 @@ export function InquiryConfigurator({
               <aside
                 className={cn(
                   "h-fit rounded-[2px] bg-olive-dark p-6 text-white lg:sticky lg:top-24",
-                  !hasFilledBrief && "hidden lg:block",
+                  !hasFilledBrief && !i.responseTime && "hidden lg:block",
                 )}
               >
                 <p className="font-mono-label text-xs tracking-wide text-white/80">
