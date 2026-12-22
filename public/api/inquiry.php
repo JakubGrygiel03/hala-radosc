@@ -10,7 +10,7 @@ const RATE_LIMIT_MAX = 5;
 const MIN_FILL_MS = 2500;
 
 const EVENT_TYPES = ['konferencja', 'koncert', 'szkolenie', 'gala', 'wystawa'];
-const GUEST_RANGES = ['do-50', '50-150', '150-300', '300-plus'];
+const GUEST_RANGES = ['do-50', '50-150', '150-250', '250-plus'];
 const SPACE_IDS = ['sala-glowna', 'sale-konferencyjne', 'foyer', 'kawiarnia'];
 const EXTRA_IDS = ['naglosnienie', 'obsluga', 'streaming', 'catering'];
 
@@ -477,8 +477,8 @@ function build_brief_text(array $data, string $locale): string
     $guestLabels = [
         'do-50' => 'do 50',
         '50-150' => '50–150',
-        '150-300' => '150–300',
-        '300-plus' => '300+',
+        '150-250' => '150–250',
+        '250-plus' => '250+',
     ];
     $spaceLabels = [
         'sala-glowna' => $locale === 'en' ? 'Main Concert Hall' : 'Sala Koncertowa',

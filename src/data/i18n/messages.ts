@@ -1144,8 +1144,8 @@ const plMessages: Messages = {
     guestRanges: {
       "do-50": "do 50",
       "50-150": "50–150",
-      "150-300": "150–300",
-      "300-plus": "300+",
+      "150-250": "150–250",
+      "250-plus": "250+",
     },
     spaceOptions: {
       "sala-glowna": "Sala Koncertowa",
@@ -1634,8 +1634,8 @@ const enMessages: Messages = {
     guestRanges: {
       "do-50": "Up to 50",
       "50-150": "50–150",
-      "150-300": "150–300",
-      "300-plus": "300+",
+      "150-250": "150–250",
+      "250-plus": "250+",
     },
     spaceOptions: {
       "sala-glowna": "Concert Hall",

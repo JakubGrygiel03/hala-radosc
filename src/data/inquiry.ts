@@ -9,7 +9,7 @@ export type InquiryEventType =
   | "gala"
   | "wystawa";
 
-export type GuestRange = "do-50" | "50-150" | "150-300" | "300-plus";
+export type GuestRange = "do-50" | "50-150" | "150-250" | "250-plus";
 
 export type ExtraNeed =
   | "naglosnienie"
@@ -70,8 +70,8 @@ export const eventTypeOptions: Array<{
 export const guestRangeOptions: Array<{ id: GuestRange; label: string }> = [
   { id: "do-50", label: "do 50" },
   { id: "50-150", label: "50–150" },
-  { id: "150-300", label: "150–300" },
-  { id: "300-plus", label: "300+" },
+  { id: "150-250", label: "150–250" },
+  { id: "250-plus", label: "250+" },
 ];
 
 export const spaceNeedOptions: Array<{ id: SpaceId; label: string }> = [
