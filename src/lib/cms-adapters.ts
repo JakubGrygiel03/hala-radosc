@@ -83,7 +83,9 @@ export function cmsRealizationToRealization(
     zones: [...item.zones],
     image: {
       src: item.coverSrc,
-      alt: localize(item.title, locale),
+      alt:
+        item.gallery.find((img) => img.src === item.coverSrc)?.alt[locale] ??
+        localize(item.title, locale),
     },
     gallery: item.gallery.map(
       (img): RealizationGalleryImage => ({

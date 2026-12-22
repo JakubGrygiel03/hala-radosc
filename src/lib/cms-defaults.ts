@@ -97,7 +97,7 @@ function buildRealizations(): CmsRealization[] {
       coverSrc: item.image.src,
       gallery: item.gallery.map((img) => ({
         src: img.src,
-        alt: L(img.alt, img.alt),
+        alt: L(img.alt, img.altEn ?? img.alt),
         caption: img.caption ? L(img.caption, img.caption) : undefined,
       })),
       published: item.published,

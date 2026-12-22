@@ -110,9 +110,11 @@ export function RealizationsGrid() {
                   <h2 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
-                    {firstSentence(copy.summary)}
-                  </p>
+                  {copy.summary ? (
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
+                      {firstSentence(copy.summary)}
+                    </p>
+                  ) : null}
                   <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
                     <Images className="size-3.5" aria-hidden />
                     {t.realizations.viewPhotos}

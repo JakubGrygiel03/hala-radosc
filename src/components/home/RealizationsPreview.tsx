@@ -77,9 +77,11 @@ export function RealizationsPreview() {
                   <h3 className="font-display mt-1 text-base font-semibold text-ink md:text-lg">
                     {copy.title}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
-                    {firstSentence(copy.summary)}
-                  </p>
+                  {copy.summary ? (
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted md:text-sm">
+                      {firstSentence(copy.summary)}
+                    </p>
+                  ) : null}
                 </article>
               </Link>
             );

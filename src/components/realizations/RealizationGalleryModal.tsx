@@ -94,19 +94,23 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
           </div>
 
           <div className="overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
-            <p className="text-sm leading-relaxed text-muted md:text-base">
-              {copy.fullDescription}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {copy.zones.map((zone) => (
-                <span
-                  key={zone}
-                  className="rounded-[2px] border border-border-light bg-warm-white px-2.5 py-1 text-xs font-medium text-ink"
-                >
-                  {zone}
-                </span>
-              ))}
-            </div>
+            {copy.fullDescription ? (
+              <p className="text-sm leading-relaxed text-muted md:text-base">
+                {copy.fullDescription}
+              </p>
+            ) : null}
+            {copy.zones.length > 0 ? (
+              <div className="mt-4 flex flex-wrap gap-2">
+                {copy.zones.map((zone) => (
+                  <span
+                    key={zone}
+                    className="rounded-[2px] border border-border-light bg-warm-white px-2.5 py-1 text-xs font-medium text-ink"
+                  >
+                    {zone}
+                  </span>
+                ))}
+              </div>
+            ) : null}
 
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
               {item.gallery.map((image, index) => (
@@ -124,6 +128,7 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
                     alt={image.alt}
                     fill
                     sizes="(max-width: 640px) 50vw, 33vw"
+                    loading="lazy"
                     unoptimized={image.src.startsWith("data:")}
                     className="object-cover transition-transform duration-400 group-hover:scale-[1.03]"
                   />

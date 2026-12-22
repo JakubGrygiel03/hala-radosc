@@ -1026,6 +1026,15 @@ const plMessages: Messages = {
         format: "Koncert chóralny",
         zones: ["Sala koncertowa", "Foyer"],
       },
+      "kreatywne-warsztaty-swiateczne": {
+        title: "Kreatywne warsztaty świąteczne",
+        categoryLabel: "Warsztaty",
+        // TODO: brak opisu od klientki — nie wymyślać treści.
+        summary: "",
+        fullDescription: "",
+        format: "Warsztaty",
+        zones: [],
+      },
     },
   },
   inquiry: {
@@ -1508,6 +1517,15 @@ const enMessages: Messages = {
           "Exceptional musical events featuring a 20-person choir with a band on the Hala Radość stage. Professional sound, stage lighting, and a spacious stage made a complex vocal-instrumental project possible in an industrial interior.",
         format: "Choral concert",
         zones: ["Concert Hall", "Foyer"],
+      },
+      "kreatywne-warsztaty-swiateczne": {
+        title: "Creative Christmas workshops",
+        categoryLabel: "Workshops",
+        // TODO: brak opisu od klientki — nie wymyślać treści.
+        summary: "",
+        fullDescription: "",
+        format: "Workshops",
+        zones: [],
       },
     },
   },
