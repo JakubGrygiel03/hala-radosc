@@ -59,11 +59,12 @@ export function HomeOrganizeCta() {
           </div>
         </div>
 
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-border-light">
           <Image
             src="/images/hero/powitanie-w-hali.webp"
             alt={imageAlt}
             fill
+            loading="eager"
             sizes="(max-width: 1023px) 100vw, 50vw"
             className="object-cover object-[center_35%]"
           />

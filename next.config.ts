@@ -27,6 +27,9 @@ const imageConfig = {
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Panel /admin (hasło demo w przeglądarce) tylko w `next dev`.
+  // W buildzie produkcyjnym pliki *.dev.tsx nie tworzą tras.
+  pageExtensions: isProd ? ["tsx", "ts"] : ["dev.tsx", "tsx", "ts"],
   turbopack: {
     rules: {
       "*.css": {
