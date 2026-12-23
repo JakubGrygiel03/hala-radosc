@@ -43,6 +43,7 @@ export function buildMessagesFromCms(
   };
 
   base.home.spacesGrid = {
+    ...base.home.spacesGrid,
     title: localize(doc.home.spacesGrid.title, locale),
     description: localize(doc.home.spacesGrid.description, locale),
     exploreCta: localize(doc.home.spacesGrid.exploreCta, locale),

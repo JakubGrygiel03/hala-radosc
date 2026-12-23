@@ -856,11 +856,11 @@ export function InquiryConfigurator({
             return (
               <aside
                 className={cn(
-                  "h-fit rounded-[2px] bg-olive-dark p-6 text-white lg:sticky lg:top-24",
+                  "h-fit rounded-[2px] bg-amarant p-6 text-white lg:sticky lg:top-24",
                   !hasFilledBrief && !i.responseTime && "hidden lg:block",
                 )}
               >
-                <p className="font-mono-label text-xs tracking-wide text-white/80">
+                <p className="text-base font-semibold text-white">
                   {i.briefTitle}
                 </p>
                 <dl className="mt-5 space-y-4 text-sm">
@@ -874,7 +874,7 @@ export function InquiryConfigurator({
                   ))}
                 </dl>
                 {i.responseTime ? (
-                  <p className="mt-6 text-xs text-white/75">{i.responseTime}</p>
+                  <p className="mt-6 text-xs text-white/90">{i.responseTime}</p>
                 ) : null}
               </aside>
             );
@@ -895,8 +895,8 @@ function BriefRow({
   className?: string;
 }) {
   return (
-    <div className={cn("border-b border-white/15 pb-3", className)}>
-      <dt className="text-xs text-white/75">{label}</dt>
+    <div className={cn("border-b border-white/25 pb-3", className)}>
+      <dt className="text-xs text-white/90">{label}</dt>
       <dd className="mt-1 font-medium text-white">{value}</dd>
     </div>
   );

@@ -82,7 +82,7 @@ export const images = {
       src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-3.webp",
       alt: "Sala konferencyjna Hali Radość — stół i krzesła w kameralnym wnętrzu",
       altEn: "Hala Radość conference room — table and chairs in an intimate interior",
-      objectClassName: "object-[center_30%]",
+      objectClassName: "object-[center_65%]",
     },
     foyer: {
       src: "/images/przestrzenie/foyer/foyer-1.webp",
@@ -129,7 +129,7 @@ export const images = {
       src: "/images/home/koncert-swiateczny.webp",
       alt: "Publiczność podczas koncertu świątecznego w Hali Radość",
       altEn: "Audience during a Christmas concert at Hala Radość",
-      objectClassName: "object-[center_22%]",
+      objectClassName: "object-[center_40%]",
     },
     {
       src: "/images/home/zespol-kawiarni.webp",
@@ -140,7 +140,7 @@ export const images = {
       src: "/images/przestrzenie/sale-konferencyjne/sala-konferencyjna-2.webp",
       alt: "Kameralna sala konferencyjna z długim stołem",
       altEn: "Intimate conference room with a long table",
-      objectClassName: "object-[center_28%]",
+      objectClassName: "object-[center_70%]",
     },
     {
       src: "/images/home/wejscie-do-hali.webp",

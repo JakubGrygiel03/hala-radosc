@@ -27,6 +27,7 @@ export type SpaceContentEntry = {
   idealFor: string[];
   technicalSpecs: string[];
   floorPlansLead?: string;
+  floorPlansNote?: string;
   sanitaryIntro?: string[];
   floorPlans: SpaceFloorPlanMessage[];
   ctaTitle: string;
@@ -83,6 +84,7 @@ export type Messages = {
     privacy: string;
     copyright: string;
     addressFull: string;
+    administrator: string;
   };
   home: {
     hero: {
@@ -107,6 +109,7 @@ export type Messages = {
       title: string;
       description: string;
       exploreCta: string;
+      tileDescriptions: Record<SpaceId, string>;
     };
     realizationsPreview: {
       title: string;
@@ -340,40 +343,46 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Produkcje filmowe i fotograficzne",
     ],
     technicalSpecs: [
+      "## Wymiary i pojemność",
       "Pojemność sali: do 250 osób",
       "Powierzchnia sali ze sceną: ok. 323 m²",
       "Powierzchnia sali bez sceny: ok. 263 m² (18,5 × 14,2 m)",
-      "Wymiary sceny: 12 × 5 m (60 m²)",
+      "Scena na podwyższeniu: 12 × 5 m (60 m²)",
+      "## Wyposażenie techniczne",
       "Ekran LED o wymiarach 6 × 3 m",
       "System nagłośnienia scenicznego",
       "System oświetlenia scenicznego",
-      "Scena na podwyższeniu",
       "Mikrofony przewodowe i bezprzewodowe",
-      "Możliwość indywidualnej aranżacji widowni",
-      "Zaplecze dla artystów i prelegentów",
-      "Dostęp do Wi-Fi",
+      "## Komfort i udogodnienia",
       "Klimatyzacja i wentylacja",
-      "Możliwość zapewnienia obsługi technicznej wydarzenia",
+      "Dostęp do Wi-Fi",
       "Dostępność dla osób z niepełnosprawnościami",
       "Dostęp do miejsc parkingowych",
+      "## Organizacja i obsługa wydarzeń",
+      "Możliwość indywidualnej aranżacji widowni",
+      "Zaplecze dla artystów i prelegentów",
+      "Opiekun obiektu podczas wydarzenia",
+      "Możliwość zapewnienia obsługi technicznej",
     ],
+    floorPlansNote:
+      "Rzuty poglądowe z zachowaniem przybliżonych wymiarów i proporcji przestrzeni.",
     floorPlansLead:
       "W zależności od formatu spotkania i liczby uczestników sala koncertowa może zostać przygotowana w różnych układach pasujących do charakteru wydarzenia.",
     floorPlans: [
       {
         id: "teatralny",
-        title: "Układ teatralny / konferencyjny",
+        title: "Układ teatralny/konferencyjny",
         capacityLabel: "250 miejsc",
       },
       {
         id: "bankietowy",
         title: "Układ bankietowy",
-        capacityLabel: "13 stołów po 8 osób, 104 miejsca",
+        capacityLabel: "90–120 miejsc (12–15 stołów po 6–10 miejsc)",
       },
       {
         id: "mieszany",
         title: "Układ mieszany: stoły i widownia",
-        capacityLabel: "146 miejsc (7 stołów po 8 + 90 krzeseł)",
+        capacityLabel: "140–155 miejsc (6–9 stołów po 6–10 miejsc + 90 krzeseł)",
       },
     ],
     ctaTitle: "Zorganizuj swoje kolejne wydarzenie w Hali Radość",
@@ -384,7 +393,7 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
   "sale-konferencyjne": {
     name: "Sale Konferencyjne",
     shortName: "Sale Konferencyjne",
-    subtitle: "Kameralne sale warsztatowe i breakout",
+    subtitle: "Kameralne sale warsztatowe",
     description:
       "Cztery kameralne sale (29-39 m², do 40 osób) na szkolenia, warsztaty i spotkania, z możliwością połączenia dwóch sal w ok. 58 m².",
     overview: [
@@ -407,21 +416,27 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Spotkania networkingowe",
     ],
     technicalSpecs: [
+      "## Wymiary i pojemność",
       "Liczba sal konferencyjnych: 4",
       "Sala 1: ok. 39 m² (6,6 × 5,9 m)",
       "Sala 2: ok. 31 m² (5,2 × 5,9 m)",
-      "Sale 3 i 4: łączona przestrzeń, ok. 29 m² każda (sala 3: 5,2 × 5,6 m; sala 4: 5,1 × 5,6 m)",
-      "Pojemność sali: do 40 osób, w zależności od konfiguracji",
-      "Możliwość połączenia sal 3 i 4 w przestrzeń o powierzchni ok. 58 m²",
-      "Duże monitory interaktywne 86\" w salach nr 1 i 2",
+      "Sala 3: ok. 29 m² (5,2 × 5,6 m)",
+      "Sala 4: ok. 29 m² (5,1 × 5,6 m)",
+      "Sale 3 i 4 po połączeniu: ok. 58 m²",
+      "Pojemność: do 40 osób, zależnie od konfiguracji",
+      "## Wyposażenie techniczne",
+      "Monitory interaktywne 86\" w salach nr 1 i 2",
       "System nagłośnienia – głośniki i mikrofony",
-      "Możliwość indywidualnej aranżacji stołów i krzeseł",
+      "Dostęp do projektora",
       "Dostęp do Wi-Fi",
-      "Dostęp do projektora i rzutnika",
+      "## Komfort i udogodnienia",
       "Klimatyzacja i wentylacja",
-      "Możliwość zapewnienia obsługi technicznej wydarzenia",
       "Dostępność dla osób z niepełnosprawnościami",
       "Dostęp do miejsc parkingowych",
+      "## Organizacja i obsługa wydarzeń",
+      "Indywidualna aranżacja stołów i krzeseł",
+      "Opiekun obiektu podczas wydarzenia",
+      "Możliwość zapewnienia obsługi technicznej",
     ],
     floorPlansLead:
       "W zależności od formatu spotkania i liczby uczestników sale konferencyjne mogą zostać przygotowane w różnych układach, zapewniających komfort pracy indywidualnej, zespołowej oraz prowadzenia prezentacji.",
@@ -476,20 +491,25 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Strefy partnerskie i ekspozycyjne",
     ],
     technicalSpecs: [
+      "## Parametry przestrzeni",
       "Powierzchnia foyer: ok. 120 m²",
+      "Otwarta, wielofunkcyjna przestrzeń",
+      "Duże industrialne okna i światło dzienne",
+      "## Wyposażenie techniczne",
       "System nagłośnienia",
-      "Telewizor multimedialny",
-      "Duże industrialne okna zapewniające dostęp do naturalnego światła",
-      "Wyposażenie wypoczynkowe – kanapy",
-      "Możliwość ustawienia stołów prostokątnych i okrągłych",
-      "Możliwość indywidualnej aranżacji przestrzeni",
-      "Możliwość organizacji szatni i rejestracji uczestników",
-      "Możliwość wydzielenia stref cateringowych, wypoczynkowych i networkingowych",
-      "Dostęp do Wi-Fi",
-      "Klimatyzacja i wentylacja",
-      "Możliwość zapewnienia obsługi technicznej wydarzenia",
-      "Dostępność dla osób z niepełnosprawnościami",
+      "Telewizor",
+      "Stoły prostokątne i okrągłe",
+      "Krzesła i kanapy",
+      "## Komfort i udogodnienia",
+      "Bezpośrednie wejście do obiektu",
+      "Dostęp do zaplecza sanitarnego",
+      "Toaleta przystosowana do potrzeb osób z niepełnosprawnościami",
       "Dostęp do miejsc parkingowych",
+      "## Organizacja i obsługa wydarzeń",
+      "Indywidualna aranżacja przestrzeni",
+      "Możliwość organizacji rejestracji i szatni",
+      "Strefy relaksu, networkingu i przerw kawowych",
+      "Opiekun obiektu podczas wydarzenia",
     ],
     sanitaryIntro: [
       "Bezpośrednio do przestrzeni foyer przylega korytarz prowadzący do nowoczesnego zaplecza sanitarnego, zapewniającego komfort uczestnikom wydarzeń organizowanych w Hali Radość.",
@@ -504,7 +524,7 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
   kawiarnia: {
     name: "Kawiarnia",
     shortName: "Kawiarnia",
-    subtitle: "Przestrzeń kawiarniana",
+    subtitle: "Strefa kawy i cateringu",
     description:
       "Przestrzeń kawiarniana z możliwością obsługi baristycznej, organizacji przerw kawowych oraz współpracy z cateringiem zewnętrznym lub wniesienia własnego cateringu przez organizatora.",
     overview: [
@@ -526,19 +546,25 @@ const plSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Wsparcie dla firm cateringowych",
     ],
     technicalSpecs: [
-      "Profesjonalny, dwugrupowy ekspres ciśnieniowy Rancilio",
+      "## Wyposażenie kawowe",
+      "Dwugrupowy ekspres ciśnieniowy Rancilio",
       "Automatyczny młynek do kawy",
       "Ekspresy przelewowe",
       "Elektryczne warniki do wody",
-      "Ceramiczna zastawa stołowa",
-      "Ok. 10 metrów bieżących blatów roboczych",
-      "Dwie lodówki",
-      "Zamrażarka",
+      "## Zaplecze kuchenne",
+      "Blaty robocze o łącznej długości ok. 10 m",
+      "Dwie lodówki i zamrażarka",
       "Zmywarka",
+      "Piekarnik i płyta indukcyjna",
+      "Ceramiczna zastawa stołowa",
+      "## Wyposażenie techniczne",
       "System nagłośnienia",
-      "Telewizor do wyświetlania menu oraz materiałów informacyjnych",
-      "Możliwość zapewnienia profesjonalnej obsługi baristycznej",
-      "Przestrzeń konsumpcyjna w przylegającym foyer",
+      "Telewizor do wyświetlania np. menu",
+      "## Organizacja i obsługa wydarzeń",
+      "Możliwość zapewnienia obsługi baristycznej",
+      "Organizacja przerw kawowych",
+      "Możliwość współpracy z cateringiem zewnętrznym",
+      "Przestrzeń dla gości w foyer",
     ],
     floorPlans: [],
     ctaTitle: "Zadbaj o każdy szczegół swojego wydarzenia",
@@ -573,23 +599,29 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Film and photo productions",
     ],
     technicalSpecs: [
+      "## Dimensions and capacity",
       "Hall capacity: up to 250 guests",
       "Hall area including stage: approx. 323 m²",
       "Hall area excluding stage: approx. 263 m² (18.5 × 14.2 m)",
-      "Stage dimensions: 12 × 5 m (60 m²)",
+      "Raised stage: 12 × 5 m (60 m²)",
+      "## Technical equipment",
       "LED screen measuring 6 × 3 m",
       "Stage sound system",
       "Stage lighting system",
-      "Raised stage",
       "Wired and wireless microphones",
-      "Custom audience layout options",
-      "Backstage for artists and speakers",
-      "Wi-Fi access",
+      "## Comfort and amenities",
       "Air conditioning and ventilation",
-      "Optional technical support for the event",
+      "Wi-Fi access",
       "Accessibility for people with disabilities",
       "Parking access",
+      "## Event organisation and support",
+      "Custom audience layout options",
+      "Backstage for artists and speakers",
+      "On-site venue host during the event",
+      "Optional technical support",
     ],
+    floorPlansNote:
+      "Indicative floor plans that keep the approximate dimensions and proportions of the space.",
     floorPlansLead:
       "Depending on the format and guest count, the concert hall can be set up in layouts that match the character of your event.",
     floorPlans: [
@@ -601,12 +633,12 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       {
         id: "bankietowy",
         title: "Banquet layout",
-        capacityLabel: "13 tables of 8, 104 seats",
+        capacityLabel: "90–120 seats (12–15 tables of 6–10)",
       },
       {
         id: "mieszany",
         title: "Mixed layout: tables and seating",
-        capacityLabel: "146 seats (7 tables of 8 + 90 chairs)",
+        capacityLabel: "140–155 seats (6–9 tables of 6–10 + 90 chairs)",
       },
     ],
     ctaTitle: "Plan your next event at Hala Radość",
@@ -617,7 +649,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
   "sale-konferencyjne": {
     name: "Conference Rooms",
     shortName: "Conference Rooms",
-    subtitle: "Intimate workshop & breakout rooms",
+    subtitle: "Intimate workshop rooms",
     description:
       "Four intimate rooms (29-39 m², up to 40 guests) for training, workshops, and meetings, with the option to combine two rooms into approx. 58 m².",
     overview: [
@@ -640,21 +672,27 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Networking meetings",
     ],
     technicalSpecs: [
+      "## Dimensions and capacity",
       "Number of conference rooms: 4",
       "Room 1: approx. 39 m² (6.6 × 5.9 m)",
       "Room 2: approx. 31 m² (5.2 × 5.9 m)",
-      "Rooms 3 and 4: combined space, approx. 29 m² each (room 3: 5.2 × 5.6 m; room 4: 5.1 × 5.6 m)",
+      "Room 3: approx. 29 m² (5.2 × 5.6 m)",
+      "Room 4: approx. 29 m² (5.1 × 5.6 m)",
+      "Rooms 3 and 4 combined: approx. 58 m²",
       "Capacity: up to 40 guests, depending on configuration",
-      "Rooms 3 and 4 can be combined into a space of approx. 58 m²",
-      "Large 86\" interactive monitors in rooms 1 and 2",
+      "## Technical equipment",
+      "86\" interactive monitors in rooms 1 and 2",
       "Sound system — speakers and microphones",
-      "Flexible table and chair layouts",
+      "Projector access",
       "Wi-Fi access",
-      "Projector and projection screen access",
+      "## Comfort and amenities",
       "Air conditioning and ventilation",
-      "Optional technical support for the event",
       "Accessibility for people with disabilities",
       "Parking access",
+      "## Event organisation and support",
+      "Flexible table and chair layouts",
+      "On-site venue host during the event",
+      "Optional technical support",
     ],
     floorPlansLead:
       "Depending on the format and guest count, the conference rooms can be set up in layouts that support individual work, teamwork, and presentations.",
@@ -709,20 +747,25 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Partner and exhibition zones",
     ],
     technicalSpecs: [
+      "## Space details",
       "Foyer area: approx. 120 m²",
+      "Open, multifunctional space",
+      "Large industrial windows and natural light",
+      "## Technical equipment",
       "Sound system",
-      "Multimedia TV",
-      "Large industrial windows with natural light",
-      "Lounge seating — sofas",
-      "Rectangular and round table options",
-      "Flexible space layout",
-      "Cloakroom and guest registration options",
-      "Option to create catering, lounge, and networking zones",
-      "Wi-Fi access",
-      "Air conditioning and ventilation",
-      "Optional technical support for the event",
-      "Accessibility for people with disabilities",
+      "TV",
+      "Rectangular and round tables",
+      "Chairs and sofas",
+      "## Comfort and amenities",
+      "Direct entrance to the venue",
+      "Access to sanitary facilities",
+      "Accessible restroom for people with disabilities",
       "Parking access",
+      "## Event organisation and support",
+      "Flexible space layout",
+      "Registration and cloakroom options",
+      "Lounge, networking and coffee-break zones",
+      "On-site venue host during the event",
     ],
     sanitaryIntro: [
       "Directly adjoining the foyer is a corridor leading to a modern sanitary facility that keeps guests comfortable during events at Hala Radość.",
@@ -737,7 +780,7 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
   kawiarnia: {
     name: "Café",
     shortName: "Café",
-    subtitle: "Café space",
+    subtitle: "Coffee and catering zone",
     description:
       "A café space with optional barista service, coffee breaks, and external or client-provided catering.",
     overview: [
@@ -759,19 +802,25 @@ const enSpaceContent: Record<SpaceId, SpaceContentEntry> = {
       "Support for catering companies",
     ],
     technicalSpecs: [
-      "Professional dual-group Rancilio espresso machine",
+      "## Coffee equipment",
+      "Dual-group Rancilio espresso machine",
       "Automatic coffee grinder",
       "Batch brew coffee makers",
       "Electric water boilers",
-      "Ceramic tableware",
-      "Approx. 10 linear metres of worktops",
-      "Two refrigerators",
-      "Freezer",
+      "## Kitchen facilities",
+      "Worktops with a total length of approx. 10 m",
+      "Two refrigerators and a freezer",
       "Dishwasher",
+      "Oven and induction hob",
+      "Ceramic tableware",
+      "## Technical equipment",
       "Sound system",
-      "TV for menus and information materials",
-      "Optional professional barista service",
-      "Seating / consumption area in the adjoining foyer",
+      "TV for displaying e.g. the menu",
+      "## Event organisation and support",
+      "Optional barista service",
+      "Coffee breaks",
+      "Cooperation with external caterers possible",
+      "Guest seating in the foyer",
     ],
     floorPlans: [],
     ctaTitle: "Take care of every detail of your event",
@@ -810,18 +859,19 @@ const plMessages: Messages = {
     blurb:
       "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni — konferencje, koncerty, bankiety i wydarzenia z energią.",
     navigation: "Nawigacja",
-    directContact: "Kontakt bezpośredni",
+    directContact: "Kontakt",
     openMaps: "Otwórz w Google Maps",
     socialMedia: "Social Media",
     privacy: "Polityka prywatności",
     copyright: "© 2026 Hala Radość · Gdańsk",
     addressFull:
       "Hala Radość, ul. Dokowa 1, Stocznia Cesarska, 80-863 Gdańsk",
+    administrator: "Administrator obiektu: Pozytywy Sp. z o.o.",
   },
   home: {
     hero: {
       badge: "Stocznia Cesarska · Gdańsk",
-      title: "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni.",
+      title: "Industrialna przestrzeń eventowa w sercu Gdańskiej Stoczni",
       subtitle:
         "Historyczna wręgownia (~800 m²) z zapleczem scenicznym, konferencyjnym i kawiarnianym — na koncerty, konferencje, gale i eventy z energią.",
       primaryCta: "Zapytaj o termin i wycenę",
@@ -845,12 +895,22 @@ const plMessages: Messages = {
       description:
         "Industrialna architektura, nowoczesne wyposażenie i różnorodność wnętrz pozwalają dostosować Halę Radość do charakteru i potrzeb Twojego wydarzenia. Odkryj nasze przestrzenie i znajdź miejsce idealne do realizacji swoich pomysłów.",
       exploreCta: "Zobacz więcej",
+      tileDescriptions: {
+        "sala-glowna":
+          "Największa przestrzeń Hali Radość – scena, oświetlenie i elastyczna aranżacja wydarzeń.",
+        "sale-konferencyjne":
+          "Cztery kameralne sale na szkolenia, warsztaty i spotkania biznesowe.",
+        foyer:
+          "Otwarta, wielofunkcyjna przestrzeń idealna na spotkania, networking i wystawy.",
+        kawiarnia:
+          "Profesjonalne zaplecze kawowe i cateringowe z możliwością obsługi baristycznej.",
+      },
     },
     realizationsPreview: {
-      title: "Zobacz wydarzenia, które organizowaliśmy",
+      title: "Zobacz wydarzenia, które odbyły się w Hali Radość",
       description:
         "Każde wydarzenie nadaje naszej przestrzeni nowy charakter. Zobacz, jak różnorodne inicjatywy, pomysły i aranżacje znajdują swoje miejsce w Hali Radość. Poznaj nasze dotychczasowe realizacje i zainspiruj się możliwościami, jakie oferujemy.",
-      cta: "Zobacz realizowane eventy",
+      cta: "Zobacz wszystkie realizacje",
     },
     organizeCta: {
       title: "Zorganizuj swoje wydarzenie w Hali Radość!",
@@ -868,16 +928,15 @@ const plMessages: Messages = {
     },
   },
   about: {
-    pageBadge: "Hala Radość",
-    pageTitle: "O nas",
-    pageLead:
-      "Industrialna przestrzeń eventowa w sercu Stoczni Cesarskiej — miejsce, które łączy historię budynku z życiem miasta.",
-    chapterTitle: "Nowy rozdział stoczniowej historii",
+    pageBadge: "",
+    pageTitle: "Poznaj Halę Radość!",
+    pageLead: "",
+    chapterTitle: "",
     chapterBody:
       "W samym sercu Stoczni Cesarskiej w Gdańsku, w przestrzeni naznaczonej wieloletnią historią przemysłu stoczniowego, powstała Hala Radość – miejsce, które łączy przeszłość z teraźniejszością, industrialną architekturę z nowoczesnością, a przede wszystkim ludzi z ich pomysłami.",
     chapterImageAlt:
       "Hala Radość przed remontem — historyczne wnętrze wręgowni",
-    historyTitle: "Miejsce z historią",
+    historyTitle: "Nowy rozdział stoczniowej historii",
     historyParagraphs: [
       "Hala Radość mieści się w zabytkowym budynku dawnej Stoczni Gdańskiej, oznaczonym numerem 40A. Przestrzeń, znana niegdyś jako Wręgownia, a później jako Hala Wydziału Produkcji Oprzyrządowania i Narzędziownia, przez lata stanowiła część infrastruktury przemysłowej stoczni.",
       "Jej architektura, charakterystyczna konstrukcja i industrialne wnętrze przypominają o pierwotnym przeznaczeniu budynku i jego związku z historią Gdańska.",
@@ -887,14 +946,15 @@ const plMessages: Messages = {
     visionBody:
       "U podstaw projektu Hali Radość pojawiła się wizja stworzenia miejsca, które będzie odpowiadało na współczesne potrzeby miasta i jego mieszkańców. Przestrzeni, w której będą mogły spotykać się różne środowiska, pokolenia, inicjatywy i pomysły. Od początku zależało nam na wykorzystaniu potencjału historycznego budynku i nadaniu mu nowej funkcji. Chcieliśmy stworzyć wielofunkcyjną przestrzeń społeczno-kulturalną, która będzie sprzyjała organizacji wydarzeń, rozwojowi kultury, działalności biznesowej i budowaniu relacji.\n\nRealizacja tej wizji wymagała kompleksowego procesu adaptacji – od przygotowania dokumentacji i projektów architektonicznych, przez prace remontowe, aż po wyposażenie i aranżację wnętrz. Jednym z najważniejszych założeń było zachowanie równowagi pomiędzy autentycznym, industrialnym charakterem budynku a nowoczesnością i funkcjonalnością przestrzeni.\n\nPowstanie Hali Radość to efekt wielu miesięcy pracy, wspólnego zaangażowania, pasji i dbałości o szczegóły. W realizację projektu zaangażowało się wiele osób, które swoimi umiejętnościami, doświadczeniem i pracą przyczyniły się do przemiany tego miejsca.\n\nW 2025 roku wizja stała się rzeczywistością. Dawna hala przemysłowa zyskała nowe życie, stając się nowoczesną, wielofunkcyjną przestrzenią spotkań i wydarzeń, która wpisuje się w zmieniający się krajobraz postoczniowego Gdańska.\n\nDziś Hala Radość to przestrzeń otwarta na biznes, kulturę, kreatywność i inicjatywy społeczne. Miejsce, w którym mogą odbywać się konferencje, koncerty, szkolenia, warsztaty, wystawy i projekty artystyczne. Chcemy, aby każde kolejne wydarzenie było częścią nowej historii tego budynku.\n\nRewitalizacja to dla nas coś więcej niż odnowienie historycznych murów. To nadanie im nowego znaczenia, przywrócenie życia i stworzenie przestrzeni, która będzie służyć ludziom przez kolejne lata.",
     archiveTitle: "Przemiana miejsca",
-    archiveLead: "Od industrialnej wręgowni do żywej przestrzeni eventowej.",
+    archiveLead: "Od historycznej wręgowni do industrialnej przestrzeni eventowej",
     highlightsTitle: "Co wyróżnia Halę Radość?",
     highlights: [
-      "Bezpośrednie wejście z zewnątrz z poziomu parteru (bez przechodzenia przez galerię handlową).",
-      "Wszystko na jednym poziomie — pełna dostępność bez barier (podjazd) i w pełni przystosowana toaleta dla osób z niepełnosprawnościami.",
-      "Wygodny podjazd autem lub busem pod oba wejścia (główne do Foyer oraz boczne prowadzące bezpośrednio na Salę Główną).",
-      "Wysoki sufit w Sali Głównej — dużo przestrzeni, oddechu i swobody realizacji scenicznej.",
-      "Elastyczny wynajem pojedynczej strefy lub dowolnej kombinacji + bezpłatna wizja lokalna przed rezerwacją.",
+      "Niezależne wejścia – główne wejście do foyer oraz boczne, prowadzące bezpośrednio do sali koncertowej.",
+      "Przestrzeń bez barier – wszystkie pomieszczenia na jednym poziomie, podjazd oraz toaleta przystosowana do potrzeb osób z niepełnosprawnościami.",
+      "Wygodny dostęp logistyczny – możliwość podjazdu pod oba wejścia, ułatwiająca transport sprzętu i obsługę wydarzeń.",
+      "Industrialny charakter – przestronne wnętrza, wysoki sufit, oryginalna architektura postoczniowa i nowoczesne wyposażenie.",
+      "Elastyczny wynajem – możliwość rezerwacji pojedynczych przestrzeni, wybranych stref lub całego obiektu.",
+      "Bezpłatna wizja lokalna – możliwość obejrzenia przestrzeni i omówienia szczegółów wydarzenia przed rezerwacją.",
     ],
     ctaTitle: "Zobacz przestrzenie i zapytaj o termin",
     ctaBody:
@@ -1029,11 +1089,12 @@ const plMessages: Messages = {
       "kreatywne-warsztaty-swiateczne": {
         title: "Kreatywne warsztaty świąteczne",
         categoryLabel: "Warsztaty",
-        // TODO: brak opisu od klientki — nie wymyślać treści.
-        summary: "",
-        fullDescription: "",
+        summary:
+          "Spotkanie dla kobiet łączące kreatywne warsztaty, świąteczną atmosferę i czas na wspólne rozmowy. Przestrzeń sprzyjająca twórczej pracy, integracji i chwili odpoczynku od codzienności.",
+        fullDescription:
+          "Spotkanie dla kobiet łączące kreatywne warsztaty, świąteczną atmosferę i czas na wspólne rozmowy. Przestrzeń sprzyjająca twórczej pracy, integracji i chwili odpoczynku od codzienności.",
         format: "Warsztaty",
-        zones: [],
+        zones: ["Foyer", "Kawiarnia"],
       },
     },
   },
@@ -1077,7 +1138,7 @@ const plMessages: Messages = {
       "Administratorem Twoich danych jest Pozytywy Sp. z o.o. Przetwarzamy je w celu obsługi zapytania i przygotowania oferty. Szczegóły znajdziesz w naszej ",
     privacyClauseLink: "Polityce prywatności",
     privacyClauseAfter: ".",
-    briefTitle: "Twój brief wydarzenia",
+    briefTitle: "Podsumowanie Twojego wydarzenia",
     briefLabels: {
       type: "Typ",
       guests: "Goście",
@@ -1123,29 +1184,33 @@ const plMessages: Messages = {
     eventTypes: {
       konferencja: {
         label: "Konferencja / Kongres",
-        description: "Scena, multimedia, foyer na rejestrację",
+        description: "Prelekcje, panele dyskusyjne, spotkania branżowe",
       },
       koncert: {
         label: "Koncert / Widowisko",
-        description: "Scena, światło, akustyka na żywo",
+        description: "Występy muzyczne, spektakle, projekty artystyczne",
       },
       szkolenie: {
-        label: "Szkolenie / Warsztat",
-        description: "Sale boczne, kawa, kameralny klimat",
+        label: "Szkolenie / Warsztaty",
+        description: "Spotkania edukacyjne, prezentacje, warsztaty kreatywne",
+      },
+      firmowy: {
+        label: "Event firmowy / Integracja",
+        description: "Spotkania biznesowe, jubileusze, integracje firmowe",
       },
       gala: {
-        label: "Gala / Bankiet",
-        description: "Układ stołów, kawiarnia, atmosfera",
+        label: "Bankiet / Wydarzenie okolicznościowe",
+        description: "Gale, przyjęcia, uroczystości prywatne",
       },
       wystawa: {
-        label: "Wystawa / Inne",
-        description: "Foyer, Expo, formaty otwarte",
+        label: "Wystawa / Inne wydarzenie",
+        description: "Wystawy, inicjatywy kulturalne, niestandardowe projekty",
       },
     },
     guestRanges: {
       "do-50": "do 50",
-      "50-150": "50–150",
-      "150-250": "150–250",
+      "50-150": "51–150",
+      "150-250": "151–250",
       "250-plus": "250+",
     },
     spaceOptions: {
@@ -1164,14 +1229,15 @@ const plMessages: Messages = {
   location: {
     title: "Lokalizacja",
     lead: "Hala Radość znajduje się na historycznych terenach Stoczni Cesarskiej w Gdańsku, w bezpośrednim sąsiedztwie Europejskiego Centrum Solidarności. Centralna lokalizacja oraz dogodny dostęp do komunikacji miejskiej umożliwiają sprawny dojazd zarówno mieszkańcom Trójmiasta, jak i gościom spoza miasta.",
-    driversLabel: "Dojazd samochodem i parking: ",
+    driversLabel: "Dojazd samochodem",
     drivers:
-      "Goście Hali Radość mogą skorzystać z parkingu bezpośrednio przy budynku oraz dużego parkingu SC3, znajdującego się w pobliżu, przy ul. Dokowej 1. Dla uczestników wydarzeń dostępna jest możliwość bezpłatnego parkowania. Wystarczy zarejestrować numer rejestracyjny pojazdu na tablecie znajdującym się w foyer Hali. Czas bezpłatnego postoju wskazany jest podczas rejestracji.",
-    transitLabel: "Dojazd komunikacją miejską: ",
+      "Dojedź do końca ul. ks. Jerzego Popiełuszki, aż do rozwidlenia ulic Dokowej i Rybaki Górne. Skręć w lewo w ul. Dokową, a następnie w pierwszą uliczkę po lewej, która prowadzi bezpośrednio pod Halę Radość.",
+    transitLabel: "Dojazd komunikacją miejską",
     transit:
-      "Tramwaj i autobus: przystanki Europejskie Centrum Solidarności, Plac Solidarności oraz Dworzec Główny. SKM i kolej: stacje Gdańsk Stocznia oraz Gdańsk Główny.",
-    parkingLabel: "Adres: ",
-    parking: "ul. Dokowa 1, 80-863 Gdańsk",
+      "Hala Radość znajduje się w pobliżu przystanków tramwajowych i autobusowych: Europejskie Centrum Solidarności, Plac Solidarności i Dworzec Główny, a także stacji kolejowych Gdańsk Stocznia i Gdańsk Główny.",
+    parkingLabel: "Parking",
+    parking:
+      "Do dyspozycji gości jest parking bezpośrednio przy Hali oraz duży parking SC3 przy ul. Dokowej 1. Uczestnicy wydarzeń mogą skorzystać z bezpłatnego postoju. Wystarczy wprowadzić numer rejestracyjny pojazdu na tablecie w foyer Hali. Czas bezpłatnego parkowania wskazany jest podczas rejestracji.",
     openMaps: "Wyznacz trasę w Google Maps",
     mapIframeTitle:
       "Mapa dojazdu do Hali Radość — Stocznia Cesarska, Gdańsk",
@@ -1231,7 +1297,7 @@ const plMessages: Messages = {
     },
   },
   kontakt: {
-    title: "Kontakt i FAQ",
+    title: "Kontakt",
     subtitle:
       "Planujesz wydarzenie i chcesz zobaczyć Halę Radość na żywo? Skontaktuj się z nami, aby umówić się na indywidualną prezentację przestrzeni, poznać nasze możliwości i omówić szczegóły współpracy.",
     sectionTitle: "Kontakt",
@@ -1302,19 +1368,20 @@ const enMessages: Messages = {
     blurb:
       "An industrial event venue in the heart of Gdańsk's Imperial Shipyard — for conferences, concerts, galas, and vibrant gatherings.",
     navigation: "Navigation",
-    directContact: "Direct contact",
+    directContact: "Contact",
     openMaps: "Open in Google Maps",
     socialMedia: "Social Media",
     privacy: "Privacy Policy",
     copyright: "© 2026 Hala Radość · Gdańsk",
     addressFull:
       "Hala Radość, ul. Dokowa 1, Imperial Shipyard (Stocznia Cesarska), 80-863 Gdańsk",
+    administrator: "Venue administrator: Pozytywy Sp. z o.o.",
   },
   home: {
     hero: {
       badge: "Imperial Shipyard · Gdańsk",
       title:
-        "An industrial event venue in the heart of Gdańsk's Imperial Shipyard.",
+        "An industrial event venue in the heart of Gdańsk's Imperial Shipyard",
       subtitle:
         "A historic shipyard hall (~800 m²) with stage, conference, and café facilities — built for concerts, conferences, galas, and high-energy events.",
       primaryCta: "Request a date & quote",
@@ -1337,13 +1404,23 @@ const enMessages: Messages = {
       title: "Spaces at Hala Radość",
       description:
         "Industrial architecture, modern equipment, and versatile interiors let us tailor Hala Radość to the character and needs of your event. Explore our spaces and find the ideal setting for your ideas.",
-      exploreCta: "Explore space",
+      exploreCta: "See more",
+      tileDescriptions: {
+        "sala-glowna":
+          "The largest space at Hala Radość – stage, lighting and flexible event layouts.",
+        "sale-konferencyjne":
+          "Four intimate rooms for training, workshops and business meetings.",
+        foyer:
+          "An open, multifunctional space, ideal for meetings, networking and exhibitions.",
+        kawiarnia:
+          "Professional coffee and catering facilities with optional barista service.",
+      },
     },
     realizationsPreview: {
-      title: "See the events we have hosted",
+      title: "See the events held at Hala Radość",
       description:
         "Every event gives our space a new character. See how diverse initiatives, ideas, and layouts find their place at Hala Radość. Explore our past events and get inspired.",
-      cta: "See hosted events",
+      cta: "See all events",
     },
     organizeCta: {
       title: "Host your event at Hala Radość!",
@@ -1361,16 +1438,15 @@ const enMessages: Messages = {
     },
   },
   about: {
-    pageBadge: "Hala Radość",
-    pageTitle: "About Us",
-    pageLead:
-      "Industrial event venue in the heart of the Imperial Shipyard — a place connecting the building's history with city life.",
-    chapterTitle: "A new chapter of shipyard history",
+    pageBadge: "",
+    pageTitle: "Get to know Hala Radość!",
+    pageLead: "",
+    chapterTitle: "",
     chapterBody:
       "In the very heart of Gdańsk's Imperial Shipyard, in a place shaped by decades of shipbuilding industry, Hala Radość was born — connecting past and present, industrial architecture with modernity, and above all people with their ideas.",
     chapterImageAlt:
       "Hala Radość before renovation — historic frame-shop interior",
-    historyTitle: "A place with history",
+    historyTitle: "A new chapter of shipyard history",
     historyParagraphs: [
       "Hala Radość occupies a historic building of the former Gdańsk Shipyard, designated Building 40A. Once known as the Framing Hall (Wręgownia), later the Tooling Production and Toolroom hall, for many years it formed part of the shipyard's industrial infrastructure.",
       "Its architecture, distinctive structure, and industrial interior recall the building's original purpose and its link to Gdańsk's history.",
@@ -1380,14 +1456,15 @@ const enMessages: Messages = {
     visionBody:
       "The Hala Radość project began with a vision of a place that meets the contemporary needs of the city and its residents — where different communities, generations, initiatives, and ideas can meet. From the start we wanted to unlock the historic building's potential and give it a new role: a multifunctional community and cultural space for events, culture, business, and relationships.\n\nRealising that vision required a comprehensive adaptation — from documentation and architectural design, through renovation works, to fitting out and furnishing the interiors. One of the key principles was keeping the balance between the building's authentic industrial character and modern, functional space.\n\nHala Radość is the result of many months of work, shared commitment, passion, and attention to detail. Many people contributed their skills, experience, and labour to transform this place.\n\nIn 2025 the vision became reality. The former industrial hall gained new life as a modern, multifunctional venue for meetings and events — part of the changing landscape of post-shipyard Gdańsk.\n\nToday Hala Radość is open to business, culture, creativity, and community initiatives. A place for conferences, concerts, training sessions, workshops, exhibitions, and artistic projects. We want every next event to become part of this building's new story.\n\nFor us, revitalisation is more than restoring historic walls. It means giving them new meaning, bringing life back, and creating a space that will serve people for years to come.",
     archiveTitle: "Transformation of the space",
-    archiveLead: "From industrial framing hall to a living event venue.",
+    archiveLead: "From historic framing hall to industrial event space",
     highlightsTitle: "What sets Hala Radość apart?",
     highlights: [
-      "Direct street-level entrance on the ground floor (no shopping gallery to pass through).",
-      "Everything on one level — full step-free access (drive-up) and a fully adapted accessible restroom.",
-      "Convenient car or bus access to both entrances (main Foyer entrance and the side entrance leading straight to the Main Hall).",
-      "High ceiling in the Main Hall — room to breathe and freedom for stage production.",
-      "Flexible hire of a single zone or any combination + complimentary site visit before booking.",
+      "Separate entrances – the main entrance to the foyer and a side entrance leading straight to the concert hall.",
+      "Step-free space – all rooms on one level, a ramp and a restroom adapted for people with disabilities.",
+      "Easy logistics – vehicles can drive up to both entrances, which helps with equipment transport and event service.",
+      "Industrial character – spacious interiors, a high ceiling, original shipyard architecture and modern equipment.",
+      "Flexible hire – book single spaces, selected zones or the whole venue.",
+      "Free site visit – see the space and discuss your event before booking.",
     ],
     ctaTitle: "Explore spaces and request a date",
     ctaBody:
@@ -1522,11 +1599,12 @@ const enMessages: Messages = {
       "kreatywne-warsztaty-swiateczne": {
         title: "Creative Christmas workshops",
         categoryLabel: "Workshops",
-        // TODO: brak opisu od klientki — nie wymyślać treści.
-        summary: "",
-        fullDescription: "",
+        summary:
+          "A gathering for women combining creative workshops, a festive atmosphere and time for conversation. A space that supports creative work, connection and a moment of rest from everyday life.",
+        fullDescription:
+          "A gathering for women combining creative workshops, a festive atmosphere and time for conversation. A space that supports creative work, connection and a moment of rest from everyday life.",
         format: "Workshops",
-        zones: [],
+        zones: ["Foyer", "Café"],
       },
     },
   },
@@ -1569,7 +1647,7 @@ const enMessages: Messages = {
       "The controller of your data is Pozytywy Sp. z o.o. We process it to handle your inquiry and prepare an offer. Details are in our ",
     privacyClauseLink: "Privacy Policy",
     privacyClauseAfter: ".",
-    briefTitle: "Your event brief",
+    briefTitle: "Your event summary",
     briefLabels: {
       type: "Type",
       guests: "Guests",
@@ -1614,29 +1692,33 @@ const enMessages: Messages = {
     eventTypes: {
       konferencja: {
         label: "Conference / Congress",
-        description: "Stage, multimedia, foyer for registration",
+        description: "Talks, discussion panels, industry meetings",
       },
       koncert: {
-        label: "Concert / Live show",
-        description: "Stage, lighting, live sound",
+        label: "Concert / Show",
+        description: "Music performances, theatre, artistic projects",
       },
       szkolenie: {
-        label: "Training / Workshop",
-        description: "Side rooms, coffee, intimate setting",
+        label: "Training / Workshops",
+        description: "Educational meetings, presentations, creative workshops",
+      },
+      firmowy: {
+        label: "Corporate event / Integration",
+        description: "Business meetings, anniversaries, team events",
       },
       gala: {
-        label: "Gala / Banquet",
-        description: "Table layout, café, atmosphere",
+        label: "Banquet / Special occasion",
+        description: "Galas, receptions, private celebrations",
       },
       wystawa: {
-        label: "Exhibition / Other",
-        description: "Foyer, expo, open formats",
+        label: "Exhibition / Other event",
+        description: "Exhibitions, cultural initiatives, custom projects",
       },
     },
     guestRanges: {
       "do-50": "Up to 50",
-      "50-150": "50–150",
-      "150-250": "150–250",
+      "50-150": "51–150",
+      "150-250": "151–250",
       "250-plus": "250+",
     },
     spaceOptions: {
@@ -1655,14 +1737,15 @@ const enMessages: Messages = {
   location: {
     title: "Location",
     lead: "Hala Radość sits on the historic grounds of Gdańsk's Imperial Shipyard, next to the European Solidarity Centre. The central location and easy public-transport links make it convenient for Tri-City residents and visitors from further afield.",
-    driversLabel: "By car and parking: ",
+    driversLabel: "By car",
     drivers:
-      "Guests can use parking directly by the building and the larger SC3 car park nearby on ul. Dokowa 1. Event participants may park free of charge — register the vehicle plate on the tablet in the foyer. The free parking window is shown during registration.",
-    transitLabel: "Public transport: ",
+      "Drive to the end of ul. ks. Jerzego Popiełuszki, up to the fork of Dokowa and Rybaki Górne streets. Turn left into ul. Dokowa, then take the first lane on the left, which leads straight to Hala Radość.",
+    transitLabel: "Public transport",
     transit:
-      "Tram and bus: European Solidarity Centre, Solidarności Square, and Gdańsk Główny stops. SKM and rail: Gdańsk Stocznia and Gdańsk Główny stations.",
-    parkingLabel: "Address: ",
-    parking: "ul. Dokowa 1, 80-863 Gdańsk",
+      "Hala Radość is close to the tram and bus stops European Solidarity Centre, Solidarności Square and Dworzec Główny, and to Gdańsk Stocznia and Gdańsk Główny railway stations.",
+    parkingLabel: "Parking",
+    parking:
+      "Guests can park directly by the Hall or in the large SC3 car park at ul. Dokowa 1. Event participants can park free of charge. Just enter your vehicle plate number on the tablet in the foyer. The free parking time is shown during registration.",
     openMaps: "Get directions in Google Maps",
     mapIframeTitle:
       "Directions to Hala Radość — Imperial Shipyard, Gdańsk",
@@ -1721,7 +1804,7 @@ const enMessages: Messages = {
     },
   },
   kontakt: {
-    title: "Contact & FAQ",
+    title: "Contact",
     subtitle:
       "Planning an event and want to see Hala Radość in person? Get in touch to arrange a personal tour, learn what we offer, and discuss collaboration details.",
     sectionTitle: "Contact",

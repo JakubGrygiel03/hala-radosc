@@ -4,10 +4,11 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   Accessibility,
-  ArrowUpDown,
-  Car,
+  CalendarCheck,
   DoorOpen,
+  Factory,
   LayoutGrid,
+  Truck,
 } from "lucide-react";
 import {
   aboutBeforeAfter,
@@ -20,6 +21,15 @@ import { localize } from "@/lib/cms-messages";
 import { Button } from "@/components/ui/Button";
 import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
+
+const highlightIcons = [
+  DoorOpen,
+  Accessibility,
+  Truck,
+  Factory,
+  LayoutGrid,
+  CalendarCheck,
+] as const;
 
 export function AboutPageView() {
   const { t, locale } = useLanguage();
@@ -90,27 +100,32 @@ export function AboutPageView() {
     <>
       <section
         className="bg-paper pt-8 pb-10 md:pt-10 md:pb-12"
-        aria-labelledby="about-chapter-title"
+        aria-labelledby="about-page-title"
       >
         <div className="container-site grid items-center gap-6 lg:grid-cols-2 lg:gap-10">
           <div>
-            <p className="text-xs font-semibold tracking-[0.12em] text-brick uppercase">
-              {copy.pageBadge}
-            </p>
-            <h1 className="font-display mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] text-ink">
+            {copy.pageBadge ? (
+              <p className="text-xs font-semibold tracking-[0.12em] text-brick uppercase">
+                {copy.pageBadge}
+              </p>
+            ) : null}
+            <h1
+              id="about-page-title"
+              className="font-display mt-2 text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.08] text-ink"
+            >
               {copy.pageTitle}
             </h1>
-            <p className="mt-3 text-base leading-relaxed text-muted md:text-[1.05rem]">
-              {copy.pageLead}
-            </p>
-
-            <h2
-              id="about-chapter-title"
-              className="font-display mt-6 text-[clamp(1.45rem,2.6vw,1.9rem)] font-semibold leading-[1.2] text-ink"
-            >
-              {copy.chapterTitle}
-            </h2>
-            <p className="mt-3 text-base leading-relaxed text-muted md:text-[1.05rem]">
+            {copy.pageLead ? (
+              <p className="mt-3 text-base leading-relaxed text-muted md:text-[1.05rem]">
+                {copy.pageLead}
+              </p>
+            ) : null}
+            {copy.chapterTitle ? (
+              <h2 className="font-display mt-6 text-[clamp(1.45rem,2.6vw,1.9rem)] font-semibold leading-[1.2] text-ink">
+                {copy.chapterTitle}
+              </h2>
+            ) : null}
+            <p className="mt-4 text-base leading-relaxed text-muted md:text-[1.05rem]">
               <EmphasizedText text={copy.chapterBody} phrases={chapterPhrases} />
             </p>
           </div>
@@ -144,11 +159,7 @@ export function AboutPageView() {
             {copy.historyParagraphs.map((paragraph, index) => (
               <p
                 key={`history-${index}`}
-                className={
-                  index === 0
-                    ? "text-[1.05rem] leading-relaxed text-ink md:text-lg"
-                    : "text-base leading-relaxed text-muted md:text-[1.05rem]"
-                }
+                className="text-base leading-relaxed text-muted md:text-[1.05rem]"
               >
                 {paragraph}
               </p>
@@ -189,7 +200,7 @@ export function AboutPageView() {
                     ))}
                   </div>
                   {closing ? (
-                    <p className="font-display mt-8 text-[clamp(1.35rem,2.2vw,1.6rem)] leading-snug text-ink">
+                    <p className="font-display mt-8 text-[clamp(1.35rem,2.2vw,1.6rem)] leading-snug text-amarant">
                       <EmphasizedText text={closing} phrases={visionPhrases} />
                     </p>
                   ) : null}
@@ -224,7 +235,7 @@ export function AboutPageView() {
                     locale === "en"
                       ? aboutBeforeAfter.before.altEn
                       : aboutBeforeAfter.before.alt,
-                  label: locale === "en" ? "Before" : "Przed",
+                  label: locale === "en" ? "Before adaptation" : "Przed adaptacją",
                   lightboxIndex: 0,
                 },
                 {
@@ -233,7 +244,7 @@ export function AboutPageView() {
                     locale === "en"
                       ? aboutBeforeAfter.after.altEn
                       : aboutBeforeAfter.after.alt,
-                  label: locale === "en" ? "Today" : "Dziś",
+                  label: locale === "en" ? "After adaptation" : "Po adaptacji",
                   lightboxIndex: lightboxImages.length - 1,
                 },
               ] as const
@@ -258,7 +269,7 @@ export function AboutPageView() {
             ))}
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4">
             {gridPhotos.map((photo, index) => {
               const alt =
                 "alt" in photo && typeof photo.alt === "object"
@@ -316,29 +327,31 @@ export function AboutPageView() {
             </div>
           </div>
           <ul className="flex flex-col justify-center divide-y divide-border-light border-y border-border-light">
-            {(
-              [
-                DoorOpen,
-                Accessibility,
-                Car,
-                ArrowUpDown,
-                LayoutGrid,
-              ] as const
-            ).map((Icon, index) => (
-              <li
-                key={`highlight-${index}`}
-                className="flex gap-4 py-5 md:gap-5 md:py-6"
-              >
-                <Icon
-                  className="mt-0.5 size-5 shrink-0 text-brick"
-                  aria-hidden
-                  strokeWidth={1.5}
-                />
-                <p className="text-[1rem] leading-relaxed text-ink">
-                  {copy.highlights[index]}
-                </p>
-              </li>
-            ))}
+            {copy.highlights.map((highlight, index) => {
+              const Icon = highlightIcons[index % highlightIcons.length];
+              const [lead, ...rest] = highlight.split(" – ");
+              return (
+                <li
+                  key={`highlight-${index}`}
+                  className="flex gap-4 py-4 md:gap-5 md:py-5"
+                >
+                  <Icon
+                    className="mt-0.5 size-5 shrink-0 text-brick"
+                    aria-hidden
+                    strokeWidth={1.5}
+                  />
+                  <p className="text-[1rem] leading-relaxed text-ink">
+                    {rest.length > 0 ? (
+                      <>
+                        <strong>{lead}</strong> – {rest.join(" – ")}
+                      </>
+                    ) : (
+                      highlight
+                    )}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

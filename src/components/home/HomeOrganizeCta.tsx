@@ -43,7 +43,7 @@ export function HomeOrganizeCta() {
         <div>
           <h2
             id="home-organize-title"
-            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-balance text-ink lg:text-[clamp(1.7rem,2.2vw,2.35rem)] lg:leading-[1.15]"
+            className="font-display text-[clamp(1.85rem,3.6vw,3rem)] font-semibold leading-[1.12] text-balance text-ink"
           >
             {title}
           </h2>

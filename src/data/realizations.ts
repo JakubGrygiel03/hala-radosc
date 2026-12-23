@@ -698,11 +698,12 @@ export const realizations: Realization[] = [
     title: "Kreatywne warsztaty świąteczne",
     categories: ["warsztaty"],
     categoryLabel: categoryLabel(["warsztaty"]),
-    // TODO: brak opisu od klientki — nie wymyślać treści.
-    summary: "",
-    fullDescription: "",
+    summary:
+      "Spotkanie dla kobiet łączące kreatywne warsztaty, świąteczną atmosferę i czas na wspólne rozmowy. Przestrzeń sprzyjająca twórczej pracy, integracji i chwili odpoczynku od codzienności.",
+    fullDescription:
+      "Spotkanie dla kobiet łączące kreatywne warsztaty, świąteczną atmosferę i czas na wspólne rozmowy. Przestrzeń sprzyjająca twórczej pracy, integracji i chwili odpoczynku od codzienności.",
     format: "Warsztaty",
-    zones: [],
+    zones: ["Foyer", "Kawiarnia"],
     image: {
       src: "/images/realizacje/kreatywne-warsztaty-swiateczne/kreatywne-warsztaty-swiateczne-00.webp",
       alt: "Uczestnicy przy stole podczas warsztatów",

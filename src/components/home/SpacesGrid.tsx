@@ -44,14 +44,9 @@ export function SpacesGrid() {
           }
         />
 
-        <div className="mt-10">
-          <HomeGallery />
-        </div>
-
-        <div className="mt-12 grid gap-8 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {spaces.map((space) => {
             const name = localize(space.name, locale);
-            const description = localize(space.description, locale);
             const objectClassName = spacesById[space.id]?.image.objectClassName;
             return (
               <Link
@@ -59,34 +54,42 @@ export function SpacesGrid() {
                 href={`/przestrzenie/${space.id}`}
                 className="group block focus-visible:outline-offset-4"
               >
-                <article>
-                  <div className="relative aspect-[16/10] overflow-hidden rounded-[2px] bg-iron">
-                    <Image
-                      src={space.image.src}
-                      alt={localize(space.image.alt, locale)}
-                      fill
-                      sizes="(max-width: 640px) 100vw, 50vw"
-                      unoptimized={space.image.src.startsWith("data:")}
-                      className={cn(
-                        "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                        objectClassName,
-                      )}
-                    />
+                <article className="relative flex min-h-[19rem] flex-col justify-end overflow-hidden rounded-[2px] bg-iron sm:aspect-[4/3]">
+                  <Image
+                    src={space.image.src}
+                    alt={localize(space.image.alt, locale)}
+                    fill
+                    sizes="(max-width: 640px) 100vw, 50vw"
+                    unoptimized={space.image.src.startsWith("data:")}
+                    className={cn(
+                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                      objectClassName,
+                    )}
+                  />
+                  <div
+                    className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+                    aria-hidden
+                  />
+                  <div className="relative p-5 md:p-6">
+                    <h3 className="font-display text-xl font-semibold text-white md:text-2xl">
+                      {name}
+                    </h3>
+                    <p className="mt-1.5 max-w-md text-sm leading-relaxed text-white/90">
+                      {t.home.spacesGrid.tileDescriptions[space.id]}
+                    </p>
+                    <span className="mt-3 inline-flex items-center gap-2 rounded-[2px] bg-amarant px-4 py-2 text-sm font-semibold text-white transition-colors group-hover:bg-amarant-hover">
+                      {t.home.spacesGrid.exploreCta}
+                      <ArrowRight className="size-4" aria-hidden />
+                    </span>
                   </div>
-                  <h3 className="font-display mt-4 text-xl font-semibold text-ink md:text-2xl">
-                    {name}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">
-                    {description}
-                  </p>
-                  <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
-                    {t.home.spacesGrid.exploreCta}
-                    <ArrowRight className="size-4" aria-hidden />
-                  </span>
                 </article>
               </Link>
             );
           })}
+        </div>
+
+        <div className="mt-4">
+          <HomeGallery />
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces, JetBrains_Mono } from "next/font/google";
+import { DM_Sans, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import { CmsContentProvider } from "@/components/cms/CmsContentProvider";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { localeBootScript } from "@/components/i18n/locale-boot-script";
@@ -9,7 +9,7 @@ import { contact } from "@/data/contact";
 import { siteMeta } from "@/data/content";
 import "./globals.css";
 
-const display = Fraunces({
+const display = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin", "latin-ext"],
   weight: ["500", "600", "700"],

@@ -78,7 +78,7 @@ export function RealizationsGrid() {
         })}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 justify-items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-6 grid grid-cols-1 justify-items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => {
           const copy = t.realizations.items[item.id] ?? {
             categoryLabel: item.categoryLabel,
@@ -98,10 +98,14 @@ export function RealizationsGrid() {
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
                     unoptimized={item.image.src.startsWith("data:")}
                     className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                   />
+                  <span className="absolute right-3 bottom-3 inline-flex size-9 items-center justify-center rounded-[2px] bg-anthracite/70 text-paper transition-colors group-hover:bg-amarant">
+                    <Images className="size-4" aria-hidden />
+                    <span className="sr-only">{t.realizations.viewPhotos}</span>
+                  </span>
                 </div>
                 <div className="mt-2.5">
                   <p className="text-[11px] tracking-[0.08em] text-brick uppercase">
@@ -115,10 +119,6 @@ export function RealizationsGrid() {
                       {firstSentence(copy.summary)}
                     </p>
                   ) : null}
-                  <span className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-amarant transition-colors group-hover:text-amarant-hover">
-                    <Images className="size-3.5" aria-hidden />
-                    {t.realizations.viewPhotos}
-                  </span>
                 </div>
               </article>
             </button>

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Maximize2 } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { SpaceFloorPlan, SpaceGalleryImage, SpaceId } from "@/data/spaces";
@@ -17,6 +17,8 @@ type Props = {
   floorPlans: SpaceFloorPlan[];
   floorPlansLead?: string;
   spaceName: string;
+  /** Treść między rzutami sali a zapleczem sanitarnym. */
+  children?: ReactNode;
 };
 
 export function SpaceDetailMedia({
@@ -27,6 +29,7 @@ export function SpaceDetailMedia({
   floorPlans,
   floorPlansLead,
   spaceName,
+  children,
 }: Props) {
   const { t, locale } = useLanguage();
   const ui = t.spacesUi;
@@ -56,7 +59,7 @@ export function SpaceDetailMedia({
         return {
           src: plan.imageSrc as string,
           alt: plan.imageAlt ?? `${title} — ${ui.floorPlanAltSuffix} ${spaceName}`,
-          caption: `${title} · ${capacityLabel}`,
+          caption: `${title} – ${capacityLabel}`,
         };
       }),
     [plansWithImages, planById, spaceName, ui.floorPlanAltSuffix],
@@ -98,17 +101,14 @@ export function SpaceDetailMedia({
   return (
     <>
       <section
-        className="bg-paper py-12 md:py-14"
+        className="bg-paper pt-6 pb-12 md:pt-8 md:pb-14"
         aria-labelledby="space-gallery-title"
       >
         <div className="container-site">
-          <h2
-            id="space-gallery-title"
-            className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
-          >
+          <h2 id="space-gallery-title" className="sr-only">
             {ui.photoGallery}
           </h2>
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             {gallery.map((image, index) => (
               <button
                 key={`${image.src}-${index}`}
@@ -127,69 +127,15 @@ export function SpaceDetailMedia({
                     image.objectClassName,
                   )}
                 />
-                <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-[2px] bg-anthracite/70 px-2.5 py-1.5 text-xs font-medium text-paper opacity-90 transition-opacity group-hover:opacity-100">
-                  <Maximize2 className="size-3.5" aria-hidden />
-                  {ui.zoom}
+                <span className="absolute right-3 bottom-3 inline-flex size-8 items-center justify-center rounded-[2px] bg-anthracite/60 text-paper transition-colors group-hover:bg-anthracite/85">
+                  <Maximize2 className="size-4" aria-hidden />
+                  <span className="sr-only">{ui.zoom}</span>
                 </span>
               </button>
             ))}
           </div>
         </div>
       </section>
-
-      {sanitaryGallery.length > 0 ? (
-        <section
-          className="bg-warm-white py-12 md:py-14"
-          aria-labelledby="space-sanitary-title"
-        >
-          <div className="container-site">
-            <h2
-              id="space-sanitary-title"
-              className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
-            >
-              {ui.sanitaryGallery}
-            </h2>
-            {sanitaryIntro && sanitaryIntro.length > 0 ? (
-              <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted md:text-base">
-                {sanitaryIntro.map((paragraph, index) => (
-                  <p key={`sanitary-intro-${index}`}>
-                    <EmphasizedText
-                      text={paragraph}
-                      phrases={sanitaryPhrases}
-                    />
-                  </p>
-                ))}
-              </div>
-            ) : null}
-            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-              {sanitaryGallery.map((image, index) => (
-                <button
-                  key={`${image.src}-sanitary-${index}`}
-                  type="button"
-                  onClick={() => openLightbox(gallery.length + index)}
-                  className="group relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4 lg:aspect-[3/4]"
-                >
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    unoptimized={image.src.startsWith("data:")}
-                    className={cn(
-                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
-                      image.objectClassName,
-                    )}
-                  />
-                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-[2px] bg-anthracite/70 px-2.5 py-1.5 text-xs font-medium text-paper opacity-90 transition-opacity group-hover:opacity-100">
-                    <Maximize2 className="size-3.5" aria-hidden />
-                    {ui.zoom}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-      ) : null}
 
       {plansWithImages.length > 0 ? (
         <section
@@ -206,6 +152,11 @@ export function SpaceDetailMedia({
             {floorPlansLead ? (
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted md:text-base">
                 {floorPlansLead}
+              </p>
+            ) : null}
+            {t.spaceContent[spaceId].floorPlansNote ? (
+              <p className="mt-3 text-sm font-bold text-ink italic md:text-base">
+                {t.spaceContent[spaceId].floorPlansNote}
               </p>
             ) : null}
 
@@ -259,6 +210,62 @@ export function SpaceDetailMedia({
                   </button>
                 );
               })}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {children}
+
+      {sanitaryGallery.length > 0 ? (
+        <section
+          className="bg-warm-white py-12 md:py-14"
+          aria-labelledby="space-sanitary-title"
+        >
+          <div className="container-site">
+            <h2
+              id="space-sanitary-title"
+              className="font-display text-[clamp(1.5rem,2.8vw,2rem)] font-semibold text-ink"
+            >
+              {ui.sanitaryGallery}
+            </h2>
+            {sanitaryIntro && sanitaryIntro.length > 0 ? (
+              <div className="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-muted md:text-base">
+                {sanitaryIntro.map((paragraph, index) => (
+                  <p key={`sanitary-intro-${index}`}>
+                    <EmphasizedText
+                      text={paragraph}
+                      phrases={sanitaryPhrases}
+                    />
+                  </p>
+                ))}
+              </div>
+            ) : null}
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+              {sanitaryGallery.map((image, index) => (
+                <button
+                  key={`${image.src}-sanitary-${index}`}
+                  type="button"
+                  onClick={() => openLightbox(gallery.length + index)}
+                  className="group relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron text-left focus-visible:outline-offset-4 lg:aspect-[3/4]"
+                >
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    unoptimized={image.src.startsWith("data:")}
+                    className={cn(
+                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                      image.objectClassName,
+                    )}
+                  />
+                  <span className="absolute right-3 bottom-3 inline-flex size-8 items-center justify-center rounded-[2px] bg-anthracite/60 text-paper transition-colors group-hover:bg-anthracite/85">
+                    <Maximize2 className="size-4" aria-hidden />
+                    <span className="sr-only">{ui.zoom}</span>
+                  </span>
+                </button>
+              ))}
             </div>
           </div>
         </section>

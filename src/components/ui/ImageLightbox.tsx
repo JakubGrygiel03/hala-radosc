@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 
@@ -68,7 +69,29 @@ export function ImageLightbox({
   const safeIndex = ((index % count) + count) % count;
   const current = images[safeIndex];
 
-  return (
+  // Klik w przyciemnione tło zamyka; klik w samo zdjęcie lub strzałki nie.
+  function handleStageClick(event: MouseEvent<HTMLDivElement>) {
+    if ((event.target as HTMLElement).closest("button")) {
+      event.stopPropagation();
+      return;
+    }
+    const img = event.currentTarget.querySelector("img");
+    if (!img?.naturalWidth) return;
+    const rect = img.getBoundingClientRect();
+    const scale = Math.min(
+      rect.width / img.naturalWidth,
+      rect.height / img.naturalHeight,
+    );
+    const insideX =
+      Math.abs(event.clientX - (rect.left + rect.width / 2)) <=
+      (img.naturalWidth * scale) / 2;
+    const insideY =
+      Math.abs(event.clientY - (rect.top + rect.height / 2)) <=
+      (img.naturalHeight * scale) / 2;
+    if (insideX && insideY) event.stopPropagation();
+  }
+
+  return createPortal(
     <div
       role="dialog"
       aria-modal="true"
@@ -92,7 +115,7 @@ export function ImageLightbox({
 
       <div
         className="relative flex min-h-0 flex-1 items-center justify-center px-12 sm:px-16"
-        onClick={(event) => event.stopPropagation()}
+        onClick={handleStageClick}
       >
         {count > 1 ? (
           <>
@@ -135,6 +158,7 @@ export function ImageLightbox({
       ) : (
         <div className="h-4" aria-hidden />
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

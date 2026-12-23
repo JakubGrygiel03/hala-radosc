@@ -6,6 +6,7 @@ export type InquiryEventType =
   | "konferencja"
   | "koncert"
   | "szkolenie"
+  | "firmowy"
   | "gala"
   | "wystawa";
 
@@ -43,34 +44,39 @@ export const eventTypeOptions: Array<{
   {
     id: "konferencja",
     label: "Konferencja / Kongres",
-    description: "Scena, multimedia, foyer na rejestrację",
+    description: "Prelekcje, panele dyskusyjne, spotkania branżowe",
   },
   {
     id: "koncert",
     label: "Koncert / Widowisko",
-    description: "Scena, światło, akustyka na żywo",
+    description: "Występy muzyczne, spektakle, projekty artystyczne",
   },
   {
     id: "szkolenie",
-    label: "Szkolenie / Warsztat",
-    description: "Sale boczne, kawa, kameralny klimat",
+    label: "Szkolenie / Warsztaty",
+    description: "Spotkania edukacyjne, prezentacje, warsztaty kreatywne",
+  },
+  {
+    id: "firmowy",
+    label: "Event firmowy / Integracja",
+    description: "Spotkania biznesowe, jubileusze, integracje firmowe",
   },
   {
     id: "gala",
-    label: "Gala / Bankiet",
-    description: "Układ stołów, kawiarnia, atmosfera",
+    label: "Bankiet / Wydarzenie okolicznościowe",
+    description: "Gale, przyjęcia, uroczystości prywatne",
   },
   {
     id: "wystawa",
-    label: "Wystawa / Inne",
-    description: "Foyer, Expo, formaty otwarte",
+    label: "Wystawa / Inne wydarzenie",
+    description: "Wystawy, inicjatywy kulturalne, niestandardowe projekty",
   },
 ];
 
 export const guestRangeOptions: Array<{ id: GuestRange; label: string }> = [
   { id: "do-50", label: "do 50" },
-  { id: "50-150", label: "50–150" },
-  { id: "150-250", label: "150–250" },
+  { id: "50-150", label: "51–150" },
+  { id: "150-250", label: "151–250" },
   { id: "250-plus", label: "250+" },
 ];
 

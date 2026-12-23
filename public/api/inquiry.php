@@ -9,7 +9,7 @@ const RATE_LIMIT_WINDOW_SEC = 900; // 15 min
 const RATE_LIMIT_MAX = 5;
 const MIN_FILL_MS = 2500;
 
-const EVENT_TYPES = ['konferencja', 'koncert', 'szkolenie', 'gala', 'wystawa'];
+const EVENT_TYPES = ['konferencja', 'koncert', 'szkolenie', 'firmowy', 'gala', 'wystawa'];
 const GUEST_RANGES = ['do-50', '50-150', '150-250', '250-plus'];
 const SPACE_IDS = ['sala-glowna', 'sale-konferencyjne', 'foyer', 'kawiarnia'];
 const EXTRA_IDS = ['naglosnienie', 'obsluga', 'streaming', 'catering'];
@@ -470,14 +470,15 @@ function build_brief_text(array $data, string $locale): string
     $eventLabels = [
         'konferencja' => $locale === 'en' ? 'Conference / Congress' : 'Konferencja / Kongres',
         'koncert' => $locale === 'en' ? 'Concert / Show' : 'Koncert / Widowisko',
-        'szkolenie' => $locale === 'en' ? 'Training / Workshop' : 'Szkolenie / Warsztat',
-        'gala' => $locale === 'en' ? 'Gala / Banquet' : 'Gala / Bankiet',
-        'wystawa' => $locale === 'en' ? 'Exhibition / Other' : 'Wystawa / Inne',
+        'szkolenie' => $locale === 'en' ? 'Training / Workshops' : 'Szkolenie / Warsztaty',
+        'firmowy' => $locale === 'en' ? 'Corporate event / Integration' : 'Event firmowy / Integracja',
+        'gala' => $locale === 'en' ? 'Banquet / Special occasion' : 'Bankiet / Wydarzenie okolicznościowe',
+        'wystawa' => $locale === 'en' ? 'Exhibition / Other event' : 'Wystawa / Inne wydarzenie',
     ];
     $guestLabels = [
         'do-50' => 'do 50',
-        '50-150' => '50–150',
-        '150-250' => '150–250',
+        '50-150' => '51–150',
+        '150-250' => '151–250',
         '250-plus' => '250+',
     ];
     $spaceLabels = [

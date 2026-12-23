@@ -7,11 +7,17 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import { Car, ExternalLink, MapPin, TrainFront } from "lucide-react";
+import {
+  Car,
+  ExternalLink,
+  MapPin,
+  SquareParking,
+  TrainFront,
+} from "lucide-react";
 import { useCmsContent } from "@/components/cms/CmsContentProvider";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
-import { AddressText } from "@/components/ui/AddressText";
 import { Button } from "@/components/ui/Button";
+import { EmphasizedText } from "@/components/ui/EmphasizedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { images } from "@/data/images";
 
@@ -67,6 +73,10 @@ export function LocationFaq() {
   }, [isClient, mapVisible]);
 
   const showMap = isClient && mapVisible;
+  const boldPhrases =
+    locale === "en"
+      ? ["Event participants can park free of charge."]
+      : ["Uczestnicy wydarzeń mogą skorzystać z bezpłatnego postoju."];
 
   return (
     <section
@@ -81,7 +91,33 @@ export function LocationFaq() {
           description={t.location.lead}
         />
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-2 lg:gap-5">
+        <div className="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="flex items-start gap-3">
+            <MapPin className="mt-0.5 size-6 shrink-0 text-brick" aria-hidden />
+            <div>
+              <p className="font-display text-lg font-semibold text-ink">
+                {t.common.venueName}
+              </p>
+              <p className="text-sm text-muted md:text-base">
+                {content.contact.address.streetPrimary},{" "}
+                {content.contact.address.postalCode}{" "}
+                {content.contact.address.city} · {content.contact.address.district}
+              </p>
+            </div>
+          </div>
+          <Button
+            href={content.contact.maps.googleMapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            className="self-start md:self-auto"
+          >
+            {t.location.openMaps}
+            <ExternalLink className="size-4" aria-hidden />
+          </Button>
+        </div>
+
+        <div className="mt-5 grid gap-4 lg:grid-cols-2 lg:gap-5">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-iron lg:aspect-auto lg:min-h-[280px]">
             <Image
               src={locationPhoto.src}
@@ -115,47 +151,19 @@ export function LocationFaq() {
         </div>
 
         <div className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">
-          <div className="space-y-2">
-            <Car className="size-5 text-brick" aria-hidden />
-            <p className="text-sm font-semibold text-ink">
-              {t.location.driversLabel.trim()}
-            </p>
-            <p className="text-sm leading-relaxed text-muted md:text-base">
-              {t.location.drivers}
-            </p>
-          </div>
-          <div className="space-y-2">
-            <TrainFront className="size-5 text-brick" aria-hidden />
-            <p className="text-sm font-semibold text-ink">
-              {t.location.transitLabel.trim()}
-            </p>
-            <p className="text-sm leading-relaxed text-muted md:text-base">
-              {t.location.transit}
-            </p>
-          </div>
-          <div className="space-y-2">
-            <MapPin className="size-5 text-brick" aria-hidden />
-            <p className="text-sm font-semibold text-ink">
-              {t.location.parkingLabel.trim()}
-            </p>
-            <p className="text-sm leading-relaxed text-muted md:text-base">
-              <AddressText text={t.location.parking} />
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Button
-                href={content.contact.maps.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                variant="secondary"
-              >
-                {t.location.openMaps}
-                <ExternalLink className="size-4" aria-hidden />
-              </Button>
-              <Button href="/kontakt" variant="secondary">
-                {t.nav.contact}
-              </Button>
+          {[
+            { Icon: Car, label: t.location.driversLabel, text: t.location.drivers },
+            { Icon: SquareParking, label: t.location.parkingLabel, text: t.location.parking },
+            { Icon: TrainFront, label: t.location.transitLabel, text: t.location.transit },
+          ].map(({ Icon, label, text }) => (
+            <div key={label} className="space-y-2">
+              <Icon className="size-5 text-brick" aria-hidden />
+              <p className="text-sm font-semibold text-ink">{label}</p>
+              <p className="text-sm leading-relaxed text-muted md:text-base">
+                <EmphasizedText text={text} phrases={boldPhrases} />
+              </p>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

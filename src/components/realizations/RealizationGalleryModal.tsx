@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 import { useLanguage } from "@/components/i18n/LanguageProvider";
 import type { Realization } from "@/data/realizations";
@@ -60,6 +61,7 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
 
   return (
     <>
+      {createPortal(
       <div
         role="dialog"
         aria-modal="true"
@@ -86,7 +88,7 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
             <button
               type="button"
               onClick={handleClose}
-              className="inline-flex size-10 shrink-0 items-center justify-center rounded-[2px] border border-border-light bg-warm-white text-ink"
+              className="inline-flex size-11 shrink-0 items-center justify-center rounded-[2px] bg-anthracite text-paper transition-colors hover:bg-amarant"
               aria-label={t.realizations.closeGallery}
             >
               <X className="size-5" aria-hidden />
@@ -132,9 +134,9 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
                     unoptimized={image.src.startsWith("data:")}
                     className="object-cover transition-transform duration-400 group-hover:scale-[1.03]"
                   />
-                  <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-[2px] bg-anthracite/70 px-2 py-1 text-[0.65rem] font-medium text-paper">
-                    <Maximize2 className="size-3" aria-hidden />
-                    {t.spacesUi.zoom}
+                  <span className="absolute right-2 bottom-2 inline-flex size-7 items-center justify-center rounded-[2px] bg-anthracite/60 text-paper">
+                    <Maximize2 className="size-3.5" aria-hidden />
+                    <span className="sr-only">{t.spacesUi.zoom}</span>
                   </span>
                 </button>
               ))}
@@ -152,7 +154,9 @@ export function RealizationGalleryModal({ item, isOpen, onClose }: Props) {
             </Button>
           </div>
         </div>
-      </div>
+      </div>,
+      document.body,
+      )}
 
       <ImageLightbox
         images={item.gallery}
