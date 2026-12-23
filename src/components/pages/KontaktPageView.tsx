@@ -43,46 +43,52 @@ export function KontaktPageView() {
       <section className="border-b border-border-light bg-paper">
         <div className="container-site grid gap-10 py-10 md:grid-cols-2 md:items-center md:py-12 lg:gap-16">
           <div>
-            <ul className="grid gap-7">
-              <li className="flex items-start gap-4">
-                <Mail className="mt-0.5 size-6 shrink-0 text-brick" aria-hidden />
+            <ul className="divide-y divide-border-light border-y border-border-light">
+              <li className="flex items-center gap-5 py-5">
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-amarant/10">
+                  <Mail className="size-6 text-amarant" aria-hidden />
+                </span>
                 <div>
-                  <p className="text-xs tracking-[0.06em] text-muted">
+                  <p className="text-sm text-muted">
                     {copy.email}
                   </p>
                   <a
                     href={`mailto:${contact.email}`}
-                    className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+                    className="mt-0.5 block text-lg font-semibold md:text-xl text-ink hover:text-amarant"
                   >
                     {contact.email}
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
-                <Phone className="mt-0.5 size-6 shrink-0 text-brick" aria-hidden />
+              <li className="flex items-center gap-5 py-5">
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-amarant/10">
+                  <Phone className="size-6 text-amarant" aria-hidden />
+                </span>
                 <div>
-                  <p className="text-xs tracking-[0.06em] text-muted">
+                  <p className="text-sm text-muted">
                     {copy.phone}
                   </p>
                   <a
                     href={`tel:${contact.phone}`}
-                    className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+                    className="mt-0.5 block text-lg font-semibold md:text-xl text-ink hover:text-amarant"
                   >
                     {contact.phoneDisplay}
                   </a>
                 </div>
               </li>
-              <li className="flex items-start gap-4">
-                <MapPin className="mt-0.5 size-6 shrink-0 text-brick" aria-hidden />
+              <li className="flex items-center gap-5 py-5">
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-[2px] bg-amarant/10">
+                  <MapPin className="size-6 text-amarant" aria-hidden />
+                </span>
                 <div>
-                  <p className="text-xs tracking-[0.06em] text-muted">
+                  <p className="text-sm text-muted">
                     {copy.address}
                   </p>
                   <a
                     href={contact.maps.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-1 block text-sm font-semibold text-ink hover:text-amarant"
+                    className="mt-0.5 block text-lg font-semibold md:text-xl text-ink hover:text-amarant"
                   >
                     {contact.address.streetPrimary}, {contact.address.district},{" "}
                     {contact.address.city}
